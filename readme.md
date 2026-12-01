@@ -21,9 +21,10 @@
 
 ## 🌐 Acceso a las líneas del tiempo
 
-[![Línea del tiempo 1](https://img.shields.io/badge/L%C3%8DNEA_DEL_TIEMPO_1-951D3D?style=for-the-badge&logo=html5&logoColor=white)](./Linea%20del%20tiempo/linea%201.html)
+[![Línea del tiempo 1](https://img.shields.io/badge/LÍNEA_DEL_TIEMPO_1-951D3D?style=for-the-badge&logo=html5&logoColor=white)](./CongresoNEXT26/Linea%20del%20tiempo/linea%201.html)
 
-[![Línea del tiempo 2](https://img.shields.io/badge/L%C3%8DNEA_DEL_TIEMPO_2-087F72?style=for-the-badge&logo=html5&logoColor=white)](./Linea%20del%20tiempo/linea%202.html)
+[![Línea del tiempo 2](https://img.shields.io/badge/LÍNEA_DEL_TIEMPO_2-087F72?style=for-the-badge&logo=html5&logoColor=white)](./CongresoNEXT26/Linea%20del%20tiempo/linea%202.html)
+
 
 **Explora las conferencias, talleres, evidencias y aprendizajes del Congreso NEXT 2026.**
 
