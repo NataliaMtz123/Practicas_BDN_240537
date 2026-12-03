@@ -23,6 +23,9 @@ const schemas = {
   col_shipment_tracking: {
     ...business, shipment_id: text, seller_order_id: id,
     seller_user_id: id, tracking_number: text, carrier: text,
+    // Opcionales para identificar paquetes simulados sin alterar documentos previos.
+    package_no: { bsonType: "int", minimum: 1 },
+    simulation_only: flag,
     order_status: { enum: ["Pending", "Accepted", "Preparing", "Sent", "Delivered", "Canceled", "Returned"] },
     status: shipmentStatus, estimated_delivery: { bsonType: ["date", "null"] },
     events: {
@@ -48,15 +51,32 @@ const schemas = {
 for (const [name, properties] of Object.entries(schemas)) {
   if (name === "col_logs" && process.env.BDN_DEFER_AUDIT === "1") continue;
   const required = Object.keys(properties).filter(key =>
-    !["etl_hash", "source_ip", "previous_data", "new_data"].includes(key));
+    !["etl_hash", "source_ip", "previous_data", "new_data", "package_no", "simulation_only"].includes(key));
   const validator = { $jsonSchema: { bsonType: "object", required, additionalProperties: false, properties } };
   const current = target.getCollectionInfos({ name })[0];
   if (current) {
+    const oldSchema = current.options.validator?.$jsonSchema;
+    const same = (left, right) => EJSON.stringify(left) === EJSON.stringify(right);
+    let compatibleExtension = false;
+    if (name === "col_shipment_tracking" && oldSchema &&
+        (current.options.validationLevel || "strict") === "strict" &&
+        (current.options.validationAction || "error") === "error") {
+      const oldProperties = oldSchema.properties || {};
+      const newProperties = validator.$jsonSchema.properties;
+      const added = Object.keys(newProperties).filter(key => !(key in oldProperties));
+      compatibleExtension = added.length > 0 && added.every(key => ["package_no", "simulation_only"].includes(key)) &&
+        same(oldSchema.required, validator.$jsonSchema.required) &&
+        oldSchema.additionalProperties === false && validator.$jsonSchema.additionalProperties === false &&
+        Object.keys(oldProperties).every(key => same(oldProperties[key], newProperties[key]));
+    }
     if (current.type !== "collection" ||
-      EJSON.stringify(current.options.validator) !== EJSON.stringify(validator) ||
+      (!same(current.options.validator, validator) && !compatibleExtension) ||
       (current.options.validationLevel || "strict") !== "strict" ||
       (current.options.validationAction || "error") !== "error") {
       throw new Error("La colección ya existe con otra definición: " + name);
+    }
+    if (compatibleExtension && !same(current.options.validator, validator)) {
+      target.runCommand({ collMod: name, validator, validationLevel: "strict", validationAction: "error" });
     }
   } else {
     target.createCollection(name, { validator, validationLevel: "strict", validationAction: "error" });

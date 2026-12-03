@@ -1,5 +1,7 @@
 # Evidencias técnicas de la arquitectura híbrida
 
+> **Guía histórica.** Las instrucciones y conteos de esta guía preceden a la ampliación de datos y despliegue de mutaciones. Usa [GUIA_EVIDENCIAS_FINALES.md](GUIA_EVIDENCIAS_FINALES.md) como procedimiento vigente; en particular, las consultas actuales devuelven diez reseñas y diez seguimientos.
+
 ### Capturas del despliegue definitivo
 
 1. En pgAdmin, actualiza el árbol de tablas de ecommerce y ejecuta el conteo de tablas y los conteos por tabla. Son cuatro tablas y 33 filas.

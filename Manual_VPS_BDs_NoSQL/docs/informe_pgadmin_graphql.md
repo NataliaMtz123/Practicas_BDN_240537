@@ -1,5 +1,7 @@
 # Informe técnico: pgAdmin 4 y GraphQL bajo xicode.site
 
+> **Informe de una etapa anterior.** Sus observaciones sobre `mutationType: null` son históricas. El estado vigente de producción y las pruebas de mutaciones están en [auditoria/AUDITORIA_FINAL.md](../auditoria/AUDITORIA_FINAL.md) y [graphql/consultas.md](../graphql/consultas.md).
+
 Fecha de ejecución: 2026-12-03 (UTC)
 Servidor: `148.113.247.81` (`vps-242973b7`, Ubuntu Server 24.04.5 LTS)
 Dominio: `xicode.site`

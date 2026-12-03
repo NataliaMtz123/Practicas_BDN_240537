@@ -1,33 +1,13 @@
-# Mutaciones
+# Mutaciones GraphQL
 
-## Estado
+El esquema público actual registra mutaciones operativas y seguras; la afirmación histórica de que todas las mutaciones están deshabilitadas ya no aplica.
 
-Las mutaciones no están publicadas. El esquema se construye así:
+| Operación | Acción | Colección |
+|---|---|---|
+| `createAddress` / `updateAddress` / `deleteAddress` | CREATE / UPDATE / DELETE | `col_users_adress` |
+| `createReview` / `updateReview` / `deleteReview` | CREATE / UPDATE / DELETE | `col_products_reviews` |
+| `createShipmentTracking` / `updateShipmentTracking` / `deleteShipmentTracking` | CREATE / UPDATE / DELETE | `col_shipment_tracking` |
 
-```js
-const schema = new GraphQLSchema({
-  query: QueryType
-});
-```
+La autorización valida identidad Bearer, rol, propietario, formato BSON/JSON Schema y referencias SQL disponibles. Los estados de órdenes PostgreSQL no se modifican. Las mutaciones registran eventos en `col_logs` mediante la cuenta insert-only de auditoría.
 
-Por ello, el endpoint GraphQL solo acepta consultas de lectura.
-
-## Mutaciones definidas en el código
-
-| Mutación | Propósito |
-|---|---|
-| `crearProductoPrueba` | Crear un producto en la colección de pruebas |
-| `actualizarProductoPrueba` | Actualizar un producto de prueba |
-| `eliminarProductoPrueba` | Eliminar un producto de prueba |
-
-Estas mutaciones permanecen en `src/server.js` como referencia histórica, pero no son accesibles desde el esquema público.
-
-## Motivo
-
-- Evitar escrituras no autorizadas en la base de datos.
-- Mantener la API pública en modo de solo lectura.
-- Conservar el código histórico sin ampliar la superficie de ataque.
-
-## Evidencias
-
-Las capturas históricas del CRUD se encuentran en [`evidencias.md`](./evidencias.md). Deben presentarse como evidencia de una etapa anterior, no del estado actual.
+Las nueve mutaciones se ejecutaron en producción con documentos académicos temporales y se comprobó su limpieza. Las respuestas y código completo están en [`consultas.md`](./consultas.md). El CRUD histórico de productos de prueba que permanece en el archivo del servidor no está conectado a ningún esquema publicado y no crea colecciones de la base operativa.

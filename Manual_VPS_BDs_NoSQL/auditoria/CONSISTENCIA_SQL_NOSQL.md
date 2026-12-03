@@ -1,76 +1,43 @@
-# Consistencia SQL–NoSQL del conjunto ETL
+# Auditoría de consistencia SQL–NoSQL en producción
 
-## Verificación definitiva del conjunto activo
+Fecha de comprobación: 3 de diciembre de 2026. El resultado procede de lecturas ejecutadas en el VPS, no de una simulación.
 
-Se ejecutaron la carga, la repetición y la verificación contra PostgreSQL y MongoDB de producción. La primera carga creó 20 documentos, la segunda dejó los 20 sin cambios y la auditoría posterior al retiro del histórico confirmó 37 referencias declaradas sin huérfanas, identidad documentada y cero duplicados. [Manifiesto de carga](MANIFIESTO_EXTRACCION_CUATRO_TABLAS_PRODUCCION.json) · [Auditoría final](VERIFICACION_ETL_CUATRO_TABLAS_PRODUCCION.json)
+## PostgreSQL
 
-## Modelo vigente de cuatro tablas
+`ecommerce` conserva exactamente `public.tb_buyer_orders`, `public.tb_logs`, `public.tb_products` y `public.tb_users`: 10, 3, 10 y 10 filas, respectivamente (33 en total). El ETL inspeccionó únicamente esas cuatro tablas y abrió la extracción en una transacción de solo lectura. No se ejecutó DDL ni DML de negocio en PostgreSQL.
 
-La corrección del catálogo ya se aplicó a PostgreSQL activo. La simulación leyó las cuatro tablas y consultó las tres colecciones MongoDB activas sin escribir documentos. Planificó 20 altas y validó 37 referencias de origen. Este resultado y el [manifiesto de simulación](MANIFIESTO_EXTRACCION_CUATRO_TABLAS_PRODUCCION_SIMULACION.json) no acreditan una carga real, una segunda ejecución con datos ni la consistencia del destino materializado.
+## MongoDB operativo
 
-El modelo de ampliación descrito debajo queda como evidencia histórica. El ETL actual abre PostgreSQL en una transacción de solo lectura y aborta si encuentra alguna tabla de usuario adicional. Lee los IDs y SKU de los productos, los IDs de usuarios y las órdenes de vendedores con su vendedor y estado. Los correos, precios completos y demás atributos que no necesita el materializado permanecen en PostgreSQL.
+`db_test` contiene exactamente cuatro colecciones nativas, cinco vistas y `system.views`. Las colecciones funcionales tienen 10 documentos cada una. `col_logs` conserva los 59 eventos de la línea base y contiene eventos posteriores reales de ETL y GraphQL. Después de la prueba de persistencia se observaron 427 eventos (355 GraphQL); cinco incluyen IP verificable y 350 la dejan nula. El detalle se conserva en [el manifiesto de consistencia de producción](MANIFIESTO_CONSISTENCIA_PRODUCCION.json). El conteo de auditoría es acumulativo.
 
-| Colección nativa | Referencias obligatorias | Datos complementarios MongoDB |
+| Colección | Referencia comprobada en PostgreSQL | Campos documentales complementarios |
 |---|---|---|
-| col_users_adress | user_id apunta a tb_users.id | Domicilio e identificador documental |
-| col_products_reviews | user_id apunta a tb_users.id; product_id apunta a tb_products.id | Comentario, calificación, fecha e identificador. verified_purchase siempre es falso |
-| col_shipment_tracking | seller_order_id apunta a tb_buyer_orders.id; seller_user_id coincide con seller_id de esa orden y apunta a tb_users.id | Identificador del envío, transportista, número y eventos documentales de prueba |
+| `col_users_adress` | `user_id → tb_users.id` | Identificador documental y atributos académicos de domicilio |
+| `col_products_reviews` | `user_id → tb_users.id`; `product_id → tb_products.id`; `product_sku = tb_products.sku` | Comentario, calificación, fecha e identificador de reseña; `verified_purchase: false` |
+| `col_shipment_tracking` | `seller_order_id → tb_buyer_orders.id`; `seller_user_id = tb_buyer_orders.seller_id`; `order_status = fulfillment_status` | Paquete, transportista, tracking y eventos simulados |
 
-El estado de seguimiento se deriva del estado de cumplimiento de la orden y no acredita un evento de transporte. Las fechas de ejemplo son parte de la fixture documental. MongoDB no contiene un postgres_shipment_id ni un order_id de reseña porque la fuente no acredita esas relaciones. La vista vw_seller_reviews queda vacía: no hay una relación verificable entre producto y vendedor. Las cinco vistas bdn240537 conservan su alcance histórico.
+## Resultado relacional por documento
 
-### Repetir la prueba vigente
+La auditoría reproducible [`scripts/auditoria_produccion.py`](../scripts/auditoria_produccion.py) evaluó cada relación obligatoria en el destino de producción:
 
-En el PostgreSQL aislado importa únicamente ecommerce_postgresql.sql. En MongoDB aislado aplica los scripts vigentes de colecciones, índices, vistas y roles. Ejecuta el mismo CLI ETL con simulación, carga, repetición y verificación. Los manifiestos separan los campos SQL directos, los atributos derivados, la fixture complementaria y los IDs de origen. Una edición directa de un documento administrado deja la carga en conflicto y se conserva íntegra para reconciliación. El ETL tampoco elimina documentos ajenos.
+- 10 referencias de domicilio a usuario.
+- 20 referencias de reseñas a usuario y producto (incluida coincidencia del SKU).
+- 30 comprobaciones de seguimientos: orden, vendedor de la orden y estado de cumplimiento.
+- **60 evaluaciones, 60 válidas, cero inválidas, cero referencias sin tipo compatible y cero relaciones no verificables.**
+- No existe seguimiento para la orden 10 cancelada. El segundo paquete de la orden 2 tiene un `package_no` distinto y `simulation_only: true`.
 
-El resultado del indicador 39 debe limitarse a las referencias declaradas. Si el docente exige que cada reseña acredite una compra concreta, que el envío tenga una entidad relacional propia o que el vendedor de una reseña esté probado por el catálogo, esas relaciones no pueden acreditarse con las cuatro tablas. Los volúmenes 10/3/7 corresponden al escenario solicitado y no acreditan una regla de diez registros por colección cuando esa regla aplique.
+El total incluye los IDs SQL usados en cada fila del JSON. Los comentarios, domicilios, calificaciones y eventos son contenido de demostración de MongoDB, no datos extraídos de PostgreSQL. No se afirma que una reseña corresponda a una compra verificada: las diez tienen `verified_purchase: false`.
 
-## Historial de la variante ampliada en producción
+## ETL e idempotencia
 
-Las seis tablas nuevas ya existen en `ecommerce`. Se confirmaron diez asociaciones orden–comprador, diez direcciones, diez líneas, tres reseñas, siete envíos y siete eventos. Las 11 claves foráneas de `public` están validadas. La huella SHA-256 de las filas ordenadas de las cuatro tablas iniciales coincidió antes y después.
+El primer `--apply` de producción dejó 10 domicilios sin cambios, creó siete reseñas y tres seguimientos; las tres reseñas y siete seguimientos anteriores se preservaron sin cambios. La segunda ejecución `--apply` dejó los 30 documentos sin cambios. Ambos manifiestos registran por campo la fuente SQL o documental y los resultados por documento. Véanse [`MANIFIESTO_EXTRACCION.json`](MANIFIESTO_EXTRACCION.json) y [`MANIFIESTO_IDEMPOTENCIA_PRODUCCION.json`](MANIFIESTO_IDEMPOTENCIA_PRODUCCION.json).
 
-Ejecuté extracción de PostgreSQL **activo** y carga contra MongoDB **aislado**. La carga creó 10 direcciones, 3 reseñas y 7 envíos. La repetición dejó los 20 sin cambios. `--verify` confirmó la coincidencia de todos los documentos y sus 20 huellas también coincidieron con la prueba completamente aislada anterior. El [manifiesto de origen activo y destino aislado](MANIFIESTO_EXTRACCION_PG_PRODUCCION_MONGO_AISLADO.json) conserva ese límite. El destino MongoDB activo y su manifiesto definitivo siguen pendientes de revisar los consumidores con `readWrite`.
+## Vistas, índices y validadores
 
-## Modelo
+Las cinco vistas actuales se consultaron individualmente: `vw_logs_denied` (conteo en el manifiesto), `vw_public_reviews` (10), `vw_seller_reviews` (0), `vw_shipments_in_transit` (3) y `vw_user_addresses` (10). La vista de reseñas por vendedor permanece vacía porque las cuatro tablas SQL no establecen una relación producto–vendedor comprobable.
 
-El SQL original conserva las cuatro tablas y 33 filas. Las tablas adicionales contienen diez vínculos explícitos orden–comprador, diez direcciones de demostración, diez líneas de compra, tres reseñas de compras entregadas, siete envíos y sus eventos. Los datos adicionales se generan primero en PostgreSQL con `03_seed_relacional.sql`. Su procedencia es académica y se marca en MongoDB con `demo: true`.
+Los tres validadores de las colecciones funcionales mantienen `validationLevel: strict` y `validationAction: error`; todos los documentos existentes pasaron `validate`. Un documento incompleto de prueba fue rechazado en cada colección con error MongoDB 121 y no quedó almacenado. Las pruebas `explain("executionStats")` para domicilio, reseña y orden usaron, respectivamente, `user_id_1_status_1`, `product_id_1_status_1` y `seller_order_id_1`; cada una examinó una clave y un documento para recuperar uno.
 
-| Destino | Identidad estable | Integridad comprobada |
-|---|---|---|
-| `col_users_adress` | `pg:address_id:<id>` | Dirección vinculada a un usuario existente |
-| `col_products_reviews` | `pg:review_id:<id>` | Comprador de la orden, producto en la línea de compra y orden en estado entregado o devuelto. El vendedor procede de esa orden |
-| `col_shipment_tracking` | `pg:postgres_shipment_id:<id>` | Envío y orden de vendedor, comprador, dirección del mismo comprador, vendedor y último estado del historial |
+## Límite del modelo
 
-En este modelo, `order_id` significa `tb_buyer_orders.id`. No representa una orden general histórica. El ETL lee una instantánea `REPEATABLE READ READ ONLY`, compara el conteo previo a los joins y materializa Int32, fechas BSON y el arreglo de eventos. El manifiesto guarda IDs, claves, hashes, el resultado y las tablas de origen, sin domicilios, comentarios, correos ni credenciales.
-
-## Repetir la prueba
-
-En PostgreSQL aislado, importar `ecommerce_postgresql.sql`, aplicar `02_entidades_relacionadas.sql` y ejecutar `03_seed_relacional.sql`. En MongoDB aislado ejecutar `02_collections_schemas.js`, `04_indexes.js`, `05_views.js` y `07_roles_etl.js`. Suministrar dos conexiones autorizadas por variables de entorno: `ETL_POSTGRES_DSN` y `ETL_MONGO_URI`. Para las pruebas locales se usaron túneles SSH y las dependencias de [requirements-etl.txt](../scripts/requirements-etl.txt).
-
-```powershell
-python -m pip install -r scripts/requirements-etl.txt
-python scripts/etl_postgresql_mongodb.py --environment-label isolated --manifest auditoria/privado/etl-dry.json
-python scripts/etl_postgresql_mongodb.py --apply --environment-label isolated --manifest auditoria/privado/etl-apply.json
-python scripts/etl_postgresql_mongodb.py --apply --environment-label isolated --manifest auditoria/privado/etl-repeat.json
-python scripts/etl_postgresql_mongodb.py --verify --environment-label isolated --manifest auditoria/privado/etl-verify.json
-```
-
-`--verify` es la auditoría reproducible del conjunto materializado. Reconstruye todos los documentos desde SQL, verifica referencias mediante los joins y las FK, y compara las identidades y el contenido BSON normalizado. El script histórico `auditoria_consistencia.py` sigue siendo el comparador separado para los 44 documentos manuales.
-
-## Política de cambios
-
-Los cambios funcionales al conjunto materializado se registran en PostgreSQL. Se vuelve a ejecutar el ETL para aplicar únicamente las diferencias. El ETL comprueba el hash anterior y compara el documento completo al reemplazarlo. Una edición directa en MongoDB detiene la carga y conserva la edición. Un documento adicional o un huérfano también detiene la carga. La herramienta no borra ni adopta documentos ajenos. Para resolver una diferencia, revisar la procedencia y reconciliar mediante un procedimiento autorizado.
-
-## Resultados aislados
-
-| Prueba | Resultado real |
-|---|---|
-| Simulación | Planeó 10 direcciones, 3 reseñas y 7 envíos |
-| Primera carga y repetición | 20 creados en la primera carga; la segunda dejó los 20 sin cambios |
-| Verificación final | 20 documentos idénticos a la proyección de PostgreSQL y cero referencias obligatorias huérfanas en ese conjunto |
-| Edición directa | La simulación detectó la edición y conservó el valor modificado en MongoDB |
-| Cambio desde SQL | Una reseña actualizada se materializó; al restaurar el valor SQL, el ETL actualizó la copia otra vez |
-| Reseña de producto ajeno a la orden | PostgreSQL rechazó la operación por FK |
-| Validación MongoDB | Calificación 9 rechazada con código 121 |
-| Permisos | Una cuenta de lectura pudo consultar, pero MongoDB negó la escritura con código 13 |
-
-El [manifiesto de la primera carga](MANIFIESTO_EXTRACCION.json) corresponde al VPS **aislado**. El indicador 39 tiene evidencia reproducible en aislamiento. Sigue pendiente su verificación contra la base activa después de un despliegue autorizado.
+Las referencias del resultado se limitan a columnas existentes. No se añadieron tablas, columnas ni claves foráneas SQL; MongoDB conserva identidades y contenido propios. Las tablas históricas que se usaron en análisis anteriores y los volcados de 44 documentos permanecen fuera del catálogo operativo; no se restauraron dentro de `db_test`.

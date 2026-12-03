@@ -15,12 +15,15 @@ services:
       - "127.0.0.1:27017:27017"
 
   mongo-express:
-    image: mongo-express:1.0.2
+    image: natalia-nosql-mongo-express:evaluation-20261203
+    build:
+      context: ./mongo-express
+      dockerfile: Dockerfile
     restart: unless-stopped
     depends_on:
       - mongodb
     environment:
-      ME_CONFIG_MONGODB_URL: ${MONGO_EXPRESS_READ_URI}
+      ME_CONFIG_MONGODB_URL: ${MONGO_EXPRESS_EVALUATOR_URI}
       ME_CONFIG_MONGODB_ENABLE_ADMIN: "false"
       ME_CONFIG_OPTIONS_READONLY: "true"
       ME_CONFIG_BASICAUTH: "false"
@@ -47,6 +50,10 @@ services:
       GRAPHQL_DATASET: ${GRAPHQL_DATASET:-legacy}
       GRAPHQL_ETL_ADDRESS_GRANTS: ${GRAPHQL_ETL_ADDRESS_GRANTS:-}
       GRAPHQL_AUDIT_MONGO_URI: ${GRAPHQL_AUDIT_MONGO_URI:-}
+      GRAPHQL_WRITE_MONGO_URI: ${GRAPHQL_WRITE_MONGO_URI:-}
+      GRAPHQL_POSTGRES_DSN: ${GRAPHQL_POSTGRES_DSN:-}
+      GRAPHQL_PRINCIPAL_GRANTS: ${GRAPHQL_PRINCIPAL_GRANTS:-}
+      GRAPHQL_TRUSTED_PROXY_IP: ${GRAPHQL_TRUSTED_PROXY_IP:-}
     networks:
       - nosql_net
     ports:

@@ -1,5 +1,7 @@
 # Matriz provisional de cumplimiento
 
+> **Matriz histórica previa al último despliegue.** Para conteos, mutaciones, roles y puntuación actuales, consulta [MATRIZ_CUMPLIMIENTO_56_INDICADORES.md](MATRIZ_CUMPLIMIENTO_56_INDICADORES.md) y [AUDITORIA_FINAL.md](AUDITORIA_FINAL.md). Los conteos antiguos que siguen abajo no describen el estado actual.
+
 Fuente local: Reporte_Unidad2_Equipo.pdf, pp. 36 a 46. Sus encabezados se reproducen para trazabilidad. No se encontro un documento oficial de rubrica independiente. Los estados corresponden al despliegue actual y no se asignan ponderaciones.
 
 | Indicador | Encabezado en el reporte existente | Estado | Evidencia o accion |

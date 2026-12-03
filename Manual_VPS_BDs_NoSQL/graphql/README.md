@@ -1,41 +1,27 @@
 # API GraphQL
 
-API de consulta construida con Node.js, Express, GraphQL y el driver oficial de MongoDB.
+Node.js 22, Express, GraphQL, `graphql-http`, MongoDB Driver y PostgreSQL `pg`. El contenedor opera con el usuario no privilegiado `node`; la instalación de imagen usa `npm ci` y `package-lock.json`.
 
-## Contenido
+## Operaciones
 
-| Documento | Descripción |
-|---|---|
-| [`consultas.md`](./consultas.md) | Catálogo de consultas, argumentos y ejemplos |
-| [`mutaciones.md`](./mutaciones.md) | Estado de las mutaciones definidas y no publicadas |
-| [`evidencias.md`](./evidencias.md) | Evidencias históricas del CRUD |
+- Endpoint principal: `https://xicode.site/graphql`.
+- Compatibilidad y seguimiento: `https://xicode.site/graphql?version=1`.
+- Health: `/health`.
+- `Root → Query`: `allReviews`, `reviewsByProduct`, `reviewsPaginated`, `userAddresses`.
+- `Root → Mutation`: nueve operaciones CRUD de domicilio, reseña y seguimiento.
+- Apollo Sandbox inicia con `ExampleQuery`.
 
-## Ejecución local
+Consulta [`consultas.md`](./consultas.md) para operaciones completas, variables, headers, roles y resultados de producción. Los grants Bearer se configuran por hash y vencimiento; no guardar tokens reales en el repositorio.
+
+## Variables requeridas
+
+Compose configura `GRAPHQL_MONGO_URI` de solo lectura, `GRAPHQL_WRITE_MONGO_URI` limitado a las tres colecciones de negocio, `GRAPHQL_AUDIT_MONGO_URI` con inserción exclusiva en `col_logs`, `GRAPHQL_POSTGRES_DSN` limitado a columnas de referencias, `GRAPHQL_PRINCIPAL_GRANTS` y `GRAPHQL_TRUSTED_PROXY_IP`. La plantilla [`../.env.example`](../.env.example) solo contiene placeholders.
+
+## Desarrollo local
 
 ```bash
-cd graphql
-npm install
+npm ci
 npm start
 ```
 
-La API requiere `MONGO_URI` y `MONGO_DB`. En Docker Compose se configuran mediante `GRAPHQL_MONGO_URI` y `MONGO_DB`.
-
-## Endpoints
-
-- Apollo Sandbox y API principal: `/graphql`
-- API de compatibilidad: `/graphql?version=1`
-- Health: `/health`
-- Puerto interno: `4000`
-
-## Esquema
-
-El esquema principal registra `allReviews`, `reviewsByProduct`, `reviewsPaginated` y `userAddresses`. Consulta el [catálogo](consultas.md) para ver los permisos, ejemplos y resultados. Ambos esquemas son de solo lectura.
-
-## Dependencias
-
-- `express`
-- `graphql`
-- `graphql-http`
-- `mongodb`
-
-El archivo `Dockerfile` utiliza `node:22-alpine` y ejecuta la API con el usuario `node`.
+Se requieren MongoDB, credenciales técnicas separadas y variables de entorno válidas; nunca copiar el `.env` de producción.

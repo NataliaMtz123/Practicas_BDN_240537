@@ -28,8 +28,22 @@ DIRECT_FIELDS = {
 }
 TABLES = {"public.tb_users", "public.tb_products", "public.tb_buyer_orders", "public.tb_logs"}
 DEMO_DATE = datetime(2026, 1, 1, tzinfo=timezone.utc)
-DEMO_REVIEWS = ((2, 1, 5), (6, 5, 4), (10, 9, 5))
-DEMO_SELLER_ORDERS = (1, 2, 3, 5, 6, 7, 9)
+DEMO_REVIEWS = (
+    # Las tres entradas ya cargadas conservan comentario, IDs y hash documental.
+    (2, 1, 5, "Reseña documental de demostración"),
+    (6, 5, 4, "Reseña documental de demostración"),
+    (10, 9, 5, "Reseña documental de demostración"),
+    (1, 2, 4, "El producto coincide con la descripción y llegó en buen estado."),
+    (3, 3, 5, "Buen funcionamiento durante las primeras semanas de uso."),
+    (4, 4, 3, "Cumple su función; el empaque podría mejorar."),
+    (5, 6, 4, "Materiales adecuados y presentación clara."),
+    (7, 7, 5, "La instalación fue sencilla y el producto funciona bien."),
+    (8, 8, 2, "El acabado no cumplió mis expectativas; reseña de demostración."),
+    (9, 10, 4, "Buena relación entre características y precio."),
+)
+DEMO_SELLER_ORDERS = (1, 2, 3, 4, 5, 6, 7, 8, 9)
+DEMO_EXTRA_PACKAGES = ({"seller_order_id": 2, "package_no": 2},)
+EXISTING_SELLER_ORDERS = frozenset((1, 2, 3, 5, 6, 7, 9))
 STATUS_MAP = {"Pending": "pending", "Accepted": "preparing", "Preparing": "preparing",
               "Sent": "in_transit", "Delivered": "delivered", "Canceled": "canceled",
               "Returned": "returned"}
@@ -90,25 +104,53 @@ def extract(connection, report):
             for user in sorted(users)
         ]
         reviews = []
-        for user, product, rating in DEMO_REVIEWS:
+        for user, product, rating, comment in DEMO_REVIEWS:
             if user not in users or product not in products:
                 raise ValueError("Falta una referencia SQL para la reseña de demostración")
             reviews.append(fixture(
                 f"demo:review:{user}:{product}", {"user_id": user, "product_id": product, "product_sku": products[product]},
                 {"review_id": f"demo-review-{user}-{product}", "rating": rating,
-                 "comment": "Reseña documental de demostración", "verified_purchase": False, "status": True},
+                 "comment": comment, "verified_purchase": False, "status": True},
             ))
         shipments = []
-        for key in DEMO_SELLER_ORDERS:
+        shipment_specs = [(key, None) for key in DEMO_SELLER_ORDERS]
+        shipment_specs.extend((item["seller_order_id"], item["package_no"])
+                              for item in DEMO_EXTRA_PACKAGES)
+        if any(key == 10 for key, _ in shipment_specs):
+            raise ValueError("La orden 10 está cancelada y no admite un envío de demostración")
+        for key, package_no in shipment_specs:
             if key not in orders:
                 raise ValueError("Falta una orden de vendedor para el seguimiento de demostración")
             order = orders[key]
+            if order["fulfillment_status"] == "Canceled":
+                raise ValueError(f"La orden {key} está cancelada; no se genera seguimiento")
+            if package_no is not None and order["fulfillment_status"] != "Sent":
+                raise ValueError("El paquete adicional solo se admite para una orden marcada Sent")
+            shipment_id = f"demo-shipment-{key}"
+            tracking_number = f"DEMO-240537-{key}"
+            document_id = f"demo:shipment:seller-order:{key}"
+            event_status = "preparing" if key in EXISTING_SELLER_ORDERS else STATUS_MAP[order["fulfillment_status"]]
+            complementary = {
+                "shipment_id": shipment_id, "tracking_number": tracking_number,
+                "carrier": "Transportista de prueba", "estimated_delivery": None,
+                "events": [{"sequence_no": 1, "occurred_at": DEMO_DATE, "status": event_status}],
+            }
+            if package_no is not None:
+                document_id = f"demo:shipment:seller-order:{key}:package:{package_no}"
+                complementary.update({
+                    "shipment_id": f"demo-shipment-{key}-package-{package_no}",
+                    "tracking_number": f"DEMO-240537-{key}-P{package_no}",
+                    "package_no": package_no,
+                    "simulation_only": True,
+                })
+                event_status = STATUS_MAP[order["fulfillment_status"]]
+                complementary["events"] = [{
+                    "sequence_no": 1, "occurred_at": DEMO_DATE, "status": event_status
+                }]
             shipments.append(fixture(
-                f"demo:shipment:seller-order:{key}",
+                document_id,
                 {"seller_order_id": key, "seller_user_id": order["seller_id"], "order_status": order["fulfillment_status"]},
-                {"shipment_id": f"demo-shipment-{key}", "tracking_number": f"DEMO-240537-{key}",
-                 "carrier": "Transportista de prueba", "estimated_delivery": None,
-                 "events": [{"sequence_no": 1, "occurred_at": DEMO_DATE, "status": "preparing"}]},
+                complementary,
                 {"status": STATUS_MAP[order["fulfillment_status"]]},
             ))
         return dict(zip(DIRECT_FIELDS, (addresses, reviews, shipments), strict=True))
@@ -157,6 +199,10 @@ def run(target, snapshots, report, mode):
                 "derived_fields": {"status": "normalización de order_status"} if name == "col_shipment_tracking" else {},
                 "complementary_fields": sorted(set(doc) - direct.keys() - {"_id", "etl_hash", "demo"}
                                                - ({"status"} if name == "col_shipment_tracking" else set())),
+                "data_provenance": {
+                    field: "postgresql" if field in direct else "academic_demo"
+                    for field in doc if field not in {"_id", "etl_hash", "demo"}
+                },
                 "document_identity": "Identificador documental estable de la fixture MongoDB",
                 "references": [
                     {"field": field, "target": target, "id": doc[field]}

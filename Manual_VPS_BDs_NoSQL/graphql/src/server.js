@@ -1,6 +1,7 @@
 const express = require("express");
 const { createHandler } = require("graphql-http/lib/use/express");
 const {
+  GraphQLError,
   GraphQLSchema,
   GraphQLObjectType,
   GraphQLString,
@@ -11,15 +12,21 @@ const {
   GraphQLNonNull
 } = require("graphql");
 const { MongoClient } = require("mongodb");
+const { Pool } = require("pg");
 const { randomUUID } = require("node:crypto");
 const { createPublicSchema } = require("./public-schema");
+const { parsePrincipalGrants, parseAddressGrants, principalFromAuthorization, canAccess } = require("./security");
 
 const app = express();
 const PORT = Number(process.env.PORT || 4000);
 const MONGO_URI = process.env.MONGO_URI;
 const DB_NAME = process.env.MONGO_DB || "db_test";
-const COLECCION_PRUEBAS = "graphql_productos_prueba";
+const COLECCION_PRUEBAS = "graphql_productos_prueba"; // Legacy schema remains unreachable; never mounted.
 const useEtl = process.env.GRAPHQL_DATASET === "etl";
+const principalGrants = parsePrincipalGrants(process.env.GRAPHQL_PRINCIPAL_GRANTS);
+const addressGrants = parseAddressGrants(useEtl
+  ? process.env.GRAPHQL_ETL_ADDRESS_GRANTS
+  : process.env.GRAPHQL_ADDRESS_GRANTS);
 
 if (!MONGO_URI) {
   console.error("ERROR: Falta MONGO_URI");
@@ -28,17 +35,25 @@ if (!MONGO_URI) {
 
 const client = new MongoClient(MONGO_URI);
 const auditUri = process.env.GRAPHQL_AUDIT_MONGO_URI;
+const writeUri = process.env.GRAPHQL_WRITE_MONGO_URI;
+const pgDsn = process.env.GRAPHQL_POSTGRES_DSN;
+const trustedProxyIp = process.env.GRAPHQL_TRUSTED_PROXY_IP;
 if (useEtl && !auditUri) {
   throw new Error("El conjunto ETL requiere GRAPHQL_AUDIT_MONGO_URI");
 }
 const auditClient = useEtl ? new MongoClient(auditUri) : null;
+const writerClient = useEtl && writeUri ? new MongoClient(writeUri) : null;
+const pgPool = useEtl && pgDsn ? new Pool({ connectionString: pgDsn, max: 3, connectionTimeoutMillis: 5000 }) : null;
 
-async function auditAddress(subject, role, status) {
+async function auditAddress(event) {
   if (!auditClient) return;
   await auditClient.db(DB_NAME).collection("col_logs").insertOne({
-    _id: randomUUID(), timestamp: new Date(), source: "graphql", operation: "Read",
-    authenticated_user: subject, role, collection: "col_users_adress", document_id: null,
-    description: "userAddresses", operation_status: status
+    _id: randomUUID(), timestamp: new Date(), source: "graphql", operation: event.operation,
+    authenticated_user: event.subject || "anonymous", role: event.role || "not_registered",
+    source_ip: event.sourceIp || null, collection: event.collection,
+    document_id: event.documentId == null ? null : String(event.documentId),
+    description: String(event.description || "GraphQL operation").slice(0, 240),
+    operation_status: event.status, previous_data: event.previousData || null, new_data: event.newData || null
   });
 }
 
@@ -136,23 +151,60 @@ function consultaMongo(nombre, tipo, projection, pipeline) {
   return {
     type: new GraphQLList(tipo),
     args: {
-      limit: { type: GraphQLInt, defaultValue: 100 }
+      limit: { type: GraphQLInt, defaultValue: 100 },
+      userId: { type: GraphQLInt }
     },
-    resolve: async (_, { limit }) => {
+    resolve: async (_, { limit, userId }, context) => {
       if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
         throw new Error("El limite debe estar entre 1 y 100");
       }
-
       const collection = client.db(DB_NAME).collection(nombre);
-      if (pipeline) {
-        return collection.aggregate([...pipeline, { $project: projection }, { $limit: limit }],
-          { maxTimeMS: 5000 }).toArray();
+      const actor = principalFromAuthorization(context?.authorization, principalGrants, addressGrants);
+      const restriction = {};
+      if (useEtl && nombre === "col_shipment_tracking") {
+        if (actor.role === "buyer") {
+          await auditAddress({ subject: actor.subject, role: actor.role, operation: "Read",
+            collection: nombre, status: "denied", description: "compat buyer shipment access" });
+          throw new GraphQLError("El rol buyer no puede consultar seguimientos de envío", {
+            extensions: { code: "FORBIDDEN" }
+          });
+        }
+        if (actor.role === "seller") restriction.seller_user_id = actor.sellerUserId;
       }
-      return collection
-        .find({}, { projection })
-        .limit(limit)
-        .maxTimeMS(5000)
-        .toArray();
+      if (useEtl && nombre === "col_users_adress") {
+        if (!Number.isSafeInteger(userId) || userId < 1 || actor.role === "not_registered") {
+          await auditAddress({ subject: actor.subject, role: actor.role, operation: "Read",
+            collection: nombre, status: "denied", description: "compat userAddresses" });
+          throw new GraphQLError("Se requiere un token válido y userId", { extensions: { code: "UNAUTHENTICATED" } });
+        }
+        if (!canAccess(actor, "read", nombre, { user_id: userId })) {
+          await auditAddress({ subject: actor.subject, role: actor.role, operation: "Read",
+            collection: nombre, status: "denied", description: "compat userAddresses ownership" });
+          throw new GraphQLError("El token no autoriza consultar este usuario", { extensions: { code: "FORBIDDEN" } });
+        }
+      }
+      try {
+        let result;
+        if (pipeline) {
+          const stages = [];
+          if (Object.keys(restriction).length) stages.push({ $match: restriction });
+          if (nombre === "col_users_adress" && useEtl) stages.push({ $match: { user_id: userId } });
+          stages.push(...pipeline);
+          result = await collection.aggregate([...stages, { $project: projection }, { $limit: limit }],
+            { maxTimeMS: 5000 }).toArray();
+        } else {
+          const filter = { ...restriction };
+          if (nombre === "col_users_adress" && useEtl) filter.user_id = userId;
+          result = await collection.find(filter, { projection }).limit(limit).maxTimeMS(5000).toArray();
+        }
+        await auditAddress({ subject: actor.subject, role: actor.role, operation: "Read",
+          collection: nombre, status: "success", description: "compat " + nombre });
+        return result;
+      } catch (error) {
+        await auditAddress({ subject: actor.subject, role: actor.role, operation: "Read",
+          collection: nombre, status: "error", description: "compat " + nombre });
+        throw error;
+      }
     }
   };
 }
@@ -385,11 +437,25 @@ const publicHandler = createHandler({
     client.db(DB_NAME),
     useEtl ? process.env.GRAPHQL_ETL_ADDRESS_GRANTS : process.env.GRAPHQL_ADDRESS_GRANTS,
     useEtl,
-    auditAddress
+    auditAddress,
+    { writerDb: writerClient?.db(DB_NAME), pg: pgPool, principalGrantConfig: process.env.GRAPHQL_PRINCIPAL_GRANTS }
   ),
-  context: request => ({ authorization: request.raw.headers.authorization })
+  context: request => {
+    const raw = request.raw;
+    const peer = raw.socket?.remoteAddress?.replace(/^::ffff:/, "");
+    const sourceIp = trustedProxyIp && peer === trustedProxyIp ? raw.headers["x-real-ip"] : null;
+    return { authorization: raw.headers.authorization, sourceIp: typeof sourceIp === "string" ? sourceIp : null };
+  }
 });
-const legacyHandler = createHandler({ schema: legacySchema });
+const legacyHandler = createHandler({
+  schema: legacySchema,
+  context: request => {
+    const raw = request.raw;
+    const peer = raw.socket?.remoteAddress?.replace(/^::ffff:/, "");
+    const sourceIp = trustedProxyIp && peer === trustedProxyIp ? raw.headers["x-real-ip"] : null;
+    return { authorization: raw.headers.authorization, sourceIp: typeof sourceIp === "string" ? sourceIp : null };
+  }
+});
 
 const SANDBOX_EXAMPLE_QUERY = `query ExampleQuery {
   allReviews {
@@ -470,6 +536,12 @@ async function iniciarServidor() {
       await auditClient.connect();
       await auditClient.db(DB_NAME).command({ ping: 1 });
     }
+    if (writerClient) {
+      await writerClient.connect();
+      await writerClient.db(DB_NAME).command({ ping: 1 });
+    }
+    if (useEtl && (!writerClient || !pgPool)) throw new Error("Faltan credenciales técnicas para escritura/validación SQL");
+    if (pgPool) await pgPool.query("SELECT 1");
 
     console.log("Conexion con MongoDB establecida correctamente");
 
@@ -480,6 +552,8 @@ async function iniciarServidor() {
     console.error("Error al iniciar GraphQL:", error.message);
     await client.close();
     if (auditClient) await auditClient.close();
+    if (writerClient) await writerClient.close();
+    if (pgPool) await pgPool.end();
     process.exit(1);
   }
 }

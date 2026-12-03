@@ -1,43 +1,39 @@
-# Privilegios técnicos y funcionales
+# Matriz de privilegios comprobada
 
-## Privilegios aplicados en el corte definitivo
+Las identidades de negocio son grants Bearer de GraphQL con hash SHA-256 y vencimiento; no son roles nativos de MongoDB. Los seis tokens temporales de pruebas vencen el 2 de enero de 2027. El rol `not_registered` se representa por solicitud sin token. Los valores de token no se guardan en este documento ni en Git.
 
-El rastreo de Docker y los registros de autenticación atribuyó las conexiones adicionales de app_web a la validación temporal de GraphQL y a auditorías por túnel SSH. No se encontró un consumidor activo de app_movil. Las dos cuentas siguen habilitadas y conservan sus contraseñas.
+## Roles de la aplicación
 
-| Cuenta o rol | Domicilios, reseñas y seguimiento | col_logs |
-|---|---|---|
-| app_web, bdn_graphql_reader | Lectura de las tres colecciones a través del servicio. Sin inserción, actualización ni borrado | Sin lectura ni escritura |
-| app_movil, bdn_mobile_reader | Lectura de vw_public_reviews y vw_shipments_in_transit. Sin acceso directo a domicilios ni escrituras | Sin acceso |
-| bdn_etl_runner, bdn_etl_writer | Lectura, inserción y actualización. Sin borrado | Solo inserción |
-| bdn_graphql_auditor, bdn_graphql_audit_insert | Sin acceso | Solo inserción |
-| evaluador_lectura, cuenta de Mongo Express | Lectura de colecciones y vistas autorizadas | Lectura de la colección y de vw_logs_denied |
+| Rol | Identidad de prueba | Lectura | Inserción | Actualización | Eliminación | Restricción y prueba real |
+|---|---|---|---|---|---|---|
+| `superadmin` | Token privado temporal | Direcciones, reseñas y seguimientos | Sí | Sí | Sí | Consultó domicilio de usuario 1; CREATE/DELETE de domicilio temporal autorizados |
+| `admin` | Token privado temporal | Direcciones, reseñas y seguimientos | Sí | Sí | Sí | Consultó domicilio de usuario 1; CREATE/DELETE de domicilio temporal autorizados |
+| `seller` | Identidad seller 4 | Seguimientos de su vendedor | Seguimientos propios y órdenes compatibles | Datos documentales permitidos | Seguimientos propios | CREATE/UPDATE/DELETE de seguimiento de orden 4 autorizado; intento sobre orden 2 denegado |
+| `buyer` | Identidad buyer 6 | Sus domicilios y reseñas | Sus documentos | Sus documentos | Sus documentos | CRUD real de domicilio/reseña; lectura de user 1 y actualización de reseña ajena denegadas |
+| `support` | Token privado temporal | Seguimiento | No | No | No | Lectura de seguimiento permitida; consulta de domicilio denegada |
+| `common` | Token privado temporal | Reseñas y seguimiento públicos | No | No | No | Paginación pública permitida; creación de domicilio denegada |
+| `not_registered` | Sin credencial | Reseñas y seguimiento públicos | No | No | No | Lectura pública de reseñas permitida; domicilio y mutación sin token denegados con `UNAUTHENTICATED` |
 
-Las pruebas autenticadas rechazaron la lectura y el borrado de logs por app_web. También rechazaron la modificación y el borrado de logs y la lectura de reseñas por la cuenta exclusiva de auditoría. Los roles funcionales de negocio detallados más abajo siguen siendo una propuesta, excepto el control público de reseñas y el permiso Bearer por titular que GraphQL aplica realmente. La autenticación individual de app_movil no se probó porque no se usó su contraseña; el alcance de su rol se verificó desde el catálogo.
+## Cuentas y roles nativos MongoDB
 
-## Estado en producción
+| Cuenta/rol | Base/colección | Lectura | Insertar | Actualizar | Eliminar | Prueba/observación |
+|---|---|---:|---:|---:|---:|---|
+| `admin_nosql` | `admin` | Administrativa | Administrativa | Administrativa | Administrativa | Usuario nativo con rol `root`; credencial no se modificó |
+| `app_web` / `bdn_graphql_reader` | Domicilios, reseñas, seguimientos y colecciones heredadas del API | Sí | No | No | No | `col_logs.update_one` denegado con código 13 |
+| `bdn_graphql_mutator` | Tres colecciones funcionales | Sí | Sí | Sí | Sí | No incluye privilegios sobre `col_logs`; intento de actualización de auditoría denegado con código 13 |
+| `bdn_graphql_auditor` / `bdn_graphql_audit_insert` | `col_logs` | No | Sí | No | No | Inserción usada por eventos reales del API |
+| `bdn_etl_runner` / `bdn_etl_writer` | Colecciones de negocio y registro de auditoría | Sí | Sí | Sí en colecciones ETL | No permiso de borrar auditoría | Cuenta instrumental del ETL |
+| `app_movil` / `bdn_mobile_reader` | `vw_public_reviews`, `vw_shipments_in_transit` | Sí | No | No | No | Lectura limitada a vistas |
+| `usuario_consulta` / `rol_consulta` | `vw_public_reviews`, `vw_shipments_in_transit` | Sí | No | No | No | Se retiró el permiso previo de lectura a todas las colecciones; contraseña conservada |
+| `evaluador_lectura` | Dos vistas públicas y metadatos de `system.views` | Sí | No | No | No | Permisos efectivos confirmados; sin `find` en domicilios ni logs. La ruta de catálogo de Mongo Express funciona, pero la versión estable activa redirige al abrir vistas por su llamada a estadísticas. No se modificó su contraseña ni se amplió su lectura. |
+| `mongoexpress_evaluator_ro` | Propuesta, no creada | Solo lectura de las cuatro colecciones y cinco vistas | No | No | No | Pendiente de autorización. Identidad fija de backend para la interfaz detrás de Basic Auth Nginx; alcance `db_test` únicamente. Diseño y pruebas requeridas en `auditoria/PROPUESTA_MONGO_EXPRESS_LECTURA_EVALUACION.md`. |
 
-GraphQL se autentica como `app_web`; Mongo Express, como `evaluador_lectura`. Los logs de MongoDB muestran 14 conexiones exitosas de `app_web` desde la IP actual de GraphQL, y otras dos desde una IP anterior de la red y su gateway sin atribución concluyente. No se encontró un consumidor verificable de `app_movil`; la ausencia de un registro reciente no prueba que esté sin uso.
+MongoDB no aplica restricciones de propiedad por documento en sus roles nativos. Las cuentas buyer/seller no reciben usuarios ni credenciales MongoDB; GraphQL valida titularidad antes de leer o mutar. `app_web` es una credencial de servicio privada del contenedor, no una cuenta entregada al usuario final. Si se entrega esa credencial a terceros, la restricción por propietario podría eludirse; no debe distribuirse.
 
-Las dos cuentas con `readWrite` mantuvieron sus roles, usuarios y contraseñas. `readWrite` cubre las colecciones no reservadas de la base, incluida una futura `col_logs`; sumar un rol menor no quita esos permisos. El respaldo privado contiene roles y privilegios efectivos. No hay prueba productiva de los siete roles funcionales ni un cambio de privilegios aplicado. [Roles incorporados](https://www.mongodb.com/docs/manual/reference/built-in-roles/?deployment-type=self) · [Reglas de autorización](https://www.mongodb.com/docs/manual/core/authorization/)
+Mongo Express usa una sola URI MongoDB de backend: las cuentas Basic Auth de Nginx no se traducen a identidades MongoDB. Por ello no se reutilizará `evaluador_lectura` para exponer colecciones completas. La cuenta de lectura académica dedicada está propuesta, pero aún no implementada.
 
-| Identidad | Alcance preparado | Restricciones |
-|---|---|---|
-| Lector SQL del ETL | SELECT sobre tablas relacionales usadas por la extracción | Sin DDL ni DML; transacción de solo lectura |
-| `bdn_etl_writer` | Metadatos de colecciones, lectura e inserción/actualización de tres colecciones y únicamente inserción en `col_logs` | Sin borrado, cambio de validadores, administración ni edición de auditoría |
-| `bdn_graphql_audit_insert` | Inserción en `col_logs` | Sin lectura ni actualización de logs |
-| Cuenta de lectura GraphQL | Lectura acotada a los orígenes canónicos y las consultas heredadas activas | Sin escritura; los permisos de aplicación validan el acceso al domicilio |
-| Mongo Express | Cuenta de lectura ya existente y Basic Auth en Nginx | Mantener modo de solo lectura; la interfaz no concede permisos del motor |
+## PostgreSQL de referencia
 
-`07_roles_etl.js` prepara los dos roles nativos nuevos. Se probaron en la instancia aislada con cuentas de prueba. En producción, `app_web` y `app_movil` tienen permisos amplios `readWrite` sobre `db_test`. Esas cuentas podrían modificar `col_logs` si se creara antes de acotar sus privilegios. MongoDB no resta permisos a un rol heredado mediante un rol adicional. Antes de activar las colecciones, autorizar el reemplazo de permisos amplios por permisos explícitos tras comprobar consumidores. Conservar la cuenta y su contraseña; exportar los roles previos para revertir la asignación.
+La cuenta `graphql_reference_240537` puede conectar a `ecommerce`, leer `tb_users.id`, `tb_products.id/sku` y `tb_buyer_orders.id/seller_id/fulfillment_status`. Lectura de `tb_users.id` funcionó; `SELECT * FROM tb_users LIMIT 0` fue denegado por privilegios insuficientes. No tiene permisos para escribir datos ni consultar la columna de contraseña.
 
-| Rol de negocio | Política prevista |
-|---|---|
-| superadmin | Administración funcional y lectura de auditoría, sin equivalencia automática con `root` |
-| admin | Operaciones funcionales autorizadas, sin edición de auditoría |
-| seller | Solo órdenes y reseñas de sus productos y envíos permitidos |
-| buyer | Solo domicilios y reseñas propios, con validación de compra y orden |
-| support | Proyección mínima de seguimiento y transiciones autorizadas |
-| common | Información pública autorizada, sin escritura |
-| not_registered | Consultas públicas de reseñas, sin acceso a domicilios |
-
-El modo ETL prueba acceso público y alcance Bearer de comprador. La asignación de los siete roles de negocio y sus pruebas completas siguen pendientes. Los permisos históricos Bearer se guardan aparte de `GRAPHQL_ETL_ADDRESS_GRANTS`. Un ID numérico igual en ambos conjuntos no transfiere una autorización.
+Las pruebas de inicio de sesión de `admin_nosql` y `usuario_consulta` desde Windows a través del túnel SSH están pendientes; los permisos efectivos se verificaron desde la cuenta administrativa del VPS.
