@@ -2,7 +2,7 @@
 
 La lista oficial independiente `Lista_Verificacion_Unidad_2_NoSQL.pdf` no se encontró. Esta matriz utiliza provisionalmente los indicadores y pesos indicados en la solicitud; no es una calificación oficial. El criterio por indicador es binario. Las capturas académicas y la conexión externa mongosh desde Windows siguen pendientes.
 
-**Nota de verificación posterior:** Mongo Express 1.0.2 productivo acredita autenticación y catálogo, pero no la navegación a vistas ni colecciones restringidas. Una corrección de manejo de metadatos dio HTTP 200 en pruebas aisladas; la identidad de evaluación dedicada y el despliegue están pendientes de aprobación. Esto no cambia por sí solo los puntos atribuidos a indicadores técnicos MongoDB/Views; la evidencia de consulta de vistas está en mongosh/GraphQL, no en la interfaz. Detalle: `auditoria/INCIDENTE_MONGO_EXPRESS_20261203.md`.
+**Verificación posterior:** la imagen parcheada de Mongo Express está activa. Se comprobaron la autenticación, el catálogo de diez elementos, las nueve rutas de datos y los recursos CSS/JS. Los indicadores correspondientes ya tenían su puntuación asignada. [Informe del incidente](INCIDENTE_MONGO_EXPRESS_20261203.md)
 
 | N.º | Indicador | Máx. | Evidencia observada | Estado | Acreditados | Observaciones |
 |---:|---|---:|---|---|---:|---|
@@ -15,7 +15,7 @@ La lista oficial independiente `Lista_Verificacion_Unidad_2_NoSQL.pdf` no se enc
 | 7 | PostgreSQL de Unidad 1 conservado | 2 | 4 tablas y 33 filas en producción | CUMPLE | 2 | Sin DDL/DML de negocio en esta etapa |
 | 8 | pgAdmin Web conservado | 2 | Endpoint HTTPS devuelve redirección de autenticación | CUMPLE | 2 | Captura de sesión iniciada pendiente |
 | 9 | MongoDB estable inicializado | 2 | MongoDB 7.0.48, autenticación, datos y validadores | CUMPLE | 2 | Conexión interna comprobada |
-| 10 | Mongo Express inicializado | 2 | Ruta HTTPS devuelve 401 sin credenciales | CUMPLE | 2 | Autenticación habilitada |
+| 10 | Mongo Express inicializado | 2 | Catálogo y nueve rutas verificadas por HTTPS autenticado | CUMPLE | 2 | Cinco definiciones de `system.views` verificadas por loopback |
 | 11 | GraphQL desplegado y documentado | 2 | API activa, Sandbox, catálogo y mutaciones | CUMPLE | 2 | Recreación exclusiva de GraphQL |
 | 12 | Redes, volúmenes, entorno y salud | 2 | Compose válido, red/volúmenes, cinco contenedores activos | CUMPLE | 2 | No hay healthcheck Compose definido; estado activo comprobado |
 | 13 | Puerto MongoDB válido y documentado | 2 | MongoDB enlazado a `127.0.0.1:27017` | CUMPLE | 2 | No se publica el puerto directo |
@@ -46,7 +46,7 @@ La lista oficial independiente `Lista_Verificacion_Unidad_2_NoSQL.pdf` no se enc
 | 38 | Diez documentos por colección funcional | 2 | 10 domicilios, 10 reseñas, 10 seguimientos | CUMPLE | 2 | 30 documentos funcionales |
 | 39 | Consistencia SQL–NoSQL | 2 | 60 referencias, 60 válidas, 0 inválidas | CUMPLE | 2 | Incluye vendedor y estado de orden |
 | 40 | Índices justificados | 1 | Índices inspeccionados | CUMPLE | 1 | Sin índices redundantes nuevos |
-| 41 | Cinco vistas MongoDB | 1 | Cinco vistas consultadas | CUMPLE | 1 | Conteos en manifiesto |
+| 41 | Cinco vistas MongoDB | 1 | Cinco vistas consultadas por HTTPS y cinco definiciones en `system.views` por loopback | CUMPLE | 1 | `vw_seller_reviews` devuelve cero filas |
 | 42 | Consultas optimizadas y consistentes | 2 | `executionStats` seleccionó tres índices | CUMPLE | 2 | 1 clave/1 documento para un resultado |
 | 43 | CREATE autorizado y persistencia | 2 | CREATE real en tres tipos y READ posterior | CUMPLE | 2 | Documentos temporales eliminados |
 | 44 | READ con filtros/proyección | 2 | Consultas por producto, páginas, titular y tracking | CUMPLE | 2 | Cinco páginas reales |
@@ -77,3 +77,6 @@ La lista oficial independiente `Lista_Verificacion_Unidad_2_NoSQL.pdf` no se enc
 | **Total** | **1–56** | **100** | **84** | **16** |
 
 Estimación provisional: **84/100 = 8.4/10 y 84 %**. No representa una calificación del docente y puede cambiar al cotejar la lista oficial. El criterio crítico 2 (autenticación y persistencia tras reinicio) está comprobado; el criterio crítico 7 sigue pendiente de ejecutar mongosh desde Windows.
+
+La suma de las 56 filas da 46 indicadores acreditados y 10 pendientes. Los indicadores 3–4 suman 4 puntos, 17–18 suman 4, 50–54 suman 6 y 56 aporta 2. Las comprobaciones nuevas de Mongo Express respaldan indicadores ya acreditados.
+

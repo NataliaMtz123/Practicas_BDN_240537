@@ -8,7 +8,7 @@ Fecha de comprobación: 3 de diciembre de 2026. El resultado procede de lecturas
 
 ## MongoDB operativo
 
-`db_test` contiene exactamente cuatro colecciones nativas, cinco vistas y `system.views`. Las colecciones funcionales tienen 10 documentos cada una. `col_logs` conserva los 59 eventos de la línea base y contiene eventos posteriores reales de ETL y GraphQL. Después de la prueba de persistencia se observaron 427 eventos (355 GraphQL); cinco incluyen IP verificable y 350 la dejan nula. El detalle se conserva en [el manifiesto de consistencia de producción](MANIFIESTO_CONSISTENCIA_PRODUCCION.json). El conteo de auditoría es acumulativo.
+`db_test` contiene exactamente cuatro colecciones nativas, cinco vistas y `system.views`. Las colecciones funcionales tienen 10 documentos cada una. `col_logs` conserva los 59 eventos de la línea base y contiene eventos posteriores reales de ETL y GraphQL. Después de la prueba de persistencia se observaron 427 eventos (355 GraphQL), cinco con IP verificable y 350 con IP nula. El conteo de auditoría es acumulativo. [Prueba de persistencia](PRUEBA_PERSISTENCIA_20261203.md)
 
 | Colección | Referencia comprobada en PostgreSQL | Campos documentales complementarios |
 |---|---|---|
@@ -30,7 +30,7 @@ El total incluye los IDs SQL usados en cada fila del JSON. Los comentarios, domi
 
 ## ETL e idempotencia
 
-El primer `--apply` de producción dejó 10 domicilios sin cambios, creó siete reseñas y tres seguimientos; las tres reseñas y siete seguimientos anteriores se preservaron sin cambios. La segunda ejecución `--apply` dejó los 30 documentos sin cambios. Ambos manifiestos registran por campo la fuente SQL o documental y los resultados por documento. Véanse [`MANIFIESTO_EXTRACCION.json`](MANIFIESTO_EXTRACCION.json) y [`MANIFIESTO_IDEMPOTENCIA_PRODUCCION.json`](MANIFIESTO_IDEMPOTENCIA_PRODUCCION.json).
+El primer `--apply` de producción dejó 10 domicilios sin cambios y creó siete reseñas y tres seguimientos. Las tres reseñas y siete seguimientos anteriores se preservaron. La segunda ejecución `--apply` dejó los 30 documentos sin cambios. El manifiesto de extracción está disponible en el repositorio. El JSON específico de idempotencia no se encontró en esta carpeta. [Manifiesto de extracción](MANIFIESTO_EXTRACCION.json)
 
 ## Vistas, índices y validadores
 

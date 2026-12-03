@@ -169,6 +169,8 @@ Rol: propietario, admin o superadmin.
 mutation DeleteAddress($id: ID!) { deleteAddress(id: $id) }
 ```
 
+Variable `id` del documento temporal devuelto por `createAddress`. La operación permite retirar ese domicilio y comprobar que la colección conserva sus diez documentos funcionales.
+
 Resultado real: `{"data":{"deleteAddress":true}}`; el ID temporal dejó de estar disponible y el total final siguió en 10.
 
 ### `createReview(productId, rating, comment)` — CREATE
@@ -195,6 +197,8 @@ mutation UpdateReview($id: ID!) {
 }
 ```
 
+Variable `id` devuelta por `createReview`. La operación permite modificar la calificación de la reseña.
+
 Resultado real: `{"data":{"updateReview":{"id":"graphql:review:d4609f7c-4dc7-40e6-9089-3e515bde9390","rating":4}}}`.
 
 ### `deleteReview(id)` — DELETE
@@ -202,6 +206,8 @@ Resultado real: `{"data":{"updateReview":{"id":"graphql:review:d4609f7c-4dc7-40e
 ```graphql
 mutation DeleteReview($id: ID!) { deleteReview(id: $id) }
 ```
+
+Variable `id` devuelta por `createReview`. La operación retira la reseña temporal.
 
 Resultado real: `{"data":{"deleteReview":true}}`; no se eliminó una reseña funcional.
 
@@ -230,6 +236,8 @@ mutation UpdateShipment($id: ID!) {
 }
 ```
 
+Variable `id` devuelta por `createShipmentTracking`. La operación permite actualizar el transportista.
+
 Resultado real: `{"data":{"updateShipmentTracking":{"id":"graphql:shipment:acb0f767-acb8-429f-b8c0-c51c2602eb64","seller_order_id":4}}}`.
 
 ### `deleteShipmentTracking(id)` — DELETE
@@ -237,6 +245,8 @@ Resultado real: `{"data":{"updateShipmentTracking":{"id":"graphql:shipment:acb0f
 ```graphql
 mutation DeleteShipment($id: ID!) { deleteShipmentTracking(id: $id) }
 ```
+
+Variable `id` devuelta por `createShipmentTracking`. La operación retira el seguimiento temporal.
 
 Resultado real: `{"data":{"deleteShipmentTracking":true}}`; el documento temporal fue eliminado. La colección final conserva 10 seguimientos.
 

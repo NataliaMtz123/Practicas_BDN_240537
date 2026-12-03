@@ -24,7 +24,7 @@ El catálogo MongoDB se limita a las cuatro colecciones anteriores, cinco vistas
 
 La primera ejecución ETL creó siete reseñas y tres seguimientos; la segunda dejó sin cambio los 30 documentos funcionales. Las reseñas tienen `verified_purchase:false`. Los nuevos seguimientos cubren órdenes 4 y 8, además de un paquete simulado único de la orden 2 (Sent); no se creó seguimiento de la orden 10 cancelada. No se modificó PostgreSQL.
 
-La auditoría de consistencia comprobó 60 referencias, 60 válidas, cero huérfanas, cero tipos incompatibles y cero no verificables. Incluye IDs SQL, coincidencia de SKU y correspondencia vendedor/orden/estado. Los atributos narrativos son contenido complementario académico de MongoDB. El manifiesto detallado está en [MANIFIESTO_CONSISTENCIA_PRODUCCION.json](MANIFIESTO_CONSISTENCIA_PRODUCCION.json).
+La auditoría de consistencia comprobó 60 referencias, 60 válidas, cero huérfanas, cero tipos incompatibles y cero no verificables. Incluye IDs SQL, coincidencia de SKU y correspondencia vendedor/orden/estado. Los atributos narrativos son contenido complementario académico de MongoDB. [Consistencia SQL–NoSQL](CONSISTENCIA_SQL_NOSQL.md) · [Prueba de persistencia](PRUEBA_PERSISTENCIA_20261203.md)
 
 ## Roles, Schemas, índices y seguridad
 
@@ -57,3 +57,12 @@ Ocho criterios críticos: 1–6 y 8 comprobados, incluido el criterio 2 con comp
 Pendiente del usuario: ejecutar el túnel SSH/mongosh desde Windows y guardar capturas sin secretos. La prueba de persistencia está en [PRUEBA_PERSISTENCIA_20261203.md](PRUEBA_PERSISTENCIA_20261203.md). El PDF final, operaciones Git de publicación y cambios en otros proyectos no se realizaron.
 
 Véanse [la matriz provisional](MATRIZ_CUMPLIMIENTO_56_INDICADORES.md), [la guía de evidencias](../evidencias/GUIA_EVIDENCIAS_FINALES.md), [el catálogo GraphQL](../graphql/consultas.md) y [el plan de recuperación](../docs/PLAN_RECUPERACION.md).
+## Verificación posterior al intento de despliegue
+
+Se verificaron cuatro tablas PostgreSQL y 33 filas, cuatro colecciones de aplicación con validadores e índices, cinco vistas, `system.views`, 430 eventos de auditoría y 60 de 60 referencias válidas. Se mantuvieron los cinco contenedores y los tres volúmenes originales. HTTPS respondió con 200 en portada, redirección de pgAdmin a inicio de sesión y 401 anónimo en Mongo Express. Los POST reales devolvieron 10 resultados para `allReviews` y 10 para `sendingTracking` en su versión de compatibilidad.
+
+El intento de despliegue de Mongo Express se revirtió. La imagen derivada mostró los diez objetos del catálogo y diez filas de `col_logs`, pero la comprobación del título HTML detuvo las demás pruebas. El alcance parcial conserva la puntuación provisional de 84/100.
+
+El despliegue posterior dejó activa la imagen `natalia-nosql-mongo-express:evaluation-20261203` tras el restablecimiento autorizado de la cuenta técnica. La validación autenticada comprobó los diez objetos del catálogo, HTTP 200 en nueve rutas y ocho recursos CSS/JS. Mongo Express quedó activo con cero reinicios. Se conservaron los cuatro contenedores restantes y los tres volúmenes originales. PostgreSQL conserva 33 filas en cuatro tablas. MongoDB conserva los 30 documentos funcionales y el conteo de auditoría observado al cierre fue de 436 eventos. La comprobación de referencias anterior registró 60 de 60 válidas. Los dos POST de GraphQL respondieron con datos y la introspección confirmó cuatro consultas y nueve mutaciones en el endpoint principal.
+
+Con el permiso final `find` sobre `db_test.system.views`, Mongo Express devolvió HTTP 200 por loopback y renderizó las cinco definiciones. El rol efectivo mantiene alcance exclusivo de lectura y `evaluador_lectura` conserva sus restricciones. La ruta HTTPS devolvió 401 sin credenciales. Falta la captura de esa ruta con una sesión HTTPS autorizada. [Informe del incidente](INCIDENTE_MONGO_EXPRESS_20261203.md)

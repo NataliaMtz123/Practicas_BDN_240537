@@ -20,9 +20,9 @@ El proyecto `natalia-nosql` de Docker Compose integra PostgreSQL, pgAdmin, Mongo
 | pgAdmin | <https://xicode.site/pgadmin/browser/> |
 | Mongo Express | <https://xicode.site/express/db/db_test/> |
 | GraphQL / Apollo Sandbox | <https://xicode.site/graphql> |
-| GraphQL de compatibilidad y seguimiento | <https://xicode.site/graphql?version=1> |
 
-Mongo Express y pgAdmin solicitan autenticación. Mongo Express autentica en Nginx con Basic Auth y usa una única identidad fija de MongoDB para las solicitudes; las credenciales HTTP no se mapean a usuarios MongoDB distintos. El catálogo de Mongo Express funciona, pero la versión estable 1.0.2 redirige al abrir vistas por un error al pedir estadísticas de una vista. La cuenta `evaluador_lectura` permanece limitada. La corrección probada en aislamiento y la cuenta de evaluación dedicada están pendientes de aprobación de despliegue; véase [incidente](auditoria/INCIDENTE_MONGO_EXPRESS_20261203.md) y [propuesta](auditoria/PROPUESTA_MONGO_EXPRESS_LECTURA_EVALUACION.md). GraphQL responde por HTTPS; las consultas de reseñas y seguimiento son públicas y la consulta de domicilios requiere Bearer.
+
+Mongo Express usa Basic Auth de Nginx para los evaluadores autorizados y una cuenta MongoDB dedicada de solo lectura para todas las sesiones. La imagen parcheada está activa y se verificaron el catálogo de diez elementos, las cuatro colecciones, las cinco vistas y los recursos CSS y JavaScript. La cuenta `evaluador_lectura` conserva sus restricciones. pgAdmin requiere iniciar sesión. GraphQL responde por HTTPS con consultas públicas de reseñas y seguimiento y acceso a domicilios mediante Bearer. [Informe del incidente](auditoria/INCIDENTE_MONGO_EXPRESS_20261203.md)
 
 ## Datos y consistencia
 
@@ -49,7 +49,7 @@ El catálogo operativo contiene cuatro colecciones nativas, cinco vistas y la co
 
 Los identificadores de usuario, producto y orden se cotejan con PostgreSQL. Domicilios, comentarios, calificaciones y detalles de transporte son datos documentales de demostración. Todas las reseñas tienen `verified_purchase: false`; no se atribuyen a compras que la estructura SQL no demuestra. La orden 10 está cancelada y no tiene seguimiento.
 
-El inventario y los resultados por documento están en [auditoría SQL–NoSQL](auditoria/CONSISTENCIA_SQL_NOSQL.md), [manifiesto de carga](auditoria/MANIFIESTO_EXTRACCION.json), [resultado idempotente](auditoria/MANIFIESTO_IDEMPOTENCIA_PRODUCCION.json) y [reporte de consistencia](auditoria/MANIFIESTO_CONSISTENCIA_PRODUCCION.json).
+El inventario, la carga y la comprobación posterior al reinicio se documentan en la [auditoría SQL–NoSQL](auditoria/CONSISTENCIA_SQL_NOSQL.md), el [manifiesto de carga](auditoria/MANIFIESTO_EXTRACCION.json) y la [prueba de persistencia](auditoria/PRUEBA_PERSISTENCIA_20261203.md).
 
 ## Tecnologías
 
@@ -81,7 +81,7 @@ El ETL es idempotente, comprueba referencias antes de escribir, conserva documen
 
 Los scripts reproducibles son `mongodb/01_users_roles.js` a `mongodb/06_tests_crud.js`. Los validadores de las tres colecciones funcionales son estrictos (`strict/error`); en producción se verificó el rechazo de documentos incompletos. Los índices y las vistas existentes se mantienen, y las consultas de referencia usan índices confirmados por `explain("executionStats")`.
 
-Los siete roles de negocio (`superadmin`, `admin`, `seller`, `buyer`, `support`, `common`, `not_registered`) se aplican en GraphQL mediante grants Bearer con hash y vencimiento. No son roles nativos de MongoDB. Los roles nativos limitan cuentas de aplicación por colección y acción. `usuario_consulta` solo lee las vistas públicas. `evaluador_lectura` también puede listar el catálogo para Mongo Express y consultar metadatos de vistas; no puede leer domicilios ni logs. No se cambiaron contraseñas. Véase [matriz de privilegios](auditoria/MATRIZ_PRIVILEGIOS.md).
+Los siete roles de negocio (`superadmin`, `admin`, `seller`, `buyer`, `support`, `common`, `not_registered`) se aplican en GraphQL mediante grants Bearer con hash y vencimiento. Los roles nativos limitan cuentas de aplicación por colección y acción. `usuario_consulta` solo lee las vistas públicas. `evaluador_lectura` también puede listar el catálogo y consultar metadatos de vistas, con acceso a domicilios y logs denegado. El restablecimiento autorizado se limitó a `mongoexpress_evaluator_ro`. [Matriz de privilegios](auditoria/MATRIZ_PRIVILEGIOS.md)
 
 ## GraphQL y autenticación
 

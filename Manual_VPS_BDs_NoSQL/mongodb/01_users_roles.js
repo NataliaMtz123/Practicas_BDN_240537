@@ -14,6 +14,10 @@ const expectedRoles = {
       actions: collection.startsWith("col_") ? ["find", "collStats", "listIndexes"] : ["find"]
     })),
     {
+      resource: { db: "db_test", collection: "system.views" },
+      actions: ["find"]
+    },
+    {
       resource: { db: "db_test", collection: "" },
       actions: ["listCollections", "dbStats"]
     }

@@ -17,10 +17,9 @@ Documentación de la base NoSQL desplegada en MongoDB 7.0.48 dentro del VPS.
 ## Estado
 
 - Base de datos: `db_test`
-- Colecciones: `user_addresses`, `product_reviews`, `sending_tracking`
-- Documentos auditados: 44
-- Vistas: 5
-- Índices: 9
-- Validadores JSON Schema: 3 en modo `strict`
+- Colecciones: `col_users_adress`, `col_products_reviews`, `col_shipment_tracking` y `col_logs`.
+- Documentos funcionales: 30, diez por cada colección de negocio.
+- Cinco vistas y `system.views`, con lectura de las definiciones habilitada para la cuenta técnica de Mongo Express.
+- Las cuatro colecciones cuentan con validadores e índices. [Auditoría de producción](../auditoria/AUDITORIA_FINAL.md)
 
-La información marcada como pendiente en [`esquemas.md`](./esquemas.md) no debe considerarse confirmada hasta exportar los validadores y las definiciones completas de las vistas desde el entorno autorizado.
+Los documentos de esta sección que usan los nombres `user_addresses`, `product_reviews` y `sending_tracking` describen el conjunto histórico. Usa la auditoría final y los scripts versionados como referencia del despliegue actual.

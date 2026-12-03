@@ -25,12 +25,12 @@ Las identidades de negocio son grants Bearer de GraphQL con hash SHA-256 y venci
 | `bdn_etl_runner` / `bdn_etl_writer` | Colecciones de negocio y registro de auditoría | Sí | Sí | Sí en colecciones ETL | No permiso de borrar auditoría | Cuenta instrumental del ETL |
 | `app_movil` / `bdn_mobile_reader` | `vw_public_reviews`, `vw_shipments_in_transit` | Sí | No | No | No | Lectura limitada a vistas |
 | `usuario_consulta` / `rol_consulta` | `vw_public_reviews`, `vw_shipments_in_transit` | Sí | No | No | No | Se retiró el permiso previo de lectura a todas las colecciones; contraseña conservada |
-| `evaluador_lectura` | Dos vistas públicas y metadatos de `system.views` | Sí | No | No | No | Permisos efectivos confirmados; sin `find` en domicilios ni logs. La ruta de catálogo de Mongo Express funciona, pero la versión estable activa redirige al abrir vistas por su llamada a estadísticas. No se modificó su contraseña ni se amplió su lectura. |
+| `evaluador_lectura` | Dos vistas públicas y metadatos de `system.views` | Sí | No | No | No | Permisos efectivos confirmados. Carece de `find` en domicilios y logs. |
 | `mongoexpress_evaluator_ro` | Propuesta, no creada | Solo lectura de las cuatro colecciones y cinco vistas | No | No | No | Pendiente de autorización. Identidad fija de backend para la interfaz detrás de Basic Auth Nginx; alcance `db_test` únicamente. Diseño y pruebas requeridas en `auditoria/PROPUESTA_MONGO_EXPRESS_LECTURA_EVALUACION.md`. |
 
 MongoDB no aplica restricciones de propiedad por documento en sus roles nativos. Las cuentas buyer/seller no reciben usuarios ni credenciales MongoDB; GraphQL valida titularidad antes de leer o mutar. `app_web` es una credencial de servicio privada del contenedor, no una cuenta entregada al usuario final. Si se entrega esa credencial a terceros, la restricción por propietario podría eludirse; no debe distribuirse.
 
-Mongo Express usa una sola URI MongoDB de backend: las cuentas Basic Auth de Nginx no se traducen a identidades MongoDB. Por ello no se reutilizará `evaluador_lectura` para exponer colecciones completas. La cuenta de lectura académica dedicada está propuesta, pero aún no implementada.
+Mongo Express usa una sola URI MongoDB de backend para todas las sesiones Basic Auth. La imagen parcheada usa `mongoexpress_evaluator_ro` con el rol exclusivo `mongoexpress_evaluator_readonly`. Tiene `find`, `collStats` y `listIndexes` sobre las cuatro colecciones de aplicación, `find` sobre cinco vistas y `listCollections` y `dbStats` en `db_test`. Sobre `db_test.system.views` tiene exclusivamente `find` para mostrar las cinco definiciones. El rol carece de acciones de escritura y privilegios sobre otras bases.
 
 ## PostgreSQL de referencia
 

@@ -48,17 +48,17 @@ Las pruebas marcadas **comprobadas en producción** ya tienen resultados técnic
 - Ventana 1, conservar abierta:
 
 ```powershell
-ssh -N -L 27018:127.0.0.1:27017 ubuntu@148.113.247.81
+ssh -N -o ExitOnForwardFailure=yes -L 127.0.0.1:27018:127.0.0.1:27017 ubuntu@148.113.247.81
 ```
 
 - Verifica el host SSH con la huella confirmada `SHA256:DkxhmR1yPPNb7n7uqfmm4tYzLGNX6Pr4G9Y4XJ3ytr8` si aparece el aviso. Escribe la contraseña SSH en el prompt; no la incluyas en el comando.
 - Ventana 2:
 
 ```powershell
-mongosh --host 127.0.0.1 --port 27018 --username admin_nosql --authenticationDatabase admin
+mongosh "mongodb://127.0.0.1:27018/db_test?authSource=admin" --username admin_nosql --eval 'printjson(db.getCollectionInfos().map(x => x.name).sort())' --password
 ```
 
-- Mongosh solicitará contraseña interactivamente. Luego ejecuta: `db.getSiblingDB("db_test").getCollectionInfos()`.
+- Mongosh solicitará la contraseña interactivamente y mostrará los nombres del catálogo.
 - Resultado esperado: el catálogo de 10 elementos. No publiques usuarios/roles administrativos ni cadenas de conexión.
 
 ### C-03 — `C03_mongosh_limitado_tunel.png` — pendiente desde Windows
@@ -66,11 +66,10 @@ mongosh --host 127.0.0.1 --port 27018 --username admin_nosql --authenticationDat
 - Indicadores: 18, 2 puntos. Misma ventana de túnel. Cuenta: `usuario_consulta`, autenticación `db_test`.
 
 ```powershell
-mongosh --host 127.0.0.1 --port 27018 --username usuario_consulta --authenticationDatabase db_test db_test
+mongosh "mongodb://127.0.0.1:27018/db_test?authSource=db_test" --username usuario_consulta --eval 'printjson({resenaVisible: db.vw_public_reviews.findOne({}, {_id: 1}) !== null}); for (const n of [''col_users_adress'', ''col_logs'']) { try { db.getCollection(n).findOne(); throw new Error(n) } catch (e) { if (e.code !== 13) throw e; printjson({coleccion: n, denegado: e.code}) } }' --password
 ```
 
-- Contraseña al prompt. Consulta permitida: `db.vw_public_reviews.findOne({}, {_id: 0})`.
-- Consulta denegada: `db.col_users_adress.findOne()`; espera `Unauthorized` (código 13). Otra denegación esperada: `db.col_logs.findOne()`.
+- Escribe la contraseña en el prompt. La salida esperada muestra `resenaVisible: true` y dos denegaciones con código 13.
 - Manual: acceso remoto seguro. No se ha ejecutado todavía desde este equipo Windows.
 
 ## D. Roles y privilegios
@@ -88,7 +87,8 @@ mongosh --host 127.0.0.1 --port 27018 --username usuario_consulta --authenticati
 
 - Indicadores: 30–33, 38, 41. Plataforma: <https://xicode.site/express/db/db_test/>.
 - Inicia sesión con credenciales existentes de Mongo Express cuando el navegador las solicite. Resultado: 4 colecciones, 5 vistas y `system.views`; no usar filtros de interfaz para ocultar colecciones.
-- Nota de estado: esta captura acredita solo el catálogo. En la imagen productiva Mongo Express 1.0.2 las rutas de vistas aún redirigen y la identidad backend no tiene lectura de las cuatro colecciones. No captures ni declares la apertura de las vistas/datos hasta que se autorice y despliegue `auditoria/PROPUESTA_MONGO_EXPRESS_LECTURA_EVALUACION.md`.
+- Las nueve rutas ya se verificaron por HTTPS. Captura el catálogo y las rutas necesarias para acreditar los indicadores. La pantalla vacía de `vw_seller_reviews` es un resultado válido. Evita mostrar domicilios o registros de auditoría con información privada.
+- Las pruebas personales de mongosh por túnel SSH siguen pendientes. Usa las cuentas de C-02 y C-03.
 - Manual: estructura MongoDB.
 
 ### E-02 — `E02_conteos_funcionales.png`
@@ -181,3 +181,31 @@ db.col_logs.countDocuments({})
 ## Persistencia — comprobada; captura pendiente
 
 El reinicio autorizado de los cinco servicios de `natalia-nosql` ya se realizó. Toma una sola captura comparativa usando [`auditoria/PRUEBA_PERSISTENCIA_20261203.md`](../auditoria/PRUEBA_PERSISTENCIA_20261203.md): muestra el comando y los conteos antes/después, los tres volúmenes conservados y el resultado de consultas/endpoints. La prueba personal de mongosh desde Windows continúa pendiente.
+
+## Capturas para la entrega
+
+En esta carpeta hay guías y marcadores, pero todavía no hay archivos de captura. Usa las pruebas y resultados guardados para documentar CRUD, auditoría y persistencia.
+
+| Evidencia | Dónde y cómo obtenerla |
+|---|---|
+| Acceso y permisos individuales (3–4) | Cada integrante entra por SSH con su cuenta y captura `id` y `groups`. Conserva un archivo A-02 por integrante. |
+| Acceso externo (17–18) | Desde Windows, ejecuta C-02 y C-03. Captura el catálogo administrativo y la lectura permitida con las dos denegaciones. |
+| VPS, Compose y red | Usa A-01, B-01, B-02 y C-01. Limita las capturas a los servicios y puertos del proyecto. |
+| PostgreSQL y pgAdmin | Inicia sesión en `/pgadmin/browser/`. Captura el árbol de `ecommerce` con las cuatro tablas y anexa la salida existente de los 33 registros. |
+| Mongo Express y MongoDB | Captura E-01 y abre `/express/db/db_test/system.views` con una cuenta HTTP autorizada. Deben verse cinco definiciones. Usa E-02 a E-05 para conteos, esquemas, índices y consistencia. |
+| Roles, GraphQL y auditoría | Captura D-01 y F-01/F-06. Para F-02 a F-05 incorpora evidencia existente o reproduce el resultado guardado como transcripción identificada. Preserva el alcance temporal de cada prueba y oculta los datos privados. |
+| Persistencia | Captura el cuadro comparativo del informe de persistencia y sus resultados registrados. |
+| Repositorio y reporte | Captura G-01 con el árbol del proyecto. G-02 se obtiene del PDF final cuando se autorice generarlo. La evidencia del indicador 56 queda para el escaneo final y el merge autorizado. |
+
+## Estructura del reporte académico definitivo
+
+1. **Portada.** Universidad, programa, asignatura, Unidad 2, docente, grupo, integrantes, matrículas y fecha de entrega. Los datos confirmados están en el README.
+2. **Índice.** Generar la paginación al maquetar el PDF.
+3. **Objetivo y alcance.** Caso E-Commerce y alcance del escenario de simulación.
+4. **Arquitectura y despliegue.** Diagrama de servicios, red, HTTPS, puertos, volúmenes y acceso SSH. Usar `docs/ARQUITECTURA.md`.
+5. **Datos y consistencia.** Cuatro tablas, 33 filas, catálogo MongoDB, validadores, índices, vistas y 60 referencias válidas. Identificar campos simulados.
+6. **Seguridad y acceso remoto.** Siete roles de aplicación, privilegios MongoDB, autenticación HTTP, túnel y pruebas C-02/C-03.
+7. **GraphQL, CRUD y trazabilidad.** Cuatro consultas, compatibilidad, nueve mutaciones, resultados y límite de auditoría de MongoDB Community standalone.
+8. **Validación y recuperación.** Persistencia, cierre de Mongo Express y matriz provisional. Distinguir resultados técnicos de capturas individuales.
+9. **Conclusiones del equipo.** Aportación y aprendizaje de cada integrante, y conclusión conjunta.
+10. **Anexos.** Catálogo GraphQL, evidencias numeradas, matriz cotejada con la rúbrica oficial y referencia al repositorio.
