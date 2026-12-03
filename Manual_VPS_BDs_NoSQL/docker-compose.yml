@@ -94,8 +94,11 @@ services:
 
 volumes:
   mongodb_data:
+    name: natalia-nosql_mongodb_data
   postgres_data:
+    name: natalia-nosql_postgres_data
   pgadmin_data:
+    name: natalia-nosql_pgadmin_data
 
 networks:
   nosql_net:
