@@ -1,0 +1,73 @@
+# Variables de entorno privadas
+.env
+.env.*
+!.env.example
+
+# Dependencias de Node.js
+node_modules/
+
+# Respaldos de bases de datos
+backups/
+*.archive
+*.archive.gz
+*.bson
+*.dump
+*.bak
+*.bak.*
+*.backup
+*.backup_*
+*.backup.*
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+
+# Exportaciones privadas de MongoDB
+*.json.gz
+mongo-export/
+mongodump/
+mongorestore/
+
+# Datos locales de PostgreSQL y pgAdmin
+postgres_data/
+pgadmin_data/
+
+# Credenciales y certificados
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.cer
+*.htpasswd
+.htpasswd
+secrets/
+credentials/
+
+# Archivos de autenticación y configuración sensible
+.env.production
+.env.local
+.env.*.local
+auth.json
+config.secret.*
+
+# Archivos temporales
+*.log
+*.tmp
+*.temp
+*.swp
+*~
+
+# Registros y resultados de auditoría con información personal
+auditoria_mongodb/
+auditoria_local/
+*_original.json
+*_produccion.json
+*_comparacion.json
+*_dump.json
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+auditoria/privado/

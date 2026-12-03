@@ -1,0 +1,1557 @@
+{
+  "run_id": "d82b6991-afe8-4205-9014-f6e77b8050a6",
+  "mode": "apply",
+  "environment": "production",
+  "target_database": "db_test",
+  "entries": [
+    {
+      "collection": "col_users_adress",
+      "document_id": "demo:address:user:1",
+      "direct_fields": {
+        "user_id": "public.tb_users.id"
+      },
+      "derived_fields": {},
+      "complementary_fields": [
+        "address_id",
+        "city",
+        "country",
+        "creation_date",
+        "exterior_number",
+        "interior_number",
+        "last_update",
+        "neighborhood",
+        "postal_code",
+        "state",
+        "status",
+        "street"
+      ],
+      "data_provenance": {
+        "user_id": "postgresql",
+        "address_id": "academic_demo",
+        "street": "academic_demo",
+        "exterior_number": "academic_demo",
+        "interior_number": "academic_demo",
+        "neighborhood": "academic_demo",
+        "city": "academic_demo",
+        "state": "academic_demo",
+        "postal_code": "academic_demo",
+        "country": "academic_demo",
+        "status": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "user_id",
+          "target": "public.tb_users.id",
+          "id": 1
+        }
+      ],
+      "projected_document_sha256": "c397a900a41a02758e46402a047c3eac9283ea48fe5b61a3d2899a868220ad96",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "unchanged"
+    },
+    {
+      "collection": "col_users_adress",
+      "document_id": "demo:address:user:2",
+      "direct_fields": {
+        "user_id": "public.tb_users.id"
+      },
+      "derived_fields": {},
+      "complementary_fields": [
+        "address_id",
+        "city",
+        "country",
+        "creation_date",
+        "exterior_number",
+        "interior_number",
+        "last_update",
+        "neighborhood",
+        "postal_code",
+        "state",
+        "status",
+        "street"
+      ],
+      "data_provenance": {
+        "user_id": "postgresql",
+        "address_id": "academic_demo",
+        "street": "academic_demo",
+        "exterior_number": "academic_demo",
+        "interior_number": "academic_demo",
+        "neighborhood": "academic_demo",
+        "city": "academic_demo",
+        "state": "academic_demo",
+        "postal_code": "academic_demo",
+        "country": "academic_demo",
+        "status": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "user_id",
+          "target": "public.tb_users.id",
+          "id": 2
+        }
+      ],
+      "projected_document_sha256": "376a02dad5b56e4cd16bacc9d37653abd7f652800204d12176fae144b85e883b",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "unchanged"
+    },
+    {
+      "collection": "col_users_adress",
+      "document_id": "demo:address:user:3",
+      "direct_fields": {
+        "user_id": "public.tb_users.id"
+      },
+      "derived_fields": {},
+      "complementary_fields": [
+        "address_id",
+        "city",
+        "country",
+        "creation_date",
+        "exterior_number",
+        "interior_number",
+        "last_update",
+        "neighborhood",
+        "postal_code",
+        "state",
+        "status",
+        "street"
+      ],
+      "data_provenance": {
+        "user_id": "postgresql",
+        "address_id": "academic_demo",
+        "street": "academic_demo",
+        "exterior_number": "academic_demo",
+        "interior_number": "academic_demo",
+        "neighborhood": "academic_demo",
+        "city": "academic_demo",
+        "state": "academic_demo",
+        "postal_code": "academic_demo",
+        "country": "academic_demo",
+        "status": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "user_id",
+          "target": "public.tb_users.id",
+          "id": 3
+        }
+      ],
+      "projected_document_sha256": "16535c89ca04e4babdf1b8d10089c15ea32e20989783e056fa735922d7698fb8",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "unchanged"
+    },
+    {
+      "collection": "col_users_adress",
+      "document_id": "demo:address:user:4",
+      "direct_fields": {
+        "user_id": "public.tb_users.id"
+      },
+      "derived_fields": {},
+      "complementary_fields": [
+        "address_id",
+        "city",
+        "country",
+        "creation_date",
+        "exterior_number",
+        "interior_number",
+        "last_update",
+        "neighborhood",
+        "postal_code",
+        "state",
+        "status",
+        "street"
+      ],
+      "data_provenance": {
+        "user_id": "postgresql",
+        "address_id": "academic_demo",
+        "street": "academic_demo",
+        "exterior_number": "academic_demo",
+        "interior_number": "academic_demo",
+        "neighborhood": "academic_demo",
+        "city": "academic_demo",
+        "state": "academic_demo",
+        "postal_code": "academic_demo",
+        "country": "academic_demo",
+        "status": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "user_id",
+          "target": "public.tb_users.id",
+          "id": 4
+        }
+      ],
+      "projected_document_sha256": "88cc5b1e603e7ff0bc1386661d003fc9c58002946ca1703b5a2ab0f4a1ba108d",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "unchanged"
+    },
+    {
+      "collection": "col_users_adress",
+      "document_id": "demo:address:user:5",
+      "direct_fields": {
+        "user_id": "public.tb_users.id"
+      },
+      "derived_fields": {},
+      "complementary_fields": [
+        "address_id",
+        "city",
+        "country",
+        "creation_date",
+        "exterior_number",
+        "interior_number",
+        "last_update",
+        "neighborhood",
+        "postal_code",
+        "state",
+        "status",
+        "street"
+      ],
+      "data_provenance": {
+        "user_id": "postgresql",
+        "address_id": "academic_demo",
+        "street": "academic_demo",
+        "exterior_number": "academic_demo",
+        "interior_number": "academic_demo",
+        "neighborhood": "academic_demo",
+        "city": "academic_demo",
+        "state": "academic_demo",
+        "postal_code": "academic_demo",
+        "country": "academic_demo",
+        "status": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "user_id",
+          "target": "public.tb_users.id",
+          "id": 5
+        }
+      ],
+      "projected_document_sha256": "f2620917063131801a7f35aca39c61a40494a268dba9049ec8de663f21fa721a",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "unchanged"
+    },
+    {
+      "collection": "col_users_adress",
+      "document_id": "demo:address:user:6",
+      "direct_fields": {
+        "user_id": "public.tb_users.id"
+      },
+      "derived_fields": {},
+      "complementary_fields": [
+        "address_id",
+        "city",
+        "country",
+        "creation_date",
+        "exterior_number",
+        "interior_number",
+        "last_update",
+        "neighborhood",
+        "postal_code",
+        "state",
+        "status",
+        "street"
+      ],
+      "data_provenance": {
+        "user_id": "postgresql",
+        "address_id": "academic_demo",
+        "street": "academic_demo",
+        "exterior_number": "academic_demo",
+        "interior_number": "academic_demo",
+        "neighborhood": "academic_demo",
+        "city": "academic_demo",
+        "state": "academic_demo",
+        "postal_code": "academic_demo",
+        "country": "academic_demo",
+        "status": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "user_id",
+          "target": "public.tb_users.id",
+          "id": 6
+        }
+      ],
+      "projected_document_sha256": "5e8ca04b16867386ad66c105f9c81b09b053068ec3b66f2954a32a9b6bdba5b5",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "unchanged"
+    },
+    {
+      "collection": "col_users_adress",
+      "document_id": "demo:address:user:7",
+      "direct_fields": {
+        "user_id": "public.tb_users.id"
+      },
+      "derived_fields": {},
+      "complementary_fields": [
+        "address_id",
+        "city",
+        "country",
+        "creation_date",
+        "exterior_number",
+        "interior_number",
+        "last_update",
+        "neighborhood",
+        "postal_code",
+        "state",
+        "status",
+        "street"
+      ],
+      "data_provenance": {
+        "user_id": "postgresql",
+        "address_id": "academic_demo",
+        "street": "academic_demo",
+        "exterior_number": "academic_demo",
+        "interior_number": "academic_demo",
+        "neighborhood": "academic_demo",
+        "city": "academic_demo",
+        "state": "academic_demo",
+        "postal_code": "academic_demo",
+        "country": "academic_demo",
+        "status": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "user_id",
+          "target": "public.tb_users.id",
+          "id": 7
+        }
+      ],
+      "projected_document_sha256": "24cf54aef9bfd507e723a1f3a33132ab69c085356205c7a41691336379c40390",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "unchanged"
+    },
+    {
+      "collection": "col_users_adress",
+      "document_id": "demo:address:user:8",
+      "direct_fields": {
+        "user_id": "public.tb_users.id"
+      },
+      "derived_fields": {},
+      "complementary_fields": [
+        "address_id",
+        "city",
+        "country",
+        "creation_date",
+        "exterior_number",
+        "interior_number",
+        "last_update",
+        "neighborhood",
+        "postal_code",
+        "state",
+        "status",
+        "street"
+      ],
+      "data_provenance": {
+        "user_id": "postgresql",
+        "address_id": "academic_demo",
+        "street": "academic_demo",
+        "exterior_number": "academic_demo",
+        "interior_number": "academic_demo",
+        "neighborhood": "academic_demo",
+        "city": "academic_demo",
+        "state": "academic_demo",
+        "postal_code": "academic_demo",
+        "country": "academic_demo",
+        "status": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "user_id",
+          "target": "public.tb_users.id",
+          "id": 8
+        }
+      ],
+      "projected_document_sha256": "4e90b35d75ff1aede6d96f9b66b9646800b169790da1748d67cc749cd0e6b628",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "unchanged"
+    },
+    {
+      "collection": "col_users_adress",
+      "document_id": "demo:address:user:9",
+      "direct_fields": {
+        "user_id": "public.tb_users.id"
+      },
+      "derived_fields": {},
+      "complementary_fields": [
+        "address_id",
+        "city",
+        "country",
+        "creation_date",
+        "exterior_number",
+        "interior_number",
+        "last_update",
+        "neighborhood",
+        "postal_code",
+        "state",
+        "status",
+        "street"
+      ],
+      "data_provenance": {
+        "user_id": "postgresql",
+        "address_id": "academic_demo",
+        "street": "academic_demo",
+        "exterior_number": "academic_demo",
+        "interior_number": "academic_demo",
+        "neighborhood": "academic_demo",
+        "city": "academic_demo",
+        "state": "academic_demo",
+        "postal_code": "academic_demo",
+        "country": "academic_demo",
+        "status": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "user_id",
+          "target": "public.tb_users.id",
+          "id": 9
+        }
+      ],
+      "projected_document_sha256": "ab800ad0d932c798e52056bdf08858b1927b81514876f410dcf5e96dd8571433",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "unchanged"
+    },
+    {
+      "collection": "col_users_adress",
+      "document_id": "demo:address:user:10",
+      "direct_fields": {
+        "user_id": "public.tb_users.id"
+      },
+      "derived_fields": {},
+      "complementary_fields": [
+        "address_id",
+        "city",
+        "country",
+        "creation_date",
+        "exterior_number",
+        "interior_number",
+        "last_update",
+        "neighborhood",
+        "postal_code",
+        "state",
+        "status",
+        "street"
+      ],
+      "data_provenance": {
+        "user_id": "postgresql",
+        "address_id": "academic_demo",
+        "street": "academic_demo",
+        "exterior_number": "academic_demo",
+        "interior_number": "academic_demo",
+        "neighborhood": "academic_demo",
+        "city": "academic_demo",
+        "state": "academic_demo",
+        "postal_code": "academic_demo",
+        "country": "academic_demo",
+        "status": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "user_id",
+          "target": "public.tb_users.id",
+          "id": 10
+        }
+      ],
+      "projected_document_sha256": "9c22d8420873dd8bdec8cbdc7428664225321fe56e9c2922fe92d83e49f85ad2",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "unchanged"
+    },
+    {
+      "collection": "col_products_reviews",
+      "document_id": "demo:review:2:1",
+      "direct_fields": {
+        "user_id": "public.tb_users.id",
+        "product_id": "public.tb_products.id",
+        "product_sku": "public.tb_products.sku"
+      },
+      "derived_fields": {},
+      "complementary_fields": [
+        "comment",
+        "creation_date",
+        "last_update",
+        "rating",
+        "review_id",
+        "status",
+        "verified_purchase"
+      ],
+      "data_provenance": {
+        "user_id": "postgresql",
+        "product_id": "postgresql",
+        "product_sku": "postgresql",
+        "review_id": "academic_demo",
+        "rating": "academic_demo",
+        "comment": "academic_demo",
+        "verified_purchase": "academic_demo",
+        "status": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "user_id",
+          "target": "public.tb_users.id",
+          "id": 2
+        },
+        {
+          "field": "product_id",
+          "target": "public.tb_products.id",
+          "id": 1
+        }
+      ],
+      "projected_document_sha256": "3b3b6ff53638140863713daadc3e16b25fdd7611283c4da2d53f17f2f5f2882d",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "unchanged"
+    },
+    {
+      "collection": "col_products_reviews",
+      "document_id": "demo:review:6:5",
+      "direct_fields": {
+        "user_id": "public.tb_users.id",
+        "product_id": "public.tb_products.id",
+        "product_sku": "public.tb_products.sku"
+      },
+      "derived_fields": {},
+      "complementary_fields": [
+        "comment",
+        "creation_date",
+        "last_update",
+        "rating",
+        "review_id",
+        "status",
+        "verified_purchase"
+      ],
+      "data_provenance": {
+        "user_id": "postgresql",
+        "product_id": "postgresql",
+        "product_sku": "postgresql",
+        "review_id": "academic_demo",
+        "rating": "academic_demo",
+        "comment": "academic_demo",
+        "verified_purchase": "academic_demo",
+        "status": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "user_id",
+          "target": "public.tb_users.id",
+          "id": 6
+        },
+        {
+          "field": "product_id",
+          "target": "public.tb_products.id",
+          "id": 5
+        }
+      ],
+      "projected_document_sha256": "29e772c37ac7fae70db8091aa16e913e0a5143beac8246506c15ac72870c104b",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "unchanged"
+    },
+    {
+      "collection": "col_products_reviews",
+      "document_id": "demo:review:10:9",
+      "direct_fields": {
+        "user_id": "public.tb_users.id",
+        "product_id": "public.tb_products.id",
+        "product_sku": "public.tb_products.sku"
+      },
+      "derived_fields": {},
+      "complementary_fields": [
+        "comment",
+        "creation_date",
+        "last_update",
+        "rating",
+        "review_id",
+        "status",
+        "verified_purchase"
+      ],
+      "data_provenance": {
+        "user_id": "postgresql",
+        "product_id": "postgresql",
+        "product_sku": "postgresql",
+        "review_id": "academic_demo",
+        "rating": "academic_demo",
+        "comment": "academic_demo",
+        "verified_purchase": "academic_demo",
+        "status": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "user_id",
+          "target": "public.tb_users.id",
+          "id": 10
+        },
+        {
+          "field": "product_id",
+          "target": "public.tb_products.id",
+          "id": 9
+        }
+      ],
+      "projected_document_sha256": "93b16d3c43395cdfa81d7a08bd3b8d4ea6bee47dc79eff4eced494c8c22e9dd1",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "unchanged"
+    },
+    {
+      "collection": "col_products_reviews",
+      "document_id": "demo:review:1:2",
+      "direct_fields": {
+        "user_id": "public.tb_users.id",
+        "product_id": "public.tb_products.id",
+        "product_sku": "public.tb_products.sku"
+      },
+      "derived_fields": {},
+      "complementary_fields": [
+        "comment",
+        "creation_date",
+        "last_update",
+        "rating",
+        "review_id",
+        "status",
+        "verified_purchase"
+      ],
+      "data_provenance": {
+        "user_id": "postgresql",
+        "product_id": "postgresql",
+        "product_sku": "postgresql",
+        "review_id": "academic_demo",
+        "rating": "academic_demo",
+        "comment": "academic_demo",
+        "verified_purchase": "academic_demo",
+        "status": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "user_id",
+          "target": "public.tb_users.id",
+          "id": 1
+        },
+        {
+          "field": "product_id",
+          "target": "public.tb_products.id",
+          "id": 2
+        }
+      ],
+      "projected_document_sha256": "73d667b6fdc6b02a080515d471e7f39e977104357075648bfe0541f487413c5d",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "collection": "col_products_reviews",
+      "document_id": "demo:review:3:3",
+      "direct_fields": {
+        "user_id": "public.tb_users.id",
+        "product_id": "public.tb_products.id",
+        "product_sku": "public.tb_products.sku"
+      },
+      "derived_fields": {},
+      "complementary_fields": [
+        "comment",
+        "creation_date",
+        "last_update",
+        "rating",
+        "review_id",
+        "status",
+        "verified_purchase"
+      ],
+      "data_provenance": {
+        "user_id": "postgresql",
+        "product_id": "postgresql",
+        "product_sku": "postgresql",
+        "review_id": "academic_demo",
+        "rating": "academic_demo",
+        "comment": "academic_demo",
+        "verified_purchase": "academic_demo",
+        "status": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "user_id",
+          "target": "public.tb_users.id",
+          "id": 3
+        },
+        {
+          "field": "product_id",
+          "target": "public.tb_products.id",
+          "id": 3
+        }
+      ],
+      "projected_document_sha256": "8353428a1de94260d3c38318fed7ea8d5292ea6ee0e1934e463c72b71596faa4",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "collection": "col_products_reviews",
+      "document_id": "demo:review:4:4",
+      "direct_fields": {
+        "user_id": "public.tb_users.id",
+        "product_id": "public.tb_products.id",
+        "product_sku": "public.tb_products.sku"
+      },
+      "derived_fields": {},
+      "complementary_fields": [
+        "comment",
+        "creation_date",
+        "last_update",
+        "rating",
+        "review_id",
+        "status",
+        "verified_purchase"
+      ],
+      "data_provenance": {
+        "user_id": "postgresql",
+        "product_id": "postgresql",
+        "product_sku": "postgresql",
+        "review_id": "academic_demo",
+        "rating": "academic_demo",
+        "comment": "academic_demo",
+        "verified_purchase": "academic_demo",
+        "status": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "user_id",
+          "target": "public.tb_users.id",
+          "id": 4
+        },
+        {
+          "field": "product_id",
+          "target": "public.tb_products.id",
+          "id": 4
+        }
+      ],
+      "projected_document_sha256": "dd501204f05a61d0ce540e0acf999936ac32ba531d1fd74ea5383758c97e9b38",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "collection": "col_products_reviews",
+      "document_id": "demo:review:5:6",
+      "direct_fields": {
+        "user_id": "public.tb_users.id",
+        "product_id": "public.tb_products.id",
+        "product_sku": "public.tb_products.sku"
+      },
+      "derived_fields": {},
+      "complementary_fields": [
+        "comment",
+        "creation_date",
+        "last_update",
+        "rating",
+        "review_id",
+        "status",
+        "verified_purchase"
+      ],
+      "data_provenance": {
+        "user_id": "postgresql",
+        "product_id": "postgresql",
+        "product_sku": "postgresql",
+        "review_id": "academic_demo",
+        "rating": "academic_demo",
+        "comment": "academic_demo",
+        "verified_purchase": "academic_demo",
+        "status": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "user_id",
+          "target": "public.tb_users.id",
+          "id": 5
+        },
+        {
+          "field": "product_id",
+          "target": "public.tb_products.id",
+          "id": 6
+        }
+      ],
+      "projected_document_sha256": "ef39aca0204f19e1af56b82c16113a4795ded07fd57638f241a4ee2f7ae18161",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "collection": "col_products_reviews",
+      "document_id": "demo:review:7:7",
+      "direct_fields": {
+        "user_id": "public.tb_users.id",
+        "product_id": "public.tb_products.id",
+        "product_sku": "public.tb_products.sku"
+      },
+      "derived_fields": {},
+      "complementary_fields": [
+        "comment",
+        "creation_date",
+        "last_update",
+        "rating",
+        "review_id",
+        "status",
+        "verified_purchase"
+      ],
+      "data_provenance": {
+        "user_id": "postgresql",
+        "product_id": "postgresql",
+        "product_sku": "postgresql",
+        "review_id": "academic_demo",
+        "rating": "academic_demo",
+        "comment": "academic_demo",
+        "verified_purchase": "academic_demo",
+        "status": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "user_id",
+          "target": "public.tb_users.id",
+          "id": 7
+        },
+        {
+          "field": "product_id",
+          "target": "public.tb_products.id",
+          "id": 7
+        }
+      ],
+      "projected_document_sha256": "40bfc525a296a0e60beca833945d433e5ec754c8ba989362960e11e1aaaf66a7",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "collection": "col_products_reviews",
+      "document_id": "demo:review:8:8",
+      "direct_fields": {
+        "user_id": "public.tb_users.id",
+        "product_id": "public.tb_products.id",
+        "product_sku": "public.tb_products.sku"
+      },
+      "derived_fields": {},
+      "complementary_fields": [
+        "comment",
+        "creation_date",
+        "last_update",
+        "rating",
+        "review_id",
+        "status",
+        "verified_purchase"
+      ],
+      "data_provenance": {
+        "user_id": "postgresql",
+        "product_id": "postgresql",
+        "product_sku": "postgresql",
+        "review_id": "academic_demo",
+        "rating": "academic_demo",
+        "comment": "academic_demo",
+        "verified_purchase": "academic_demo",
+        "status": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "user_id",
+          "target": "public.tb_users.id",
+          "id": 8
+        },
+        {
+          "field": "product_id",
+          "target": "public.tb_products.id",
+          "id": 8
+        }
+      ],
+      "projected_document_sha256": "a60a829389e1b2cfa6c47f02284bbab8ea0d806299c5ba708ba868560eafee0e",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "collection": "col_products_reviews",
+      "document_id": "demo:review:9:10",
+      "direct_fields": {
+        "user_id": "public.tb_users.id",
+        "product_id": "public.tb_products.id",
+        "product_sku": "public.tb_products.sku"
+      },
+      "derived_fields": {},
+      "complementary_fields": [
+        "comment",
+        "creation_date",
+        "last_update",
+        "rating",
+        "review_id",
+        "status",
+        "verified_purchase"
+      ],
+      "data_provenance": {
+        "user_id": "postgresql",
+        "product_id": "postgresql",
+        "product_sku": "postgresql",
+        "review_id": "academic_demo",
+        "rating": "academic_demo",
+        "comment": "academic_demo",
+        "verified_purchase": "academic_demo",
+        "status": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "user_id",
+          "target": "public.tb_users.id",
+          "id": 9
+        },
+        {
+          "field": "product_id",
+          "target": "public.tb_products.id",
+          "id": 10
+        }
+      ],
+      "projected_document_sha256": "b5707870829be4c9c0e6f7c3b36890f98892dd9cce47af5eae8d483435215ea5",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "collection": "col_shipment_tracking",
+      "document_id": "demo:shipment:seller-order:1",
+      "direct_fields": {
+        "seller_order_id": "public.tb_buyer_orders.id",
+        "seller_user_id": "public.tb_buyer_orders.seller_id",
+        "order_status": "public.tb_buyer_orders.fulfillment_status"
+      },
+      "derived_fields": {
+        "status": "normalización de order_status"
+      },
+      "complementary_fields": [
+        "carrier",
+        "creation_date",
+        "estimated_delivery",
+        "events",
+        "last_update",
+        "shipment_id",
+        "tracking_number"
+      ],
+      "data_provenance": {
+        "seller_order_id": "postgresql",
+        "seller_user_id": "postgresql",
+        "order_status": "postgresql",
+        "status": "academic_demo",
+        "shipment_id": "academic_demo",
+        "tracking_number": "academic_demo",
+        "carrier": "academic_demo",
+        "estimated_delivery": "academic_demo",
+        "events": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "seller_order_id",
+          "target": "public.tb_buyer_orders.id",
+          "id": 1
+        },
+        {
+          "field": "seller_user_id",
+          "target": "public.tb_buyer_orders.seller_id",
+          "id": 1
+        },
+        {
+          "field": "seller_user_id",
+          "target": "public.tb_users.id",
+          "id": 1
+        }
+      ],
+      "projected_document_sha256": "cd730eb6fbe0050de84db635fc2f36a8f683b4fe4f56e9535f36cf5587545ee1",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "unchanged"
+    },
+    {
+      "collection": "col_shipment_tracking",
+      "document_id": "demo:shipment:seller-order:2",
+      "direct_fields": {
+        "seller_order_id": "public.tb_buyer_orders.id",
+        "seller_user_id": "public.tb_buyer_orders.seller_id",
+        "order_status": "public.tb_buyer_orders.fulfillment_status"
+      },
+      "derived_fields": {
+        "status": "normalización de order_status"
+      },
+      "complementary_fields": [
+        "carrier",
+        "creation_date",
+        "estimated_delivery",
+        "events",
+        "last_update",
+        "shipment_id",
+        "tracking_number"
+      ],
+      "data_provenance": {
+        "seller_order_id": "postgresql",
+        "seller_user_id": "postgresql",
+        "order_status": "postgresql",
+        "status": "academic_demo",
+        "shipment_id": "academic_demo",
+        "tracking_number": "academic_demo",
+        "carrier": "academic_demo",
+        "estimated_delivery": "academic_demo",
+        "events": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "seller_order_id",
+          "target": "public.tb_buyer_orders.id",
+          "id": 2
+        },
+        {
+          "field": "seller_user_id",
+          "target": "public.tb_buyer_orders.seller_id",
+          "id": 2
+        },
+        {
+          "field": "seller_user_id",
+          "target": "public.tb_users.id",
+          "id": 2
+        }
+      ],
+      "projected_document_sha256": "1868d52b8180463b42794e12d684029f87b069d2efa7842eea5b69d2e20cc868",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "unchanged"
+    },
+    {
+      "collection": "col_shipment_tracking",
+      "document_id": "demo:shipment:seller-order:3",
+      "direct_fields": {
+        "seller_order_id": "public.tb_buyer_orders.id",
+        "seller_user_id": "public.tb_buyer_orders.seller_id",
+        "order_status": "public.tb_buyer_orders.fulfillment_status"
+      },
+      "derived_fields": {
+        "status": "normalización de order_status"
+      },
+      "complementary_fields": [
+        "carrier",
+        "creation_date",
+        "estimated_delivery",
+        "events",
+        "last_update",
+        "shipment_id",
+        "tracking_number"
+      ],
+      "data_provenance": {
+        "seller_order_id": "postgresql",
+        "seller_user_id": "postgresql",
+        "order_status": "postgresql",
+        "status": "academic_demo",
+        "shipment_id": "academic_demo",
+        "tracking_number": "academic_demo",
+        "carrier": "academic_demo",
+        "estimated_delivery": "academic_demo",
+        "events": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "seller_order_id",
+          "target": "public.tb_buyer_orders.id",
+          "id": 3
+        },
+        {
+          "field": "seller_user_id",
+          "target": "public.tb_buyer_orders.seller_id",
+          "id": 3
+        },
+        {
+          "field": "seller_user_id",
+          "target": "public.tb_users.id",
+          "id": 3
+        }
+      ],
+      "projected_document_sha256": "c1e0416aea24ce41769eed8ad66bb90db30da6b5b5a403ff9d0a993d7d26b755",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "unchanged"
+    },
+    {
+      "collection": "col_shipment_tracking",
+      "document_id": "demo:shipment:seller-order:4",
+      "direct_fields": {
+        "seller_order_id": "public.tb_buyer_orders.id",
+        "seller_user_id": "public.tb_buyer_orders.seller_id",
+        "order_status": "public.tb_buyer_orders.fulfillment_status"
+      },
+      "derived_fields": {
+        "status": "normalización de order_status"
+      },
+      "complementary_fields": [
+        "carrier",
+        "creation_date",
+        "estimated_delivery",
+        "events",
+        "last_update",
+        "shipment_id",
+        "tracking_number"
+      ],
+      "data_provenance": {
+        "seller_order_id": "postgresql",
+        "seller_user_id": "postgresql",
+        "order_status": "postgresql",
+        "status": "academic_demo",
+        "shipment_id": "academic_demo",
+        "tracking_number": "academic_demo",
+        "carrier": "academic_demo",
+        "estimated_delivery": "academic_demo",
+        "events": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "seller_order_id",
+          "target": "public.tb_buyer_orders.id",
+          "id": 4
+        },
+        {
+          "field": "seller_user_id",
+          "target": "public.tb_buyer_orders.seller_id",
+          "id": 4
+        },
+        {
+          "field": "seller_user_id",
+          "target": "public.tb_users.id",
+          "id": 4
+        }
+      ],
+      "projected_document_sha256": "b7884f0e7de8b7880aa11adcfa2c154219eee447c16b8212469868e2dfe4ce79",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "collection": "col_shipment_tracking",
+      "document_id": "demo:shipment:seller-order:5",
+      "direct_fields": {
+        "seller_order_id": "public.tb_buyer_orders.id",
+        "seller_user_id": "public.tb_buyer_orders.seller_id",
+        "order_status": "public.tb_buyer_orders.fulfillment_status"
+      },
+      "derived_fields": {
+        "status": "normalización de order_status"
+      },
+      "complementary_fields": [
+        "carrier",
+        "creation_date",
+        "estimated_delivery",
+        "events",
+        "last_update",
+        "shipment_id",
+        "tracking_number"
+      ],
+      "data_provenance": {
+        "seller_order_id": "postgresql",
+        "seller_user_id": "postgresql",
+        "order_status": "postgresql",
+        "status": "academic_demo",
+        "shipment_id": "academic_demo",
+        "tracking_number": "academic_demo",
+        "carrier": "academic_demo",
+        "estimated_delivery": "academic_demo",
+        "events": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "seller_order_id",
+          "target": "public.tb_buyer_orders.id",
+          "id": 5
+        },
+        {
+          "field": "seller_user_id",
+          "target": "public.tb_buyer_orders.seller_id",
+          "id": 5
+        },
+        {
+          "field": "seller_user_id",
+          "target": "public.tb_users.id",
+          "id": 5
+        }
+      ],
+      "projected_document_sha256": "9b881db76da81e782756c55c7b31bc971813e6bd854dd05f698b9f9eabca6f12",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "unchanged"
+    },
+    {
+      "collection": "col_shipment_tracking",
+      "document_id": "demo:shipment:seller-order:6",
+      "direct_fields": {
+        "seller_order_id": "public.tb_buyer_orders.id",
+        "seller_user_id": "public.tb_buyer_orders.seller_id",
+        "order_status": "public.tb_buyer_orders.fulfillment_status"
+      },
+      "derived_fields": {
+        "status": "normalización de order_status"
+      },
+      "complementary_fields": [
+        "carrier",
+        "creation_date",
+        "estimated_delivery",
+        "events",
+        "last_update",
+        "shipment_id",
+        "tracking_number"
+      ],
+      "data_provenance": {
+        "seller_order_id": "postgresql",
+        "seller_user_id": "postgresql",
+        "order_status": "postgresql",
+        "status": "academic_demo",
+        "shipment_id": "academic_demo",
+        "tracking_number": "academic_demo",
+        "carrier": "academic_demo",
+        "estimated_delivery": "academic_demo",
+        "events": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "seller_order_id",
+          "target": "public.tb_buyer_orders.id",
+          "id": 6
+        },
+        {
+          "field": "seller_user_id",
+          "target": "public.tb_buyer_orders.seller_id",
+          "id": 6
+        },
+        {
+          "field": "seller_user_id",
+          "target": "public.tb_users.id",
+          "id": 6
+        }
+      ],
+      "projected_document_sha256": "3a10b354dfea5713a057c592167ff7fc7683ff8ce89f7a0319f9ae4bea82f6fa",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "unchanged"
+    },
+    {
+      "collection": "col_shipment_tracking",
+      "document_id": "demo:shipment:seller-order:7",
+      "direct_fields": {
+        "seller_order_id": "public.tb_buyer_orders.id",
+        "seller_user_id": "public.tb_buyer_orders.seller_id",
+        "order_status": "public.tb_buyer_orders.fulfillment_status"
+      },
+      "derived_fields": {
+        "status": "normalización de order_status"
+      },
+      "complementary_fields": [
+        "carrier",
+        "creation_date",
+        "estimated_delivery",
+        "events",
+        "last_update",
+        "shipment_id",
+        "tracking_number"
+      ],
+      "data_provenance": {
+        "seller_order_id": "postgresql",
+        "seller_user_id": "postgresql",
+        "order_status": "postgresql",
+        "status": "academic_demo",
+        "shipment_id": "academic_demo",
+        "tracking_number": "academic_demo",
+        "carrier": "academic_demo",
+        "estimated_delivery": "academic_demo",
+        "events": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "seller_order_id",
+          "target": "public.tb_buyer_orders.id",
+          "id": 7
+        },
+        {
+          "field": "seller_user_id",
+          "target": "public.tb_buyer_orders.seller_id",
+          "id": 7
+        },
+        {
+          "field": "seller_user_id",
+          "target": "public.tb_users.id",
+          "id": 7
+        }
+      ],
+      "projected_document_sha256": "68fb118516fb980122f4c0e3149e9acfaad51619b570e12f4844a1b157229be0",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "unchanged"
+    },
+    {
+      "collection": "col_shipment_tracking",
+      "document_id": "demo:shipment:seller-order:8",
+      "direct_fields": {
+        "seller_order_id": "public.tb_buyer_orders.id",
+        "seller_user_id": "public.tb_buyer_orders.seller_id",
+        "order_status": "public.tb_buyer_orders.fulfillment_status"
+      },
+      "derived_fields": {
+        "status": "normalización de order_status"
+      },
+      "complementary_fields": [
+        "carrier",
+        "creation_date",
+        "estimated_delivery",
+        "events",
+        "last_update",
+        "shipment_id",
+        "tracking_number"
+      ],
+      "data_provenance": {
+        "seller_order_id": "postgresql",
+        "seller_user_id": "postgresql",
+        "order_status": "postgresql",
+        "status": "academic_demo",
+        "shipment_id": "academic_demo",
+        "tracking_number": "academic_demo",
+        "carrier": "academic_demo",
+        "estimated_delivery": "academic_demo",
+        "events": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "seller_order_id",
+          "target": "public.tb_buyer_orders.id",
+          "id": 8
+        },
+        {
+          "field": "seller_user_id",
+          "target": "public.tb_buyer_orders.seller_id",
+          "id": 8
+        },
+        {
+          "field": "seller_user_id",
+          "target": "public.tb_users.id",
+          "id": 8
+        }
+      ],
+      "projected_document_sha256": "b6f8c75e4097ac45244438d8ece1b705d2460f554238eddb2d11b6947bba82b2",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "collection": "col_shipment_tracking",
+      "document_id": "demo:shipment:seller-order:9",
+      "direct_fields": {
+        "seller_order_id": "public.tb_buyer_orders.id",
+        "seller_user_id": "public.tb_buyer_orders.seller_id",
+        "order_status": "public.tb_buyer_orders.fulfillment_status"
+      },
+      "derived_fields": {
+        "status": "normalización de order_status"
+      },
+      "complementary_fields": [
+        "carrier",
+        "creation_date",
+        "estimated_delivery",
+        "events",
+        "last_update",
+        "shipment_id",
+        "tracking_number"
+      ],
+      "data_provenance": {
+        "seller_order_id": "postgresql",
+        "seller_user_id": "postgresql",
+        "order_status": "postgresql",
+        "status": "academic_demo",
+        "shipment_id": "academic_demo",
+        "tracking_number": "academic_demo",
+        "carrier": "academic_demo",
+        "estimated_delivery": "academic_demo",
+        "events": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "seller_order_id",
+          "target": "public.tb_buyer_orders.id",
+          "id": 9
+        },
+        {
+          "field": "seller_user_id",
+          "target": "public.tb_buyer_orders.seller_id",
+          "id": 9
+        },
+        {
+          "field": "seller_user_id",
+          "target": "public.tb_users.id",
+          "id": 9
+        }
+      ],
+      "projected_document_sha256": "e52c404cbfa098f72c43c94cc79d002604c1bdcccd596abb1be15d8761f0276b",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "unchanged"
+    },
+    {
+      "collection": "col_shipment_tracking",
+      "document_id": "demo:shipment:seller-order:2:package:2",
+      "direct_fields": {
+        "seller_order_id": "public.tb_buyer_orders.id",
+        "seller_user_id": "public.tb_buyer_orders.seller_id",
+        "order_status": "public.tb_buyer_orders.fulfillment_status"
+      },
+      "derived_fields": {
+        "status": "normalización de order_status"
+      },
+      "complementary_fields": [
+        "carrier",
+        "creation_date",
+        "estimated_delivery",
+        "events",
+        "last_update",
+        "package_no",
+        "shipment_id",
+        "simulation_only",
+        "tracking_number"
+      ],
+      "data_provenance": {
+        "seller_order_id": "postgresql",
+        "seller_user_id": "postgresql",
+        "order_status": "postgresql",
+        "status": "academic_demo",
+        "shipment_id": "academic_demo",
+        "tracking_number": "academic_demo",
+        "carrier": "academic_demo",
+        "estimated_delivery": "academic_demo",
+        "events": "academic_demo",
+        "package_no": "academic_demo",
+        "simulation_only": "academic_demo",
+        "creation_date": "academic_demo",
+        "last_update": "academic_demo"
+      },
+      "document_identity": "Identificador documental estable de la fixture MongoDB",
+      "references": [
+        {
+          "field": "seller_order_id",
+          "target": "public.tb_buyer_orders.id",
+          "id": 2
+        },
+        {
+          "field": "seller_user_id",
+          "target": "public.tb_buyer_orders.seller_id",
+          "id": 2
+        },
+        {
+          "field": "seller_user_id",
+          "target": "public.tb_users.id",
+          "id": 2
+        }
+      ],
+      "projected_document_sha256": "281dc52c95900b73bea135b698ea79d454ce085f8fc36c0a8b13d5807a158eb4",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    }
+  ],
+  "source_database": "ecommerce",
+  "extracted_at": "2026-12-03T10:27:15.851218+00:00",
+  "source_table_counts": {
+    "public.tb_buyer_orders": 10,
+    "public.tb_logs": 3,
+    "public.tb_products": 10,
+    "public.tb_users": 10
+  },
+  "unexpected_documents": {},
+  "result": "success",
+  "counts": {
+    "col_users_adress": 10,
+    "col_products_reviews": 10,
+    "col_shipment_tracking": 10
+  }
+}

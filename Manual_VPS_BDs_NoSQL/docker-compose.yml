@@ -1,0 +1,105 @@
+name: natalia-nosql
+
+services:
+  mongodb:
+    image: mongo:7.0
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - nosql_net
+    ports:
+      - "127.0.0.1:27017:27017"
+
+  mongo-express:
+    image: natalia-nosql-mongo-express:evaluation-20261203
+    build:
+      context: ./mongo-express
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - mongodb
+    environment:
+      ME_CONFIG_MONGODB_URL: ${MONGO_EXPRESS_EVALUATOR_URI}
+      ME_CONFIG_MONGODB_ENABLE_ADMIN: "false"
+      ME_CONFIG_OPTIONS_READONLY: "true"
+      ME_CONFIG_BASICAUTH: "false"
+      ME_CONFIG_SITE_BASEURL: /express/
+      ME_CONFIG_SITE_COOKIESECRET: ${MONGO_EXPRESS_COOKIE_SECRET}
+      ME_CONFIG_SITE_SESSIONSECRET: ${MONGO_EXPRESS_SESSION_SECRET}
+    networks:
+      - nosql_net
+    ports:
+      - "127.0.0.1:8081:8081"
+
+  graphql:
+    build:
+      context: ./graphql
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - mongodb
+    environment:
+      PORT: "4000"
+      MONGO_DB: db_test
+      MONGO_URI: ${GRAPHQL_MONGO_URI}
+      GRAPHQL_ADDRESS_GRANTS: ${GRAPHQL_ADDRESS_GRANTS:-}
+      GRAPHQL_DATASET: ${GRAPHQL_DATASET:-legacy}
+      GRAPHQL_ETL_ADDRESS_GRANTS: ${GRAPHQL_ETL_ADDRESS_GRANTS:-}
+      GRAPHQL_AUDIT_MONGO_URI: ${GRAPHQL_AUDIT_MONGO_URI:-}
+      GRAPHQL_WRITE_MONGO_URI: ${GRAPHQL_WRITE_MONGO_URI:-}
+      GRAPHQL_POSTGRES_DSN: ${GRAPHQL_POSTGRES_DSN:-}
+      GRAPHQL_PRINCIPAL_GRANTS: ${GRAPHQL_PRINCIPAL_GRANTS:-}
+      GRAPHQL_TRUSTED_PROXY_IP: ${GRAPHQL_TRUSTED_PROXY_IP:-}
+    networks:
+      - nosql_net
+    ports:
+      - "127.0.0.1:4000:4000"
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    networks:
+      - nosql_net
+    ports:
+      - "127.0.0.1:5432:5432"
+
+  pgadmin:
+    image: dpage/pgadmin4:9
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
+      PGADMIN_CONFIG_SERVER_MODE: "True"
+      PGADMIN_REPLACE_SERVERS_ON_STARTUP: "False"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+      - ./servers.json:/pgadmin4/servers.json:ro
+    networks:
+      - nosql_net
+    ports:
+      - "127.0.0.1:5050:80"
+
+volumes:
+  mongodb_data:
+    name: natalia-nosql_mongodb_data
+  postgres_data:
+    name: natalia-nosql_postgres_data
+  pgadmin_data:
+    name: natalia-nosql_pgadmin_data
+
+networks:
+  nosql_net:
+    driver: bridge
