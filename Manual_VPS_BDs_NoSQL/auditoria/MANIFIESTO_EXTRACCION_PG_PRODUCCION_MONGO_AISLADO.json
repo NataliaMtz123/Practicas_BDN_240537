@@ -1,0 +1,529 @@
+{
+  "run_id": "79f53189-0eeb-4669-971b-c9344e51d5b6",
+  "mode": "apply",
+  "environment": "production-postgresql_isolated-mongodb",
+  "target_database": "db_test",
+  "entries": [
+    {
+      "source_tables": [
+        "public.tb_user_addresses",
+        "public.tb_users"
+      ],
+      "source_primary_key": {
+        "address_id": 1
+      },
+      "collection": "col_users_adress",
+      "document_id": "pg:address_id:1",
+      "references": {
+        "address_id": 1,
+        "user_id": 1
+      },
+      "event_primary_keys": [],
+      "source_sha256": "d08362c9d392eb68758d9dbdb906c88c98f29bafce70a76333a5b8245b5e0dd3",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "source_tables": [
+        "public.tb_user_addresses",
+        "public.tb_users"
+      ],
+      "source_primary_key": {
+        "address_id": 2
+      },
+      "collection": "col_users_adress",
+      "document_id": "pg:address_id:2",
+      "references": {
+        "address_id": 2,
+        "user_id": 2
+      },
+      "event_primary_keys": [],
+      "source_sha256": "39fdbeb899f1339a8169b2195e7a32124b67a1602e2e6dce108778913b393b32",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "source_tables": [
+        "public.tb_user_addresses",
+        "public.tb_users"
+      ],
+      "source_primary_key": {
+        "address_id": 3
+      },
+      "collection": "col_users_adress",
+      "document_id": "pg:address_id:3",
+      "references": {
+        "address_id": 3,
+        "user_id": 3
+      },
+      "event_primary_keys": [],
+      "source_sha256": "6434cd9f1190a6446056e1cd6cd16f3411849c547cb06854cc8a2b8c0762d2d8",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "source_tables": [
+        "public.tb_user_addresses",
+        "public.tb_users"
+      ],
+      "source_primary_key": {
+        "address_id": 4
+      },
+      "collection": "col_users_adress",
+      "document_id": "pg:address_id:4",
+      "references": {
+        "address_id": 4,
+        "user_id": 4
+      },
+      "event_primary_keys": [],
+      "source_sha256": "6bdbb0858485149920297f4e87a5fc12f74f0873e4697ff7cd8ed76fba6124d8",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "source_tables": [
+        "public.tb_user_addresses",
+        "public.tb_users"
+      ],
+      "source_primary_key": {
+        "address_id": 5
+      },
+      "collection": "col_users_adress",
+      "document_id": "pg:address_id:5",
+      "references": {
+        "address_id": 5,
+        "user_id": 5
+      },
+      "event_primary_keys": [],
+      "source_sha256": "a4d87c8dcc9b8ec122198b737bb9af5fb0c323e9d0bbf16d7078bae670f0367f",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "source_tables": [
+        "public.tb_user_addresses",
+        "public.tb_users"
+      ],
+      "source_primary_key": {
+        "address_id": 6
+      },
+      "collection": "col_users_adress",
+      "document_id": "pg:address_id:6",
+      "references": {
+        "address_id": 6,
+        "user_id": 6
+      },
+      "event_primary_keys": [],
+      "source_sha256": "4153c0e0705b8c399ffe83390eebfbe0438cdbe1a88a93daea2a4be01f15a23b",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "source_tables": [
+        "public.tb_user_addresses",
+        "public.tb_users"
+      ],
+      "source_primary_key": {
+        "address_id": 7
+      },
+      "collection": "col_users_adress",
+      "document_id": "pg:address_id:7",
+      "references": {
+        "address_id": 7,
+        "user_id": 7
+      },
+      "event_primary_keys": [],
+      "source_sha256": "01fcaab34ad3fc167f5a0911d1dac75a92b2cd7f77b073f8d617f439d0a4a463",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "source_tables": [
+        "public.tb_user_addresses",
+        "public.tb_users"
+      ],
+      "source_primary_key": {
+        "address_id": 8
+      },
+      "collection": "col_users_adress",
+      "document_id": "pg:address_id:8",
+      "references": {
+        "address_id": 8,
+        "user_id": 8
+      },
+      "event_primary_keys": [],
+      "source_sha256": "9e3287c36b3dcd0ae3f71b90a13b9a1ba666db0450cba550acc3bc682f933336",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "source_tables": [
+        "public.tb_user_addresses",
+        "public.tb_users"
+      ],
+      "source_primary_key": {
+        "address_id": 9
+      },
+      "collection": "col_users_adress",
+      "document_id": "pg:address_id:9",
+      "references": {
+        "address_id": 9,
+        "user_id": 9
+      },
+      "event_primary_keys": [],
+      "source_sha256": "a99f15a5392d41b6ef566d743eb65d14e22836a2c86dd6adfde6938be32b2402",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "source_tables": [
+        "public.tb_user_addresses",
+        "public.tb_users"
+      ],
+      "source_primary_key": {
+        "address_id": 10
+      },
+      "collection": "col_users_adress",
+      "document_id": "pg:address_id:10",
+      "references": {
+        "address_id": 10,
+        "user_id": 10
+      },
+      "event_primary_keys": [],
+      "source_sha256": "e3e29f2d68c3a4c6b6ae904a9d1bb1f6b30a652819bc07749f8c85d9f1b48690",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "source_tables": [
+        "public.tb_product_reviews",
+        "public.tb_order_buyers",
+        "public.tb_order_items",
+        "public.tb_buyer_orders",
+        "public.tb_products",
+        "public.tb_users"
+      ],
+      "source_primary_key": {
+        "review_id": 1
+      },
+      "collection": "col_products_reviews",
+      "document_id": "pg:review_id:1",
+      "references": {
+        "user_id": 2,
+        "review_id": 1,
+        "order_id": 1,
+        "product_id": 1,
+        "seller_user_id": 1
+      },
+      "event_primary_keys": [],
+      "source_sha256": "110064407cd8eb154da2b6d963e4534f94341c35dd5e1021c179ffa3814f2f2e",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "source_tables": [
+        "public.tb_product_reviews",
+        "public.tb_order_buyers",
+        "public.tb_order_items",
+        "public.tb_buyer_orders",
+        "public.tb_products",
+        "public.tb_users"
+      ],
+      "source_primary_key": {
+        "review_id": 5
+      },
+      "collection": "col_products_reviews",
+      "document_id": "pg:review_id:5",
+      "references": {
+        "user_id": 6,
+        "review_id": 5,
+        "order_id": 5,
+        "product_id": 5,
+        "seller_user_id": 5
+      },
+      "event_primary_keys": [],
+      "source_sha256": "ed5cc3ae740d0d2b7b5f807eb7a5820451999d2d1e7f02bc8a7ff362952c0a68",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "source_tables": [
+        "public.tb_product_reviews",
+        "public.tb_order_buyers",
+        "public.tb_order_items",
+        "public.tb_buyer_orders",
+        "public.tb_products",
+        "public.tb_users"
+      ],
+      "source_primary_key": {
+        "review_id": 9
+      },
+      "collection": "col_products_reviews",
+      "document_id": "pg:review_id:9",
+      "references": {
+        "user_id": 10,
+        "review_id": 9,
+        "order_id": 9,
+        "product_id": 9,
+        "seller_user_id": 9
+      },
+      "event_primary_keys": [],
+      "source_sha256": "bd309fc14afd88cbf391b3f7660e1d3dcae7567aaed1c6a358a232a6dfb34bab",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "source_tables": [
+        "public.tb_shipments",
+        "public.tb_shipment_events",
+        "public.tb_buyer_orders",
+        "public.tb_order_buyers",
+        "public.tb_user_addresses",
+        "public.tb_users"
+      ],
+      "source_primary_key": {
+        "postgres_shipment_id": 1
+      },
+      "collection": "col_shipment_tracking",
+      "document_id": "pg:postgres_shipment_id:1",
+      "references": {
+        "address_id": 2,
+        "user_id": 2,
+        "order_id": 1,
+        "seller_user_id": 1,
+        "shipment_id": 1,
+        "postgres_shipment_id": 1
+      },
+      "event_primary_keys": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source_sha256": "3889019831a7699f0eed03d7400df7ee1ae7036459b0366abd216917578cd026",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "source_tables": [
+        "public.tb_shipments",
+        "public.tb_shipment_events",
+        "public.tb_buyer_orders",
+        "public.tb_order_buyers",
+        "public.tb_user_addresses",
+        "public.tb_users"
+      ],
+      "source_primary_key": {
+        "postgres_shipment_id": 2
+      },
+      "collection": "col_shipment_tracking",
+      "document_id": "pg:postgres_shipment_id:2",
+      "references": {
+        "address_id": 3,
+        "user_id": 3,
+        "order_id": 2,
+        "seller_user_id": 2,
+        "shipment_id": 2,
+        "postgres_shipment_id": 2
+      },
+      "event_primary_keys": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source_sha256": "cceaa951db78861acf723b0588ce6b67fb208f3471a5e9c8ace6d4fcc9394549",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "source_tables": [
+        "public.tb_shipments",
+        "public.tb_shipment_events",
+        "public.tb_buyer_orders",
+        "public.tb_order_buyers",
+        "public.tb_user_addresses",
+        "public.tb_users"
+      ],
+      "source_primary_key": {
+        "postgres_shipment_id": 3
+      },
+      "collection": "col_shipment_tracking",
+      "document_id": "pg:postgres_shipment_id:3",
+      "references": {
+        "address_id": 4,
+        "user_id": 4,
+        "order_id": 3,
+        "seller_user_id": 3,
+        "shipment_id": 3,
+        "postgres_shipment_id": 3
+      },
+      "event_primary_keys": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source_sha256": "f0d29eb162ec89e12b891d7bdd55fe131e2b2b29ab6fa84224127a278b06221e",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "source_tables": [
+        "public.tb_shipments",
+        "public.tb_shipment_events",
+        "public.tb_buyer_orders",
+        "public.tb_order_buyers",
+        "public.tb_user_addresses",
+        "public.tb_users"
+      ],
+      "source_primary_key": {
+        "postgres_shipment_id": 5
+      },
+      "collection": "col_shipment_tracking",
+      "document_id": "pg:postgres_shipment_id:5",
+      "references": {
+        "address_id": 6,
+        "user_id": 6,
+        "order_id": 5,
+        "seller_user_id": 5,
+        "shipment_id": 5,
+        "postgres_shipment_id": 5
+      },
+      "event_primary_keys": [
+        [
+          5,
+          1
+        ]
+      ],
+      "source_sha256": "aeb2848c213d0aaf942062cd50bc70ecdb74a3e20808ff70247ba1ca0823f1d5",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "source_tables": [
+        "public.tb_shipments",
+        "public.tb_shipment_events",
+        "public.tb_buyer_orders",
+        "public.tb_order_buyers",
+        "public.tb_user_addresses",
+        "public.tb_users"
+      ],
+      "source_primary_key": {
+        "postgres_shipment_id": 6
+      },
+      "collection": "col_shipment_tracking",
+      "document_id": "pg:postgres_shipment_id:6",
+      "references": {
+        "address_id": 7,
+        "user_id": 7,
+        "order_id": 6,
+        "seller_user_id": 6,
+        "shipment_id": 6,
+        "postgres_shipment_id": 6
+      },
+      "event_primary_keys": [
+        [
+          6,
+          1
+        ]
+      ],
+      "source_sha256": "44fc50fe4eabe0047b55299cdad8ef3529ad8a2e6b66da9560fe8e08a8f0f12f",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "source_tables": [
+        "public.tb_shipments",
+        "public.tb_shipment_events",
+        "public.tb_buyer_orders",
+        "public.tb_order_buyers",
+        "public.tb_user_addresses",
+        "public.tb_users"
+      ],
+      "source_primary_key": {
+        "postgres_shipment_id": 7
+      },
+      "collection": "col_shipment_tracking",
+      "document_id": "pg:postgres_shipment_id:7",
+      "references": {
+        "address_id": 8,
+        "user_id": 8,
+        "order_id": 7,
+        "seller_user_id": 7,
+        "shipment_id": 7,
+        "postgres_shipment_id": 7
+      },
+      "event_primary_keys": [
+        [
+          7,
+          1
+        ]
+      ],
+      "source_sha256": "491bcf6c9ca756e91dfec371755e0aae484c6f40b7a7d78ba48ddd22ec2a9ac9",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    },
+    {
+      "source_tables": [
+        "public.tb_shipments",
+        "public.tb_shipment_events",
+        "public.tb_buyer_orders",
+        "public.tb_order_buyers",
+        "public.tb_user_addresses",
+        "public.tb_users"
+      ],
+      "source_primary_key": {
+        "postgres_shipment_id": 9
+      },
+      "collection": "col_shipment_tracking",
+      "document_id": "pg:postgres_shipment_id:9",
+      "references": {
+        "address_id": 10,
+        "user_id": 10,
+        "order_id": 9,
+        "seller_user_id": 9,
+        "shipment_id": 9,
+        "postgres_shipment_id": 9
+      },
+      "event_primary_keys": [
+        [
+          9,
+          1
+        ]
+      ],
+      "source_sha256": "18f2795127f453aac7ab3d30f9c025f38e46106ff0ee11bd521f8fc581e8d9c3",
+      "demo": true,
+      "sql_validation": "verified",
+      "load_status": "created"
+    }
+  ],
+  "source_database": "ecommerce",
+  "extracted_at": "2026-12-03T07:50:12.758194+00:00",
+  "unexpected_documents": {},
+  "result": "success",
+  "counts": {
+    "col_users_adress": 10,
+    "col_products_reviews": 3,
+    "col_shipment_tracking": 7
+  }
+}

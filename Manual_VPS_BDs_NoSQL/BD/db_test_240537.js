@@ -1,4 +1,5 @@
-const d = db.getSiblingDB('db_test');
+// Ejercicio histórico. Su ejecución no recrea objetos en el catálogo operativo.
+const d = db.getSiblingDB('db_test_fixture_historica');
 const specs = {
  product_reviews: {review_ID:'int',product_ID:'int',user_ID:'int',rating:'int',comment:'string',status:'string',created_at:'date'},
  sending_tracking: {tracking_ID:'int',order_ID:'int',carrier:'string',tracking_number:'string',status:'string',location:'string',created_at:'date'},

@@ -204,6 +204,12 @@ La base anterior (7 tablas) se conserva renombrada como `ecommerce_backup_202612
 
 ## GraphQL
 
+El [despliegue de cuatro tablas](./auditoria/AUDITORIA_FINAL.md) está activo. PostgreSQL conserva las 33 filas originales. MongoDB mantiene 20 documentos operativos, auditoría automática y el histórico en una base separada. GraphQL consulta el conjunto nuevo.
+
+La [auditoría actual de la integración](./auditoria/AUDITORIA_FINAL.md) registra las tablas ya aplicadas en PostgreSQL y la condición de permisos antes de activar el ETL y cambiar el origen público de GraphQL.
+
+Apollo Sandbox usa el esquema principal de cuatro consultas. Los clientes del esquema anterior pueden enviar el mismo cuerpo a `/graphql?version=1`. El [catálogo](./graphql/consultas.md) incluye los ejemplos y la configuración de permisos de domicilio.
+
 - URL: https://xicode.site/graphql
 - Interfaz: **Apollo Sandbox** embebido (CDN oficial), con el endpoint configurado automáticamente.
 - Health: https://xicode.site/health
@@ -250,6 +256,7 @@ Las cuentas se gestionan con `setup.py` dentro del contenedor y no con las varia
 - [Informe técnico pgAdmin y GraphQL](./docs/informe_pgadmin_graphql.md)
 - [Informe de sustitución de PostgreSQL](./docs/informe_sustitucion_postgresql.md)
 - [Guía de evidencias pgAdmin y GraphQL](./docs/guia_evidencias_pgadmin_graphql.md)
+- [Informe de reestructuración de GraphQL](./docs/informe_reestructuracion_graphql.md)
 - [Respaldos y recuperación](./docs/respaldos.md)
 - [Revisión de seguridad](./docs/seguridad.md)
 - [PostgreSQL y pgAdmin](./docs/postgresql.md)

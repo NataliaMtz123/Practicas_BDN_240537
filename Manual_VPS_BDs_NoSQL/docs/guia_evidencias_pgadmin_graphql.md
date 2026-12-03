@@ -51,21 +51,21 @@ Esta guía indica **dónde entrar** y **qué capturar** para demostrar el funcio
 ## Evidencia 7 — Documentación del esquema GraphQL
 
 - **Acción:** en Apollo Sandbox, abrir el panel **Documentation** (icono de libro / sección Schema-Docs).
-- **Qué debe verse:** el tipo raíz `Query`, los tipos definidos (`Producto`, `UserAddress`, `ProductReview`, `SendingTracking`, `ReviewSummary`, `ShipmentSummary`, `TrackingByOrder`) y los campos disponibles.
+- **Qué debe verse:** en **Root → Query**, exactamente `allReviews`, `reviewsByProduct`, `reviewsPaginated` y `userAddresses`. Captura también el indicador de conexión.
 - **Qué demuestra:** la documentación se genera desde el esquema real (introspección), no datos inventados.
 
 ## Evidencia 8 — Tipos y campos disponibles
 
-- **Acción:** expandir `Query` en Documentation y luego un tipo, por ejemplo `Producto`.
-- **Qué debe verse:** campos como `product_ID`, `name`, `price`, `stock`, `status`, `category_ID`, con sus tipos de retorno y argumentos cuando existan.
+- **Acción:** expandir `reviewsPaginated` y después `ReviewPage`.
+- **Qué debe verse:** los argumentos `page` y `limit`, el resultado `ReviewPage` y el campo `items` de tipo lista de `Review`.
 - **Qué demuestra:** el esquema real del proyecto es visible y explorable.
 
 ## Evidencia 9 — Editor de consultas
 
 - **Acción:** escribir en el editor central:
   ```graphql
-  {
-    mensaje
+  query ExampleQuery {
+    allReviews { product_id rating }
   }
   ```
 - **Qué debe verse:** resaltado de sintaxis, numeración de líneas y botón de ejecución.
@@ -75,15 +75,11 @@ Esta guía indica **dónde entrar** y **qué capturar** para demostrar el funcio
 
 - **Acción:** ejecutar una consulta de lectura contra MongoDB, por ejemplo:
   ```graphql
-  {
-    activeReviews(limit: 2) {
-      product_id
-      rating
-      revision
-    }
+  query ReviewsByProduct($productId: Int!) {
+    reviewsByProduct(productId: $productId) { product_id rating }
   }
   ```
-- **Qué debe verse:** respuesta con datos reales (por ejemplo `product_id`, `rating`, `revision`).
+- **Variables:** `{"productId":1}`. Debe verse una reseña con `product_id: 1` y `rating: 5` con los datos verificados del despliegue.
 - **Qué demuestra:** los resolvers y la conexión con MongoDB funcionan; no hay datos simulados.
 
 ## Evidencia 11 — Respuesta JSON
@@ -91,6 +87,10 @@ Esta guía indica **dónde entrar** y **qué capturar** para demostrar el funcio
 - **Acción:** capturar el panel **Response** tras ejecutar la consulta anterior.
 - **Qué debe verse:** JSON con `data` y los objetos devueltos; sin errores GraphQL.
 - **Qué demuestra:** respuesta JSON real del servidor.
+
+Para demostrar paginación, ejecuta el ejemplo del [catálogo](../graphql/consultas.md) con página 2 y límite 5. Para una prueba de domicilios, agrega el token en **Headers** y solicita solo `kind` y `status`. Oculta el encabezado, las variables que identifiquen a una persona y cualquier domicilio antes de capturar. Puedes registrar por separado la denegación sin token. Los paneles de scripts aparecen según las funciones disponibles en la versión de Sandbox.
+
+Si el editor muestra una operación anterior, abre el sitio en una ventana privada para comprobar el estado inicial. También puedes crear una pestaña de operación nueva o reemplazar su consulta. El historial reciente de Explorer se guarda en el navegador. [Documentación de Apollo Explorer](https://www.apollographql.com/docs/graphos/platform/explorer/additional-features)
 
 ## Evidencia 12 — Estado de los contenedores Docker
 

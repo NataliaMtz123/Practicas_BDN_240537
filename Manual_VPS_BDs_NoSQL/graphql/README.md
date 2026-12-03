@@ -22,13 +22,14 @@ La API requiere `MONGO_URI` y `MONGO_DB`. En Docker Compose se configuran median
 
 ## Endpoints
 
-- GraphQL: `/graphql`
+- Apollo Sandbox y API principal: `/graphql`
+- API de compatibilidad: `/graphql?version=1`
 - Health: `/health`
 - Puerto interno: `4000`
 
 ## Esquema
 
-El esquema registra únicamente `query: QueryType`. Las mutaciones están definidas en `src/server.js`, pero no se publican.
+El esquema principal registra `allReviews`, `reviewsByProduct`, `reviewsPaginated` y `userAddresses`. Consulta el [catálogo](consultas.md) para ver los permisos, ejemplos y resultados. Ambos esquemas son de solo lectura.
 
 ## Dependencias
 

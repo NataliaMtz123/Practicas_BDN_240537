@@ -32,6 +32,8 @@ Las definiciones completas de los validadores JSON Schema **no estaban disponibl
 
 ## 2. Colección `user_addresses`
 
+En producción se verificó que `_id` y `formatted_address` son cadenas cuando existen, `user_id` es BSON Int32 y `status` e `is_default` son booleanos. GraphQL verifica el permiso antes de devolver un domicilio. En `product_reviews`, `_id` y `created_at` son cadenas y `product_id`, `rating` y `revision` son BSON Int32.
+
 **Documentos verificados:** 20  
 **Índices:** `_id_`, `user_id_1_kind_1_deleted_at_1`  
 **Validador:** JSON Schema en modo `strict` (definición completa pendiente de confirmar)

@@ -1,5 +1,7 @@
 # Evidencias de implementación y pruebas de GraphQL
 
+La [guía de Apollo Sandbox](../docs/guia_evidencias_pgadmin_graphql.md) corresponde al despliegue actual. Las consultas de las capturas históricas se sirven en `/graphql?version=1`.
+
 **Proyecto:** Manual VPS — Bases de Datos NoSQL  
 **Estudiante:** Ingrid Natalia Martínez Carrasco — Matrícula 240537  
 **Fecha de referencia:** 2 de diciembre de 2026

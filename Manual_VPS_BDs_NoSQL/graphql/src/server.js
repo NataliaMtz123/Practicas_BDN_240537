@@ -11,12 +11,15 @@ const {
   GraphQLNonNull
 } = require("graphql");
 const { MongoClient } = require("mongodb");
+const { randomUUID } = require("node:crypto");
+const { createPublicSchema } = require("./public-schema");
 
 const app = express();
 const PORT = Number(process.env.PORT || 4000);
 const MONGO_URI = process.env.MONGO_URI;
 const DB_NAME = process.env.MONGO_DB || "db_test";
 const COLECCION_PRUEBAS = "graphql_productos_prueba";
+const useEtl = process.env.GRAPHQL_DATASET === "etl";
 
 if (!MONGO_URI) {
   console.error("ERROR: Falta MONGO_URI");
@@ -24,6 +27,20 @@ if (!MONGO_URI) {
 }
 
 const client = new MongoClient(MONGO_URI);
+const auditUri = process.env.GRAPHQL_AUDIT_MONGO_URI;
+if (useEtl && !auditUri) {
+  throw new Error("El conjunto ETL requiere GRAPHQL_AUDIT_MONGO_URI");
+}
+const auditClient = useEtl ? new MongoClient(auditUri) : null;
+
+async function auditAddress(subject, role, status) {
+  if (!auditClient) return;
+  await auditClient.db(DB_NAME).collection("col_logs").insertOne({
+    _id: randomUUID(), timestamp: new Date(), source: "graphql", operation: "Read",
+    authenticated_user: subject, role, collection: "col_users_adress", document_id: null,
+    description: "userAddresses", operation_status: status
+  });
+}
 
 const ProductoType = new GraphQLObjectType({
   name: "Producto",
@@ -78,10 +95,11 @@ const TrackingType = new GraphQLObjectType({
   name: "SendingTracking",
   fields: {
     fulfillment_type: { type: GraphQLString },
-    shipment_status: { type: GraphQLString },
+    shipment_status: { type: GraphQLString, resolve: shipment => shipment.shipment_status ?? shipment.status },
+    seller_order_id: { type: GraphQLInt },
     return_status: { type: GraphQLString },
     replacement_status: { type: GraphQLString },
-    simulation_only: { type: GraphQLBoolean }
+    simulation_only: { type: GraphQLBoolean, resolve: shipment => shipment.demo ?? shipment.simulation_only }
   }
 });
 
@@ -114,7 +132,7 @@ const TrackingByOrderType = new GraphQLObjectType({
 // CONSULTAS DE SOLO LECTURA
 // ============================================
 
-function consultaMongo(nombre, tipo, projection) {
+function consultaMongo(nombre, tipo, projection, pipeline) {
   return {
     type: new GraphQLList(tipo),
     args: {
@@ -125,8 +143,12 @@ function consultaMongo(nombre, tipo, projection) {
         throw new Error("El limite debe estar entre 1 y 100");
       }
 
-      return client.db(DB_NAME)
-        .collection(nombre)
+      const collection = client.db(DB_NAME).collection(nombre);
+      if (pipeline) {
+        return collection.aggregate([...pipeline, { $project: projection }, { $limit: limit }],
+          { maxTimeMS: 5000 }).toArray();
+      }
+      return collection
         .find({}, { projection })
         .limit(limit)
         .maxTimeMS(5000)
@@ -150,6 +172,9 @@ const reviewProjection = {
   revision: 1
 };
 
+const etlAddressProjection = { _id: 0, country_code: "$country", status: 1 };
+const etlActive = [{ $match: { status: true } }];
+
 const trackingProjection = {
   _id: 0,
   fulfillment_type: 1,
@@ -164,51 +189,61 @@ const QueryType = new GraphQLObjectType({
   fields: {
 
     userAddresses: consultaMongo(
-      "user_addresses",
+      useEtl ? "col_users_adress" : "user_addresses",
       AddressType,
-      addressProjection
+      useEtl ? etlAddressProjection : addressProjection,
+      useEtl ? [] : undefined
     ),
 
     productReviews: consultaMongo(
-      "product_reviews",
+      useEtl ? "col_products_reviews" : "product_reviews",
       ReviewType,
-      reviewProjection
+      reviewProjection,
+      useEtl ? etlActive : undefined
     ),
 
     sendingTracking: consultaMongo(
-      "sending_tracking",
+      useEtl ? "col_shipment_tracking" : "sending_tracking",
       TrackingType,
-      trackingProjection
+      useEtl ? { _id: 0, status: 1, demo: 1, seller_order_id: 1 } : trackingProjection
     ),
 
     reviewSummary: consultaMongo(
-      "bdn240537_review_summary",
+      useEtl ? "col_products_reviews" : "bdn240537_review_summary",
       ReviewSummaryType,
-      { _id: 1, average_rating: 1, total_reviews: 1 }
+      { _id: 1, average_rating: 1, total_reviews: 1 },
+      useEtl ? [
+        ...etlActive,
+        { $group: { _id: "$product_id", average_rating: { $avg: "$rating" }, total_reviews: { $sum: 1 } } },
+        { $sort: { _id: 1 } }
+      ] : undefined
     ),
 
     activeReviews: consultaMongo(
-      "bdn240537_active_reviews",
+      useEtl ? "col_products_reviews" : "bdn240537_active_reviews",
       ReviewType,
-      reviewProjection
+      reviewProjection,
+      useEtl ? etlActive : undefined
     ),
 
     shipmentSummary: consultaMongo(
-      "bdn240537_shipment_summary",
+      useEtl ? "col_shipment_tracking" : "bdn240537_shipment_summary",
       ShipmentSummaryType,
-      { _id: 1, total_shipments: 1 }
+      { _id: 1, total_shipments: 1 },
+      useEtl ? [{ $group: { _id: "$status", total_shipments: { $sum: 1 } } }, { $sort: { _id: 1 } }] : undefined
     ),
 
     activeAddresses: consultaMongo(
-      "bdn240537_active_addresses",
+      useEtl ? "col_users_adress" : "bdn240537_active_addresses",
       AddressType,
-      addressProjection
+      useEtl ? etlAddressProjection : addressProjection,
+      useEtl ? etlActive : undefined
     ),
 
     trackingByOrder: consultaMongo(
-      "bdn240537_tracking_by_order",
+      useEtl ? "col_shipment_tracking" : "bdn240537_tracking_by_order",
       TrackingByOrderType,
-      {
+      useEtl ? { _id: 0, total_shipments: 1, tracking: 1 } : {
         _id: 0,
         total_shipments: 1,
         "tracking.fulfillment_type": 1,
@@ -216,7 +251,13 @@ const QueryType = new GraphQLObjectType({
         "tracking.return_status": 1,
         "tracking.replacement_status": 1,
         "tracking.simulation_only": 1
-      }
+      },
+      useEtl ? [
+        { $sort: { _id: 1 } },
+        { $group: { _id: "$seller_order_id", total_shipments: { $sum: 1 },
+          tracking: { $push: { seller_order_id: "$seller_order_id", status: "$status", demo: "$demo" } } } },
+        { $sort: { _id: 1 } }
+      ] : undefined
     ),
 
 
@@ -335,11 +376,37 @@ const MutationType = new GraphQLObjectType({
   }
 });
 
-const schema = new GraphQLSchema({
+const legacySchema = new GraphQLSchema({
   query: QueryType
 });
 
-const APOLLO_SANDBOX_HTML = `<!DOCTYPE html>
+const publicHandler = createHandler({
+  schema: createPublicSchema(
+    client.db(DB_NAME),
+    useEtl ? process.env.GRAPHQL_ETL_ADDRESS_GRANTS : process.env.GRAPHQL_ADDRESS_GRANTS,
+    useEtl,
+    auditAddress
+  ),
+  context: request => ({ authorization: request.raw.headers.authorization })
+});
+const legacyHandler = createHandler({ schema: legacySchema });
+
+const SANDBOX_EXAMPLE_QUERY = `query ExampleQuery {
+  allReviews {
+    product_id
+    rating
+  }
+}`;
+
+const SANDBOX_TRACKING_QUERY = `query SeguimientoDemo {
+  sendingTracking(limit: 10) {
+    seller_order_id
+    shipment_status
+    simulation_only
+  }
+}`;
+
+const sandboxHtml = (endpoint, example) => `<!DOCTYPE html>
 <html lang="es">
   <head>
     <meta charset="utf-8" />
@@ -347,8 +414,8 @@ const APOLLO_SANDBOX_HTML = `<!DOCTYPE html>
     <meta name="color-scheme" content="light dark" />
     <title>Apollo Sandbox - API NoSQL</title>
     <style>
-      html, body { margin: 0; height: 100%; background: #ffffff; }
-      #sandbox { position: absolute; inset: 0; }
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #ffffff; }
+      #sandbox { position: fixed; inset: 0; }
     </style>
   </head>
   <body>
@@ -357,11 +424,11 @@ const APOLLO_SANDBOX_HTML = `<!DOCTYPE html>
     <script>
       new window.EmbeddedSandbox({
         target: "#sandbox",
-        initialEndpoint: window.location.origin + "/graphql",
+        initialEndpoint: window.location.origin + ${JSON.stringify(endpoint)},
         endpointIsEditable: false,
         hideCookieToggle: true,
         initialState: {
-          document: "{ mensaje }"
+          document: ${JSON.stringify(example)}
         }
       });
     </script>
@@ -373,10 +440,13 @@ app.get("/", (req, res) => {
 });
 
 app.get("/graphql", (req, res, next) => {
-  if (req.query && req.query.query) {
+  const legacy = req.query.version === "1";
+  if (req.query.query || req.query.extensions || (legacy && req.accepts(["json", "html"]) !== "html")) {
     return next();
   }
-  res.type("html").send(APOLLO_SANDBOX_HTML);
+  res.set("Cache-Control", "no-cache").type("html").send(legacy
+    ? sandboxHtml("/graphql?version=1", SANDBOX_TRACKING_QUERY)
+    : sandboxHtml("/graphql", SANDBOX_EXAMPLE_QUERY));
 });
 
 app.get("/health", (req, res) => {
@@ -387,12 +457,19 @@ app.get("/health", (req, res) => {
   });
 });
 
-app.all("/graphql", createHandler({ schema }));
+app.all("/graphql", (req, res, next) => {
+  const handler = req.query.version === "1" ? legacyHandler : publicHandler;
+  return handler(req, res, next);
+});
 
 async function iniciarServidor() {
   try {
     await client.connect();
     await client.db(DB_NAME).command({ ping: 1 });
+    if (auditClient) {
+      await auditClient.connect();
+      await auditClient.db(DB_NAME).command({ ping: 1 });
+    }
 
     console.log("Conexion con MongoDB establecida correctamente");
 
@@ -402,6 +479,7 @@ async function iniciarServidor() {
   } catch (error) {
     console.error("Error al iniciar GraphQL:", error.message);
     await client.close();
+    if (auditClient) await auditClient.close();
     process.exit(1);
   }
 }

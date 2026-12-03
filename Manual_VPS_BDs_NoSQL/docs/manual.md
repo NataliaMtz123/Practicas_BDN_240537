@@ -885,6 +885,8 @@ Mongo Express quedó integrado al proyecto, conectado a MongoDB mediante un usua
 
 ## 13. Configuración de GraphQL
 
+El [catálogo actual](../graphql/consultas.md) documenta el despliegue en `https://xicode.site/graphql`. Las operaciones históricas descritas en esta sección se conservan en `/graphql?version=1`.
+
 ### 13.1. Descripción
 
 GraphQL es un lenguaje de consultas para API que permite solicitar información específica mediante un esquema de datos definido.

@@ -1,28 +1,5 @@
-# Inicialización de MongoDB
+# Inicializaci?n de MongoDB
 
-Este directorio contiene el equivalente MongoDB de un `init.sql`: [`01-init.js`](./01-init.js).
+Ejecuta `mongosh --file mongodb/init/01-init.js` desde la ra?z del proyecto, conectado con una cuenta administrativa autorizada. El script aplica las definiciones can?nicas de colecciones, validadores, ?ndices, vistas y roles t?cnicos. Las cuentas y credenciales se administran por separado. El ETL carga los datos desde PostgreSQL.
 
-## Alcance del script
-
-El script:
-
-- Cambia a la base `db_test`.
-- Crea las colecciones `user_addresses`, `product_reviews` y `sending_tracking` si no existen.
-- Crea los índices verificados.
-- No crea las vistas.
-- No define los validadores JSON Schema.
-- No crea usuarios ni contraseñas.
-
-## Uso
-
-El script no está montado automáticamente en `docker-compose.yml` para no alterar la configuración sincronizada con el VPS. Puede ejecutarse manualmente en un entorno autorizado:
-
-```bash
-mongosh "mongodb://usuario:contraseña@127.0.0.1:27017/db_test?authSource=admin" mongodb/init/01-init.js
-```
-
-Sustituir las credenciales por variables o un archivo seguro. No escribirlas en el repositorio.
-
-## Limitaciones
-
-Las vistas y los validadores deben recuperarse desde el respaldo o desde las definiciones oficiales del entorno de producción. No se inventan en este script.
+Este script se ejecuta manualmente. Antes de usarlo en una instalaci?n existente, revisa que ninguna cuenta de aplicaci?n tenga permisos amplios sobre `col_logs`. El ejercicio hist?rico `BD/db_test_240537.js` utiliza su propia base desechable.

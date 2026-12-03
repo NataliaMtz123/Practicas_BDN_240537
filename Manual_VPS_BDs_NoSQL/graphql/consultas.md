@@ -1,4 +1,80 @@
-# Consultas GraphQL — API `db_test`
+# Consultas GraphQL de `db_test`
+
+Usa `POST https://xicode.site/graphql` con `Content-Type: application/json` y las propiedades `query` y `variables`. En Postman también puedes usar Body → GraphQL.
+
+| Campo de Query | Argumentos | Retorno | Colección |
+|---|---|---|---|
+| `allReviews` | Ninguno | `[Review]` | `col_products_reviews` |
+| `reviewsByProduct` | `productId: Int!` positivo | `[Review]` | `col_products_reviews` |
+| `reviewsPaginated` | `page: Int! = 1`, `limit: Int! = 10` (máximo 100) | `ReviewPage` | `col_products_reviews` |
+| `userAddresses` | `userId: Int!` positivo, con permiso Bearer para ese usuario | `[Address]` | `col_users_adress` |
+
+Los cuatro resolvers homónimos se definen en [public-schema.js](src/public-schema.js).
+
+### allReviews
+
+Lista todas las reseñas, sin filtro de estado, ordenadas por su identificador original. `Review` contiene `id: ID`, `product_id: Int`, `rating: Int`, `revision: Int` y `created_at: String`. La proyección pública omite el texto libre y los identificadores de autores.
+
+```graphql
+query ExampleQuery {
+  allReviews { product_id rating }
+}
+```
+
+Variables `{}`. La ejecución HTTPS recuperó 11 reseñas.
+
+### reviewsByProduct
+
+```graphql
+query ReviewsByProduct($productId: Int!) {
+  reviewsByProduct(productId: $productId) { product_id rating }
+}
+```
+
+Variables `{"productId":1}`. Respuesta real `{"data":{"reviewsByProduct":[{"product_id":1,"rating":5}]}}`. Sin coincidencias devuelve `[]`.
+
+### reviewsPaginated
+
+```graphql
+query ReviewsPaginated($page: Int!, $limit: Int!) {
+  reviewsPaginated(page: $page, limit: $limit) {
+    items { product_id rating }
+    total page limit totalPages hasNextPage hasPreviousPage
+  }
+}
+```
+
+Variables `{"page":2,"limit":5}`. La ejecución devolvió cinco elementos, `total: 11`, `totalPages: 3` y ambos indicadores en `true`. MongoDB aplica el desplazamiento y el límite. Fuera de rango, `items` es una lista vacía. Con una colección vacía, `totalPages` es 0 y ambos indicadores son falsos.
+
+### userAddresses
+
+```graphql
+query UserAddresses($userId: Int!) {
+  userAddresses(userId: $userId) { kind status }
+}
+```
+
+En las variables sustituye el marcador en `{"userId": ID_AUTORIZADO}` por el entero autorizado. En **Headers** de Apollo Sandbox añade la clave `Authorization` y el valor `Bearer <token>`. En producción la consulta selecciona domicilios activos. Devuelve `[]` si el usuario autorizado no tiene coincidencias, `UNAUTHENTICATED` sin credencial vigente y `FORBIDDEN` si el token corresponde a otro usuario.
+
+`Address` ofrece `id: ID`, `user_id: Int`, `formatted_address: String`, `country_code: String`, `kind: String`, `is_default: Boolean` y `status: Boolean`. Los valores ausentes son `null`. La API omite destinatarios, teléfonos e instrucciones.
+
+#### Configurar un permiso de domicilio
+
+Genera 32 bytes aleatorios con `openssl rand -hex 32` y guárdalos en un archivo privado. Usa `tr -d '\n' < archivo-privado | sha256sum` para calcular la huella SHA-256. En el objeto JSON privado `GRAPHQL_ETL_ADDRESS_GRANTS`, agrega esa huella como clave y un objeto con `userId` y `expiresAt` (milisegundos Unix UTC) como valor. Las asignaciones anteriores con un entero siguen vigentes. Conserva las demás entradas y recrea solo GraphQL con `docker compose up -d --no-deps graphql`. La caducidad se aplica en cada solicitud. Para revocar antes del vencimiento, retira la entrada y recrea el servicio. El token es opaco y su alcance se limita al usuario asignado.
+
+Los accesos autorizados y denegados del resolver protegido generan eventos reales en `col_logs`. `vw_logs_denied` proyecta las denegaciones para operaciones administrativas. Las consultas públicas de reseñas y seguimiento quedan fuera de esta instrumentación.
+
+## Catálogo heredado
+
+[Abrir el Sandbox de seguimiento](https://xicode.site/graphql?version=1) para ejecutar `sendingTracking` con `seller_order_id`, `shipment_status` y `simulation_only`.
+
+En la prueba aislada del modelo de cuatro tablas, las reseñas se publican con verified_purchase en false. Las consultas sendingTracking, shipmentSummary y trackingByOrder de v1 usan los documentos canónicos al seleccionar el modo ETL. El identificador seller_order_id se refiere a tb_buyer_orders.id. Los envíos de esta fixture muestran simulation_only en true. La configuración pública permanece en modo histórico hasta aprobar el plan corregido.
+
+La API HTTPS ya lee el conjunto operativo. Las consultas de v1 de direcciones, reseñas, seguimiento y resúmenes usan las colecciones canónicas. Las proyecciones de direcciones de v1 se limitan al país y el estado, sin identificadores de usuarios. Para comprobar domicilios de un usuario, utiliza la operación principal con su permiso Bearer.
+
+La verificación de esta auditoría por HTTPS devolvió 13 elementos en `sendingTracking`, 20 en `activeAddresses`, 11 en `activeReviews`, 11 en `reviewSummary`, 1 en `shipmentSummary` y 10 en `trackingByOrder`. Las mutaciones funcionales de domicilios, reseñas y envíos quedan pendientes de la recuperación relacional y la autorización de la superficie de escritura.
+
+Para las consultas históricas siguientes, añade `?version=1` a la URL `/graphql`. La ruta `/health` se conserva. Las mutaciones de prueba siguen fuera de ambos esquemas.
 
 **Proyecto:** Manual VPS — Bases de Datos NoSQL  
 **Endpoint:** `https://graphql240537.148-113-247-81.sslip.io/graphql`  
