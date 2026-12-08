@@ -1,0 +1,23 @@
+{
+  "name": "ecommerce-u3-graphql",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Servicio GraphQL de continuidad (MongoDB + PostgreSQL + JWT) para la API híbrida de la Unidad 3",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "check": "node --check src/server.js && node --check src/schema.js && node --check src/auth.js && node --check src/audit.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "graphql": "^16.10.0",
+    "graphql-http": "^1.22.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "^6.15.0",
+    "pg": "^8.16.3"
+  }
+}

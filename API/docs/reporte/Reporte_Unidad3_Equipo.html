@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Reporte Unidad 3 - API H?brida E-Commerce</title>
+<style>
+@page { size: Letter; margin: 18mm 16mm 20mm 16mm; }
+body { font-family: "Segoe UI", Arial, sans-serif; color:#1f2937; line-height:1.45; font-size:11pt; }
+.cover { min-height: 245mm; display:flex; flex-direction:column; justify-content:space-between; border:1px solid #d1d5db; padding:18mm 14mm; box-sizing:border-box; }
+.logo-row { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+.logo { max-height:70px; max-width:45%; object-fit:contain; }
+.kicker { color:#065f46; font-weight:700; letter-spacing:.5px; text-transform:uppercase; font-size:10pt; }
+h1 { font-size:24pt; color:#064e3b; margin:10px 0 6px 0; line-height:1.2; }
+.subtitle { font-size:12pt; color:#374151; margin-bottom:18px; }
+.meta table { width:100%; border-collapse:collapse; font-size:10.5pt; }
+.meta td { padding:6px 8px; border:1px solid #d1d5db; vertical-align:top; }
+.meta td:first-child { width:32%; font-weight:700; background:#f8fafc; }
+.page-break { page-break-before: always; }
+h2 { color:#065f46; border-bottom:2px solid #a7f3d0; padding-bottom:4px; margin-top:0; }
+h3 { color:#0f766e; margin-bottom:6px; }
+.small { font-size:9.5pt; color:#4b5563; }
+table.data { width:100%; border-collapse:collapse; font-size:9.5pt; margin:10px 0 14px 0; }
+table.data th, table.data td { border:1px solid #cbd5e1; padding:6px; vertical-align:top; }
+table.data th { background:#ecfdf5; color:#064e3b; }
+ul { margin-top:6px; }
+.figure { margin:10px 0 14px 0; page-break-inside:avoid; }
+.figure img { width:100%; max-height:165mm; object-fit:contain; border:1px solid #e5e7eb; background:#fff; }
+.caption { font-size:9.5pt; color:#374151; margin-top:4px; }
+.note { background:#fffbeb; border:1px solid #f59e0b; padding:10px; border-radius:6px; font-size:9.5pt; }
+.footer { position: fixed; bottom: 0; left: 0; right: 0; font-size:9pt; color:#6b7280; text-align:center; }
+</style>
+</head>
+<body>
+<section class="cover">
+  <div>
+    <div class="logo-row">
+      <img class="logo" src="../../assets/branding/logo-utxj.png" alt="Logo UTXJ" />
+      <img class="logo" src="../../assets/branding/logo-ti.png" alt="Logo TI" />
+    </div>
+    <div style="margin-top:28mm;">
+      <div class="kicker">Universidad Tecnol?gica de Xicotepec de Ju?rez ? 7A-IDGDS</div>
+      <h1>Manual t?cnico de implementaci?n, integraci?n y administraci?n de una API h?brida SQL?NoSQL para E-Commerce en un VPS</h1>
+      <div class="subtitle">Unidad 3 | API REST ? PostgreSQL ? MongoDB ? GraphQL ? JWT ? Swagger</div>
+    </div>
+    <div class="meta">
+      <table>
+        <tr><td>Asignatura</td><td>Optativa I. Bases de Datos en la Nube</td></tr>
+        <tr><td>Programa educativo</td><td>Ingenier?a en Tecnolog?as de la Informaci?n e Innovaci?n Digital</td></tr>
+        <tr><td>Docente</td><td>M.T.I. Marco A. Ram?rez Hern?ndez</td></tr>
+        <tr><td>Integrantes del equipo</td><td>Yazmin Ariana Esquivel M?rquez (240235)<br/>Cristopher Joseph Escamilla Vargas (240687)<br/>Jorge Olaf Garc?a Quiroga (240508)<br/>Uriel Leonardo Gonz?lez Hern?ndez (240463)<br/>Ingrid Natalia Mart?nez Carrasco (240537)<br/>Yhostin Manuel Ram?rez Gonz?lez (240071)</td></tr>
+        <tr><td>Repositorio / rama</td><td>Practicas_BDN_240537 / Manual_VPS_API_Hibrida</td></tr>
+        <tr><td>Fecha</td><td>2026-12-07</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="small">Documento generado con base en artefactos reales del repositorio API. Las verificaciones remotas/VPS se marcan como pendientes cuando no existe evidencia ejecutada.</div>
+</section>
+
+<div class="page-break"></div>
+<h2>2. ?ndice</h2>
+<ol>
+  <li>Portada</li><li>?ndice</li><li>Descripci?n</li><li>Desarrollo</li><li>Pruebas y resultados</li><li>Control de versiones</li><li>Conclusiones</li><li>Anexos visuales</li>
+</ol>
+<p class="small">La numeraci?n f?sica final depende del visor/PDF; la estructura corresponde a los 7 cap?tulos solicitados por la gu?a UTXJ.</p>
+
+<div class="page-break"></div>
+<h2>3. Descripci?n</h2>
+<h3>3.1 Planteamiento del problema</h3>
+<p>Nuestro equipo evolucion? el E-Commerce de la Unidad 2 hacia una API h?brida segura y desplegable. Partimos del respaldo oficial <code>Base_Final.sql</code> (MySQL, 25 tablas) y lo adaptamos a PostgreSQL 16 en la base dedicada <code>ecommerce_u3</code>, conservando MongoDB <code>db_test</code> y la infraestructura existente.</p>
+<h3>3.2 Justificaci?n</h3>
+<p>PostgreSQL garantiza integridad transaccional para usuarios, cat?logo, pedidos, pagos, env?os y postventa; MongoDB aporta flexibilidad para domicilios, rese?as, tracking y bit?cora. La API REST/GraphQL unifica el acceso con JWT, RBAC, auditor?a y documentaci?n Swagger.</p>
+<h3>3.3 Objetivo general</h3>
+<p>Implementar, integrar, administrar y documentar una API h?brida E-Commerce SQL?NoSQL, segura y preparada para despliegue en VPS, cumpliendo las fases A?J y los criterios t?cnicos de la gu?a UTXJ.</p>
+<h3>3.4 Objetivos espec?ficos</h3>
+<ul>
+<li>Adaptar <code>Base_Final.sql</code> a PostgreSQL preservando 25 tablas, datos, vistas, triggers, funciones y procedimientos.</li>
+<li>Implementar API REST modular con validaci?n, JWT HS256, 7 roles y control de propiedad.</li>
+<li>Conservar GraphQL para MongoDB con revalidaci?n de identidad y auditor?a.</li>
+<li>Integrar operaciones h?bridas SQL?NoSQL con manejo de fallos parciales e idempotencia.</li>
+<li>Implementar simulaci?n masiva protegida y auditor?a correlacionada en <code>tb_logs</code>/<code>col_logs</code>.</li>
+<li>Documentar con OpenAPI/Swagger, Archify, diccionarios, matrices, evidencias y reporte.</li>
+</ul>
+<h3>3.5 Alcance</h3>
+<p><strong>Incluye:</strong> migraciones, roles, REST, GraphQL, JWT/RBAC, CRUD SQL/NoSQL, integraci?n h?brida, simulaci?n, auditor?a, OpenAPI, Docker Compose, scripts y documentaci?n. <strong>No incluye:</strong> frontend comercial, modificaci?n de <code>Base_Final.sql</code>, eliminaci?n de bases U2, exposici?n p?blica de BD ni cambios remotos destructivos.</p>
+
+<div class="page-break"></div>
+<h2>4. Desarrollo</h2>
+<h3>4.1 Arquitectura tecnol?gica</h3>
+<p>El cliente consume HTTPS/Nginx; Nginx enruta a API REST (3000) y GraphQL (4000). La API valida JWT, aplica RBAC, consulta PostgreSQL 16 (<code>ecommerce_u3</code>) y MongoDB 7 (<code>db_test</code>), y registra auditor?a. pgAdmin y Mongo Express quedan restringidos para administraci?n.</p>
+<div class="figure"><img src="../../assets/diagramas/arquitectura-tecnologica.svg" alt="Arquitectura" /><div class="caption">Figura 1. Arquitectura tecnol?gica.</div></div>
+<table class="data"><tr><th>Componente</th><th>Implementaci?n</th><th>Estado</th></tr>
+<tr><td>API REST</td><td>Express + Swagger/OpenAPI (`/docs`, `/openapi.json`)</td><td>Implementado localmente</td></tr>
+<tr><td>GraphQL</td><td>Endpoint `/graphql` con guardas y auditor?a</td><td>Implementado localmente</td></tr>
+<tr><td>PostgreSQL 16</td><td>`ecommerce_u3`, migraciones 001?010</td><td>Artefactos listos; runtime real pendiente</td></tr>
+<tr><td>MongoDB 7</td><td>`db_test`, 4 colecciones, 5 vistas</td><td>Artefactos listos; runtime real pendiente</td></tr>
+<tr><td>Compose</td><td>`docker-compose.u3.yml`, red `natalia-nosql_nosql_net`</td><td>Configurado; despliegue VPS pendiente</td></tr></table>
+
+<h3>4.2 Modelo relacional y adaptaci?n</h3>
+<p>Se preservan 25 tablas originales y se agregan 3 t?cnicas U3: <code>tb_u3_schema_migrations</code>, <code>tb_u3_hybrid_operations</code>, <code>tb_u3_simulation_jobs</code>. El manifiesto de conversi?n reporta 231,425 registros de origen.</p>
+<div class="figure"><img src="../../assets/diagramas/modelo-relacional.svg" alt="Modelo relacional" /><div class="caption">Figura 2. Modelo relacional (25 originales + 3 t?cnicas).</div></div>
+
+<h3>4.3 Schemas NoSQL</h3>
+<table class="data"><tr><th>Colecci?n</th><th>Prop?sito</th><th>Referencia SQL</th></tr>
+<tr><td>col_users_adress</td><td>Domicilios embebidos por usuario</td><td>user_id ? tb_users.id</td></tr>
+<tr><td>col_products_reviews</td><td>Rese?as y respuestas</td><td>user_id/product_id ? SQL</td></tr>
+<tr><td>col_shipment_tracking</td><td>Seguimiento de env?os</td><td>order_id/seller_user_id ? SQL</td></tr>
+<tr><td>col_logs</td><td>Bit?cora NoSQL/API/GraphQL</td><td>request_id correlacionado</td></tr></table>
+
+<h3>4.4 Seguridad JWT y RBAC</h3>
+<p>JWT HS256 con <code>sub</code>, <code>role</code>, <code>token_version</code>, <code>iat</code>, <code>exp</code>, <code>iss</code>, <code>aud</code>. Contrase?as bcrypt (MD5 legacy solo para migraci?n controlada). Roles: not_registered, common, buyer, seller, support, admin, superadmin. Ownership en recursos propios.</p>
+<div class="figure"><img src="../../assets/diagramas/flujo-jwt.svg" alt="JWT" /><div class="caption">Figura 3. Flujo JWT.</div></div>
+<div class="figure"><img src="../../assets/diagramas/roles-privilegios.svg" alt="Roles" /><div class="caption">Figura 4. Roles y privilegios.</div></div>
+
+<h3>4.5 Integraci?n h?brida</h3>
+<p>Los endpoints h?bridos combinan SQL y Mongo. <code>POST /api/v1/orders</code> registra orden en PostgreSQL y outbox h?brido; si Mongo falla responde 202/PENDING y se reconcilia por <code>/api/v1/hybrid/operations/{requestId}/reconcile</code>.</p>
+<div class="figure"><img src="../../assets/diagramas/integracion-hibrida.svg" alt="Integraci?n h?brida" /><div class="caption">Figura 5. Integraci?n h?brida.</div></div>
+
+<h3>4.6 API REST / GraphQL / Swagger</h3>
+<p>OpenAPI 3.0.3: 71 rutas y 52 schemas. Dominios: auth, users, products/categories, cart/orders, payments/shipments/postventa, logs, resources, hybrid y simulation. GraphQL mantiene consultas/mutaciones Mongo con auditor?a.</p>
+
+<h3>4.7 Simulaci?n masiva</h3>
+<p>Endpoints <code>/api/v1/simulation/*</code> protegidos para <code>superadmin</code>, con l?mites, lotes y registro en <code>tb_u3_simulation_jobs</code>.</p>
+<div class="figure"><img src="../../assets/diagramas/simulacion-masiva.svg" alt="Simulaci?n" /><div class="caption">Figura 6. Simulaci?n masiva.</div></div>
+
+<h3>4.8 Auditor?a y trazabilidad</h3>
+<p>SQL: <code>tb_logs</code>. NoSQL: <code>col_logs</code>. Correlaci?n por <code>request_id</code>. Redacci?n de secretos/JWT/passwords.</p>
+<div class="figure"><img src="../../assets/diagramas/auditoria-correlacionada.svg" alt="Auditor?a" /><div class="caption">Figura 7. Auditor?a correlacionada.</div></div>
+
+<h3>4.9 Despliegue y operaci?n</h3>
+<p>Docker Compose U3 usa red externa <code>natalia-nosql_nosql_net</code> y vol?menes persistentes. Prohibido <code>docker compose down -v</code>. Despliegue VPS/HTTPS queda preparado para ejecuci?n remota autorizada.</p>
+<div class="figure"><img src="../../assets/diagramas/despliegue-docker.svg" alt="Despliegue" /><div class="caption">Figura 8. Despliegue Docker.</div></div>
+
+<div class="page-break"></div>
+<h2>5. Pruebas y resultados</h2>
+<h3>5.1 Pruebas automatizadas locales (evidencia existente)</h3>
+<table class="data"><tr><th>M?trica</th><th>Resultado real</th></tr>
+<tr><td>Comando</td><td><code>npm test</code></td></tr>
+<tr><td>Resultado reportado por el usuario</td><td>144 aprobadas, 0 fallidas, 144 totales</td></tr>
+<tr><td>Duraci?n</td><td>3561 ms</td></tr>
+<tr><td>Evidencia</td><td><code>tests/.artifacts/unit-results.json</code></td></tr></table>
+<div class="note">Esta ejecuci?n es evidencia local previa reportada por el usuario. No se presenta como corrida nueva de esta sesi?n salvo que se ejecute nuevamente y se actualice el artifact.</div>
+
+<h3>5.2 Casos acad?micos (53) y adicionales</h3>
+<p>La matriz <code>docs/matrices/Matriz_Casos_Prueba.md</code> contiene los 53 casos base (AU, SQL, NS, INT, GQL, SIM, LOG, OPE) y adicionales. Estado honesto: <strong>documentados/preparados</strong>; los que requieren PostgreSQL/MongoDB/VPS/HTTPS quedan pendientes de ejecuci?n real con evidencia.</p>
+
+<h3>5.3 Validaciones locales realizadas en esta sesi?n</h3>
+<ul>
+<li>Correcci?n UTF-8/mojibake en README y documentos clave de docs/evidencias/matrices.</li>
+<li>Actualizaci?n de integrantes del equipo (6) en README y documentos acad?micos principales.</li>
+<li>Retiro de <code>API/Backups/Base_Final.sql</code> del ?ndice Git con verificaci?n SHA-256 antes/despu?s (archivo local conservado).</li>
+<li>Generaci?n de fuente editable del reporte y PDF.</li>
+</ul>
+
+<h3>5.4 Pendientes de ejecuci?n real</h3>
+<div class="note">Pendiente con motores/VPS: restauraci?n PostgreSQL real, <code>009_validation.sql</code>, validadores MongoDB activos, CRUD runtime completo, integraci?n h?brida con falla real y reconciliaci?n, simulaci?n masiva real, auditor?a con datos reales, Swagger/GraphQL/HTTPS en VPS y capturas aut?nticas.</div>
+
+<div class="page-break"></div>
+<h2>6. Control de versiones</h2>
+<table class="data"><tr><th>Elemento</th><th>Detalle</th></tr>
+<tr><td>Repositorio</td><td>Practicas_BDN_240537</td></tr>
+<tr><td>Rama</td><td>Manual_VPS_API_Hibrida</td></tr>
+<tr><td>Base observada</td><td>2c2003d (Manual VPS: API Hibrida)</td></tr>
+<tr><td>Estrategia</td><td>Cambios locales en <code>API/</code>; sin modificar unidades anteriores; sin merge/push/rebase/reset</td></tr>
+<tr><td>Seguridad Git</td><td><code>API/Backups/Base_Final.sql</code> retirado del ?ndice Git en esta sesi?n; archivo local conservado; SHA-256 verificado igual antes/despu?s</td></tr></table>
+<p>No se declararon contribuciones individuales ficticias. El reporte y el estado de implementaci?n documentan el trabajo colectivo del equipo.</p>
+
+<div class="page-break"></div>
+<h2>7. Conclusiones</h2>
+<p>Como equipo 7A-IDGDS implementamos y documentamos la base t?cnica de la API h?brida E-Commerce: adaptaci?n SQL, API REST modular, GraphQL conservado, seguridad JWT/RBAC, integraci?n h?brida, simulaci?n, auditor?a y documentaci?n t?cnica. La evidencia local automatizada disponible (144/144 pruebas reportadas) respalda la estabilidad del c?digo probado, pero la validaci?n acad?mica final requiere ejecuci?n real en PostgreSQL/MongoDB y despliegue VPS autorizado con evidencias HTTPS.</p>
+<p>Con el acceso remoto autorizado, el cierre final consiste en desplegar con respaldo previo, ejecutar validaciones SQL/Mongo, correr los 53 casos, capturar evidencias reales y actualizar la matriz de cumplimiento con veredicto final por criterio.</p>
+
+<div class="page-break"></div>
+<h2>8. Anexos visuales</h2>
+<div class="figure"><img src="../../assets/diagramas/arquitectura-tecnologica.svg" alt="Arquitectura"/><div class="caption">Anexo A. Arquitectura tecnol?gica.</div></div>
+<div class="figure"><img src="../../assets/diagramas/modelo-relacional.svg" alt="Modelo relacional"/><div class="caption">Anexo B. Modelo relacional.</div></div>
+<div class="figure"><img src="../../assets/diagramas/flujo-jwt.svg" alt="JWT"/><div class="caption">Anexo C. Flujo JWT.</div></div>
+<div class="figure"><img src="../../assets/diagramas/roles-privilegios.svg" alt="Roles"/><div class="caption">Anexo D. Roles y privilegios.</div></div>
+<div class="figure"><img src="../../assets/diagramas/integracion-hibrida.svg" alt="Integraci?n h?brida"/><div class="caption">Anexo E. Integraci?n h?brida.</div></div>
+<div class="figure"><img src="../../assets/diagramas/simulacion-masiva.svg" alt="Simulaci?n"/><div class="caption">Anexo F. Simulaci?n masiva.</div></div>
+<div class="figure"><img src="../../assets/diagramas/auditoria-correlacionada.svg" alt="Auditor?a"/><div class="caption">Anexo G. Auditor?a correlacionada.</div></div>
+<div class="figure"><img src="../../assets/diagramas/despliegue-docker.svg" alt="Despliegue"/><div class="caption">Anexo H. Despliegue Docker.</div></div>
+<div class="footer">Unidad 3 ? API H?brida E-Commerce ? 7A-IDGDS ? UTXJ</div>
+</body></html>

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "erd",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-modulos\\09-auditoria-tecnicas-u3.json",
+    "sha256": "b8f6309bc121685d3f39e97b90e70fbd6557b746bc41c7344acbc339c2cefcef",
+    "bytes": 7558
+  },
+  "artifact": {
+    "path": "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-modulos\\09-auditoria-tecnicas-u3.html"
+  },
+  "gates": {
+    "validate": "not-run",
+    "deliver": "fail",
+    "check": "not-run",
+    "browser-check": "not-run"
+  },
+  "failedStage": "deliver",
+  "diagnostics": [
+    {
+      "code": "output/meta-path-syntax",
+      "severity": "error",
+      "message": "meta.output must be a portable POSIX-relative path.",
+      "subject": {
+        "path": "/meta/output"
+      },
+      "evidence": {
+        "reason": "type"
+      },
+      "supportedFixes": [
+        "set meta.output to a portable relative .html path such as reports/diagram.html"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-modulos\\09-auditoria-tecnicas-u3.receipt.json",
+    "summaryReceipt": "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-modulos\\09-auditoria-tecnicas-u3.receipt-summary.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-08T00:40:36.780Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.5. A previous check at 2026-12-08T00:40:36.780Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 477,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  }
+}

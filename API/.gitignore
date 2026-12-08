@@ -1,0 +1,30 @@
+# Dependencias
+node_modules/
+**/node_modules/
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Respaldo original y respaldos con datos personales (nunca se versionan)
+Backups/Base_Final.sql
+*.data.sql
+Backups/Base_Final_PostgreSQL.data.sql
+Backups/Base_Final_PostgreSQL.sql
+
+# Artefactos de pruebas y bitácoras locales
+tests/.artifacts/
+logs/
+*.log
+coverage/
+.nyc_output/
+
+# Temporales y paquetes de referencia
+*.tmp
+*.bak
+*.zip
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

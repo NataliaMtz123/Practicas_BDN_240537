@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "erd",
+  "quality": "showcase",
+  "startedAt": "2026-12-08T03:11:29.451Z",
+  "specification": {
+    "path": "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-modulos\\03-catalogo-proveedores.json",
+    "sha256": "7f301c5000372c59ac5f04ea3a13bfed3f3b3f2c6a214b6150baf0785ecdbed9",
+    "bytes": 4609
+  },
+  "artifact": {
+    "path": "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-modulos\\03-catalogo-proveedores.html"
+  },
+  "stages": {
+    "validate": {
+      "status": "not-run",
+      "execution": "embedded-in-deliver"
+    },
+    "deliver": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": 90,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\Yazmin Ariana\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "erd",
+        "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-modulos\\03-catalogo-proveedores.json",
+        "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-modulos\\03-catalogo-proveedores.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "deliver",
+        "receiptId": "37108388-a939-4026-9024-0f354515d841",
+        "stage": "prepare",
+        "type": "erd",
+        "input": "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-modulos\\03-catalogo-proveedores.json",
+        "output": "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-modulos\\03-catalogo-proveedores.html",
+        "error": "meta.output must be a portable POSIX-relative path.",
+        "diagnostics": [
+          {
+            "severity": "error",
+            "subject": {
+              "path": "/meta/output"
+            },
+            "evidence": {
+              "reason": "type"
+            },
+            "supportedFixes": [
+              "set meta.output to a portable relative .html path such as reports/diagram.html"
+            ],
+            "code": "output/meta-path-syntax",
+            "message": "meta.output must be a portable POSIX-relative path."
+          }
+        ]
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "severity": "error",
+      "subject": {
+        "path": "/meta/output"
+      },
+      "evidence": {
+        "reason": "type"
+      },
+      "supportedFixes": [
+        "set meta.output to a portable relative .html path such as reports/diagram.html"
+      ],
+      "code": "output/meta-path-syntax",
+      "message": "meta.output must be a portable POSIX-relative path."
+    }
+  ],
+  "evidence": {
+    "receipt": "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-modulos\\03-catalogo-proveedores.receipt.json",
+    "summaryReceipt": "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-modulos\\03-catalogo-proveedores.receipt-summary.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "deliver",
+  "finishedAt": "2026-12-08T03:11:29.964Z",
+  "durationMs": 512,
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-08T00:40:36.780Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.5. A previous check at 2026-12-08T00:40:36.780Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
+  }
+}

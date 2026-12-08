@@ -1,0 +1,18 @@
+# ============================================================================
+# Contenedor de migraciones/validación · Unidad 3
+# Construir desde API/:  docker build -f Dockerfile.migrations -t ecommerce-u3-migrations .
+# Uso:  docker run --rm --env-file .env --network natalia-nosql_nosql_net \
+#         ecommerce-u3-migrations node scripts/migracion/run_migrations.js --validate
+# ============================================================================
+FROM node:22-alpine
+WORKDIR /app
+ENV NODE_ENV=production
+COPY package*.json ./
+RUN npm ci --omit=dev && npm cache clean --force
+COPY scripts ./scripts
+COPY sql ./sql
+COPY mongodb ./mongodb
+COPY Backups/Base_Final_PostgreSQL.schema.sql ./Backups/Base_Final_PostgreSQL.schema.sql
+RUN chown -R node:node /app
+USER node
+CMD ["node", "scripts/migracion/run_migrations.js", "--validate"]

@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "erd",
+  "quality": "showcase",
+  "startedAt": "2026-12-08T03:11:33.181Z",
+  "specification": {
+    "path": "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-modulos\\07-envios.json",
+    "sha256": "d4877db55fc0252d343c2e9d8408370578eddaff5331c384b0b3e428cb7acaff",
+    "bytes": 4240
+  },
+  "artifact": {
+    "path": "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-modulos\\07-envios.html"
+  },
+  "stages": {
+    "validate": {
+      "status": "not-run",
+      "execution": "embedded-in-deliver"
+    },
+    "deliver": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": 83,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\Yazmin Ariana\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "erd",
+        "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-modulos\\07-envios.json",
+        "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-modulos\\07-envios.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "deliver",
+        "receiptId": "69d8e058-f31d-4b47-bbd9-21b2a3d6ce6f",
+        "stage": "prepare",
+        "type": "erd",
+        "input": "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-modulos\\07-envios.json",
+        "output": "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-modulos\\07-envios.html",
+        "error": "meta.output must be a portable POSIX-relative path.",
+        "diagnostics": [
+          {
+            "severity": "error",
+            "subject": {
+              "path": "/meta/output"
+            },
+            "evidence": {
+              "reason": "type"
+            },
+            "supportedFixes": [
+              "set meta.output to a portable relative .html path such as reports/diagram.html"
+            ],
+            "code": "output/meta-path-syntax",
+            "message": "meta.output must be a portable POSIX-relative path."
+          }
+        ]
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "severity": "error",
+      "subject": {
+        "path": "/meta/output"
+      },
+      "evidence": {
+        "reason": "type"
+      },
+      "supportedFixes": [
+        "set meta.output to a portable relative .html path such as reports/diagram.html"
+      ],
+      "code": "output/meta-path-syntax",
+      "message": "meta.output must be a portable POSIX-relative path."
+    }
+  ],
+  "evidence": {
+    "receipt": "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-modulos\\07-envios.receipt.json",
+    "summaryReceipt": "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-modulos\\07-envios.receipt-summary.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "deliver",
+  "finishedAt": "2026-12-08T03:11:33.628Z",
+  "durationMs": 447,
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-08T00:40:36.780Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.5. A previous check at 2026-12-08T00:40:36.780Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
+  }
+}

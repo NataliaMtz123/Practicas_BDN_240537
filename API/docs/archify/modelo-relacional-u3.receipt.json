@@ -1,0 +1,540 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "erd",
+  "quality": "showcase",
+  "startedAt": "2026-12-08T03:10:17.719Z",
+  "specification": {
+    "path": "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.json",
+    "sha256": "65c9e315b8a446997af1a1d2a7de0e6e06e1ba00c9aa1ea911a40767a243bf53",
+    "bytes": 29993
+  },
+  "artifact": {
+    "path": "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.html"
+  },
+  "stages": {
+    "validate": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": null,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\Yazmin Ariana\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "erd",
+        "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.json",
+        "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "deliver",
+        "receiptId": "55d2f683-749e-4e08-9b4c-3544c04ff6f8",
+        "stage": "render",
+        "type": "erd",
+        "input": "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.json",
+        "output": "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.html",
+        "error": "Entity-relationship layout validation failed:\n- [composition/proper-crossing] showcase erd relationships[1] id \"r2\" \"tb_users\" -> \"tb_orders\" crosses relationships[6] id \"r7\" \"tb_products\" -> \"tbd_order_items\" at [1667, 278] (segments 1 and 1) — move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle.\n- [composition/proper-crossing] showcase erd relationships[6] id \"r7\" \"tb_products\" -> \"tbd_order_items\" crosses relationships[11] id \"r12\" \"tb_orders\" -> \"tb_order_cancellations\" at [1667, 408] (segments 1 and 0) — move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle.\n- [composition/proper-crossing] showcase erd relationships[6] id \"r7\" \"tb_products\" -> \"tbd_order_items\" crosses relationships[15] id \"r16\" \"tb_users\" -> \"tbd_users_wishlist_products\" at [1667, 547] (segments 1 and 2) — move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle.\n- [composition/proper-crossing] showcase erd relationships[7] id \"r8\" \"tb_orders\" -> \"tbd_order_items\" crosses relationships[15] id \"r16\" \"tb_users\" -> \"tbd_users_wishlist_products\" at [1536, 547] (segments 1 and 2) — move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle.\n- [composition/proper-crossing] showcase erd relationships[9] id \"r10\" \"tb_orders\" -> \"tb_payments\" crosses relationships[14] id \"r15\" \"tb_users\" -> \"tbd_user_payment_methods\" at [1675, 1276] (segments 4 and 2) — move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle.\n- [composition/proper-crossing] showcase erd relationships[11] id \"r12\" \"tb_orders\" -> \"tb_order_cancellations\" crosses relationships[15] id \"r16\" \"tb_users\" -> \"tbd_users_wishlist_products\" at [1526, 547] (segments 1 and 2) — move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle.\n- [composition/proper-crossing] showcase erd relationships[12] id \"r13\" \"tb_orders\" -> \"tb_returns\" crosses relationships[15] id \"r16\" \"tb_users\" -> \"tbd_users_wishlist_products\" at [1675, 547] (segments 1 and 2) — move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle.",
+        "diagnostics": [
+          {
+            "code": "composition/proper-crossing",
+            "severity": "error",
+            "message": "[composition/proper-crossing] showcase erd relationships[1] id \"r2\" \"tb_users\" -> \"tb_orders\" crosses relationships[6] id \"r7\" \"tb_products\" -> \"tbd_order_items\" at [1667, 278] (segments 1 and 1) — move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 1,
+              "id": "r2",
+              "from": "tb_users",
+              "to": "tb_orders"
+            },
+            "evidence": {
+              "otherRelationship": {
+                "diagramType": "erd",
+                "collection": "relationships",
+                "index": 6,
+                "id": "r7",
+                "from": "tb_products",
+                "to": "tbd_order_items"
+              },
+              "point": [
+                1667,
+                278
+              ],
+              "segmentIndex": 1,
+              "otherSegmentIndex": 1
+            },
+            "supportedFixes": [
+              "move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle"
+            ]
+          },
+          {
+            "code": "composition/proper-crossing",
+            "severity": "error",
+            "message": "[composition/proper-crossing] showcase erd relationships[6] id \"r7\" \"tb_products\" -> \"tbd_order_items\" crosses relationships[11] id \"r12\" \"tb_orders\" -> \"tb_order_cancellations\" at [1667, 408] (segments 1 and 0) — move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 6,
+              "id": "r7",
+              "from": "tb_products",
+              "to": "tbd_order_items"
+            },
+            "evidence": {
+              "otherRelationship": {
+                "diagramType": "erd",
+                "collection": "relationships",
+                "index": 11,
+                "id": "r12",
+                "from": "tb_orders",
+                "to": "tb_order_cancellations"
+              },
+              "point": [
+                1667,
+                408
+              ],
+              "segmentIndex": 1,
+              "otherSegmentIndex": 0
+            },
+            "supportedFixes": [
+              "move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle"
+            ]
+          },
+          {
+            "code": "composition/proper-crossing",
+            "severity": "error",
+            "message": "[composition/proper-crossing] showcase erd relationships[6] id \"r7\" \"tb_products\" -> \"tbd_order_items\" crosses relationships[15] id \"r16\" \"tb_users\" -> \"tbd_users_wishlist_products\" at [1667, 547] (segments 1 and 2) — move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 6,
+              "id": "r7",
+              "from": "tb_products",
+              "to": "tbd_order_items"
+            },
+            "evidence": {
+              "otherRelationship": {
+                "diagramType": "erd",
+                "collection": "relationships",
+                "index": 15,
+                "id": "r16",
+                "from": "tb_users",
+                "to": "tbd_users_wishlist_products"
+              },
+              "point": [
+                1667,
+                547
+              ],
+              "segmentIndex": 1,
+              "otherSegmentIndex": 2
+            },
+            "supportedFixes": [
+              "move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle"
+            ]
+          },
+          {
+            "code": "composition/proper-crossing",
+            "severity": "error",
+            "message": "[composition/proper-crossing] showcase erd relationships[7] id \"r8\" \"tb_orders\" -> \"tbd_order_items\" crosses relationships[15] id \"r16\" \"tb_users\" -> \"tbd_users_wishlist_products\" at [1536, 547] (segments 1 and 2) — move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 7,
+              "id": "r8",
+              "from": "tb_orders",
+              "to": "tbd_order_items"
+            },
+            "evidence": {
+              "otherRelationship": {
+                "diagramType": "erd",
+                "collection": "relationships",
+                "index": 15,
+                "id": "r16",
+                "from": "tb_users",
+                "to": "tbd_users_wishlist_products"
+              },
+              "point": [
+                1536,
+                547
+              ],
+              "segmentIndex": 1,
+              "otherSegmentIndex": 2
+            },
+            "supportedFixes": [
+              "move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle"
+            ]
+          },
+          {
+            "code": "composition/proper-crossing",
+            "severity": "error",
+            "message": "[composition/proper-crossing] showcase erd relationships[9] id \"r10\" \"tb_orders\" -> \"tb_payments\" crosses relationships[14] id \"r15\" \"tb_users\" -> \"tbd_user_payment_methods\" at [1675, 1276] (segments 4 and 2) — move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 9,
+              "id": "r10",
+              "from": "tb_orders",
+              "to": "tb_payments"
+            },
+            "evidence": {
+              "otherRelationship": {
+                "diagramType": "erd",
+                "collection": "relationships",
+                "index": 14,
+                "id": "r15",
+                "from": "tb_users",
+                "to": "tbd_user_payment_methods"
+              },
+              "point": [
+                1675,
+                1276
+              ],
+              "segmentIndex": 4,
+              "otherSegmentIndex": 2
+            },
+            "supportedFixes": [
+              "move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle"
+            ]
+          },
+          {
+            "code": "composition/proper-crossing",
+            "severity": "error",
+            "message": "[composition/proper-crossing] showcase erd relationships[11] id \"r12\" \"tb_orders\" -> \"tb_order_cancellations\" crosses relationships[15] id \"r16\" \"tb_users\" -> \"tbd_users_wishlist_products\" at [1526, 547] (segments 1 and 2) — move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 11,
+              "id": "r12",
+              "from": "tb_orders",
+              "to": "tb_order_cancellations"
+            },
+            "evidence": {
+              "otherRelationship": {
+                "diagramType": "erd",
+                "collection": "relationships",
+                "index": 15,
+                "id": "r16",
+                "from": "tb_users",
+                "to": "tbd_users_wishlist_products"
+              },
+              "point": [
+                1526,
+                547
+              ],
+              "segmentIndex": 1,
+              "otherSegmentIndex": 2
+            },
+            "supportedFixes": [
+              "move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle"
+            ]
+          },
+          {
+            "code": "composition/proper-crossing",
+            "severity": "error",
+            "message": "[composition/proper-crossing] showcase erd relationships[12] id \"r13\" \"tb_orders\" -> \"tb_returns\" crosses relationships[15] id \"r16\" \"tb_users\" -> \"tbd_users_wishlist_products\" at [1675, 547] (segments 1 and 2) — move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 12,
+              "id": "r13",
+              "from": "tb_orders",
+              "to": "tb_returns"
+            },
+            "evidence": {
+              "otherRelationship": {
+                "diagramType": "erd",
+                "collection": "relationships",
+                "index": 15,
+                "id": "r16",
+                "from": "tb_users",
+                "to": "tbd_users_wishlist_products"
+              },
+              "point": [
+                1675,
+                547
+              ],
+              "segmentIndex": 1,
+              "otherSegmentIndex": 2
+            },
+            "supportedFixes": [
+              "move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle"
+            ]
+          }
+        ],
+        "provenance": "absent",
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "execution": "embedded-in-deliver"
+    },
+    "deliver": {
+      "status": "not-run",
+      "execution": "blocked-by-validate"
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "composition/proper-crossing",
+      "severity": "error",
+      "message": "[composition/proper-crossing] showcase erd relationships[1] id \"r2\" \"tb_users\" -> \"tb_orders\" crosses relationships[6] id \"r7\" \"tb_products\" -> \"tbd_order_items\" at [1667, 278] (segments 1 and 1) — move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 1,
+        "id": "r2",
+        "from": "tb_users",
+        "to": "tb_orders"
+      },
+      "evidence": {
+        "otherRelationship": {
+          "diagramType": "erd",
+          "collection": "relationships",
+          "index": 6,
+          "id": "r7",
+          "from": "tb_products",
+          "to": "tbd_order_items"
+        },
+        "point": [
+          1667,
+          278
+        ],
+        "segmentIndex": 1,
+        "otherSegmentIndex": 1
+      },
+      "supportedFixes": [
+        "move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle"
+      ]
+    },
+    {
+      "code": "composition/proper-crossing",
+      "severity": "error",
+      "message": "[composition/proper-crossing] showcase erd relationships[6] id \"r7\" \"tb_products\" -> \"tbd_order_items\" crosses relationships[11] id \"r12\" \"tb_orders\" -> \"tb_order_cancellations\" at [1667, 408] (segments 1 and 0) — move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 6,
+        "id": "r7",
+        "from": "tb_products",
+        "to": "tbd_order_items"
+      },
+      "evidence": {
+        "otherRelationship": {
+          "diagramType": "erd",
+          "collection": "relationships",
+          "index": 11,
+          "id": "r12",
+          "from": "tb_orders",
+          "to": "tb_order_cancellations"
+        },
+        "point": [
+          1667,
+          408
+        ],
+        "segmentIndex": 1,
+        "otherSegmentIndex": 0
+      },
+      "supportedFixes": [
+        "move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle"
+      ]
+    },
+    {
+      "code": "composition/proper-crossing",
+      "severity": "error",
+      "message": "[composition/proper-crossing] showcase erd relationships[6] id \"r7\" \"tb_products\" -> \"tbd_order_items\" crosses relationships[15] id \"r16\" \"tb_users\" -> \"tbd_users_wishlist_products\" at [1667, 547] (segments 1 and 2) — move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 6,
+        "id": "r7",
+        "from": "tb_products",
+        "to": "tbd_order_items"
+      },
+      "evidence": {
+        "otherRelationship": {
+          "diagramType": "erd",
+          "collection": "relationships",
+          "index": 15,
+          "id": "r16",
+          "from": "tb_users",
+          "to": "tbd_users_wishlist_products"
+        },
+        "point": [
+          1667,
+          547
+        ],
+        "segmentIndex": 1,
+        "otherSegmentIndex": 2
+      },
+      "supportedFixes": [
+        "move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle"
+      ]
+    },
+    {
+      "code": "composition/proper-crossing",
+      "severity": "error",
+      "message": "[composition/proper-crossing] showcase erd relationships[7] id \"r8\" \"tb_orders\" -> \"tbd_order_items\" crosses relationships[15] id \"r16\" \"tb_users\" -> \"tbd_users_wishlist_products\" at [1536, 547] (segments 1 and 2) — move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 7,
+        "id": "r8",
+        "from": "tb_orders",
+        "to": "tbd_order_items"
+      },
+      "evidence": {
+        "otherRelationship": {
+          "diagramType": "erd",
+          "collection": "relationships",
+          "index": 15,
+          "id": "r16",
+          "from": "tb_users",
+          "to": "tbd_users_wishlist_products"
+        },
+        "point": [
+          1536,
+          547
+        ],
+        "segmentIndex": 1,
+        "otherSegmentIndex": 2
+      },
+      "supportedFixes": [
+        "move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle"
+      ]
+    },
+    {
+      "code": "composition/proper-crossing",
+      "severity": "error",
+      "message": "[composition/proper-crossing] showcase erd relationships[9] id \"r10\" \"tb_orders\" -> \"tb_payments\" crosses relationships[14] id \"r15\" \"tb_users\" -> \"tbd_user_payment_methods\" at [1675, 1276] (segments 4 and 2) — move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 9,
+        "id": "r10",
+        "from": "tb_orders",
+        "to": "tb_payments"
+      },
+      "evidence": {
+        "otherRelationship": {
+          "diagramType": "erd",
+          "collection": "relationships",
+          "index": 14,
+          "id": "r15",
+          "from": "tb_users",
+          "to": "tbd_user_payment_methods"
+        },
+        "point": [
+          1675,
+          1276
+        ],
+        "segmentIndex": 4,
+        "otherSegmentIndex": 2
+      },
+      "supportedFixes": [
+        "move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle"
+      ]
+    },
+    {
+      "code": "composition/proper-crossing",
+      "severity": "error",
+      "message": "[composition/proper-crossing] showcase erd relationships[11] id \"r12\" \"tb_orders\" -> \"tb_order_cancellations\" crosses relationships[15] id \"r16\" \"tb_users\" -> \"tbd_users_wishlist_products\" at [1526, 547] (segments 1 and 2) — move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 11,
+        "id": "r12",
+        "from": "tb_orders",
+        "to": "tb_order_cancellations"
+      },
+      "evidence": {
+        "otherRelationship": {
+          "diagramType": "erd",
+          "collection": "relationships",
+          "index": 15,
+          "id": "r16",
+          "from": "tb_users",
+          "to": "tbd_users_wishlist_products"
+        },
+        "point": [
+          1526,
+          547
+        ],
+        "segmentIndex": 1,
+        "otherSegmentIndex": 2
+      },
+      "supportedFixes": [
+        "move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle"
+      ]
+    },
+    {
+      "code": "composition/proper-crossing",
+      "severity": "error",
+      "message": "[composition/proper-crossing] showcase erd relationships[12] id \"r13\" \"tb_orders\" -> \"tb_returns\" crosses relationships[15] id \"r16\" \"tb_users\" -> \"tbd_users_wishlist_products\" at [1675, 547] (segments 1 and 2) — move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 12,
+        "id": "r13",
+        "from": "tb_orders",
+        "to": "tb_returns"
+      },
+      "evidence": {
+        "otherRelationship": {
+          "diagramType": "erd",
+          "collection": "relationships",
+          "index": 15,
+          "id": "r16",
+          "from": "tb_users",
+          "to": "tbd_users_wishlist_products"
+        },
+        "point": [
+          1675,
+          547
+        ],
+        "segmentIndex": 1,
+        "otherSegmentIndex": 2
+      },
+      "supportedFixes": [
+        "move the entities so unrelated relationships use separate corridors — put a junction beside both parents inside one solid domain rectangle"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.receipt.json",
+    "summaryReceipt": "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.receipt-summary.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "validate",
+  "finishedAt": "2026-12-08T03:10:18.614Z",
+  "durationMs": 895,
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-08T00:40:36.780Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.5. A previous check at 2026-12-08T00:40:36.780Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
+  }
+}

@@ -1,0 +1,1804 @@
+-- ============================================================================
+-- Base_Final_PostgreSQL.schema.sql
+-- Esquema reproducible de la Unidad 3. No contiene datos.
+-- Origen: Base_Final.sql sha256=4c868b81a057639c81f34170dbd13b7a51debda51603014edb78ada2801bbdf7
+-- ============================================================================
+
+-- ===== 001_types.sql =====
+
+-- ============================================================================
+-- Unidad 3 · API híbrida SQL-NoSQL E-Commerce
+-- 001_types.sql · Tipos enumerados adaptados de los ENUM de MySQL
+-- Origen: API/Backups/Base_Final.sql (MySQL 8.0.44, base db_test)
+-- Destino: PostgreSQL 16, base ecommerce_u3
+--
+-- Adaptación: los ENUM de MySQL se convierten en tipos ENUM nativos de
+-- PostgreSQL. Los valores se conservan exactamente (incluidas mayúsculas)
+-- para no alterar datos históricos ni reglas de negocio.
+-- ============================================================================
+
+DO $$
+BEGIN
+  CREATE TYPE u3_business_role AS ENUM
+    ('superadmin', 'admin', 'seller', 'buyer', 'support', 'common');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$
+BEGIN
+  CREATE TYPE u3_gender AS ENUM ('H', 'M', 'Prefiero no decirlo');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$
+BEGIN
+  CREATE TYPE u3_cancellation_scope AS ENUM ('WholeOrder', 'Items');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$
+BEGIN
+  CREATE TYPE u3_cancellation_status AS ENUM
+    ('Requested', 'Approved', 'Rejected', 'Completed');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$
+BEGIN
+  CREATE TYPE u3_order_status AS ENUM
+    ('Registered', 'Payed', 'Canceled', 'Delivered', 'Devolved', 'Attended', 'Sended');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$
+BEGIN
+  CREATE TYPE u3_fulfillment_status AS ENUM
+    ('Pending', 'Accepted', 'Preparing', 'Sent', 'Delivered', 'Canceled', 'Returned');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$
+BEGIN
+  CREATE TYPE u3_transaction_type AS ENUM
+    ('Authorization', 'Capture', 'Charge', 'Void', 'Refund', 'Chargeback', 'Adjustment');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$
+BEGIN
+  CREATE TYPE u3_transaction_status AS ENUM ('Pending', 'Succeeded', 'Failed');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$
+BEGIN
+  CREATE TYPE u3_payment_status AS ENUM
+    ('Pending', 'Authorized', 'Paid', 'Failed', 'Refunded', 'PartiallyRefunded');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$
+BEGIN
+  CREATE TYPE u3_refund_reason AS ENUM ('Cancellation', 'Return', 'Adjustment', 'Goodwill');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$
+BEGIN
+  CREATE TYPE u3_refund_status AS ENUM
+    ('Pending', 'Submitted', 'Succeeded', 'Failed', 'Canceled');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$
+BEGIN
+  CREATE TYPE u3_return_status AS ENUM
+    ('Requested', 'Authorized', 'Rejected', 'LabelCreated', 'InTransit', 'Received',
+     'Inspected', 'Approved', 'PartiallyApproved', 'Refunded', 'Closed');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$
+BEGIN
+  CREATE TYPE u3_shipment_status AS ENUM
+    ('Pending', 'LabelCreated', 'ReadyToShip', 'InTransit', 'OutForDelivery',
+     'Delivered', 'DeliveryFailed', 'Lost', 'Returned');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$
+BEGIN
+  CREATE TYPE u3_item_condition AS ENUM
+    ('Unopened', 'Unused', 'Used', 'Damaged', 'Defective', 'Other');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$
+BEGIN
+  CREATE TYPE u3_disposition AS ENUM
+    ('Pending', 'Restock', 'Repair', 'Dispose', 'SupplierReturn');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$
+BEGIN
+  CREATE TYPE u3_return_item_status AS ENUM
+    ('Requested', 'Approved', 'Rejected', 'Received', 'Refunded');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$
+BEGIN
+  CREATE TYPE u3_ownership_type AS ENUM ('Owner', 'Reseller', 'Distributor');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+-- Campos lógicos de auditoría (Fase G, páginas 10-11).
+DO $$
+BEGIN
+  CREATE TYPE u3_audit_outcome AS ENUM ('SUCCESS', 'DENIED', 'ERROR', 'PENDING');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+DO $$
+BEGIN
+  CREATE TYPE u3_hybrid_status AS ENUM ('PENDING', 'SYNCED', 'FAILED', 'COMPENSATED');
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+COMMENT ON TYPE u3_business_role IS
+  'Seis roles autenticados de negocio. not_registered no es un usuario y no recibe JWT (Fase C, pág. 5).';
+COMMENT ON TYPE u3_audit_outcome IS
+  'Resultado de evento de auditoría exigido en la Fase G, páginas 10-11.';
+
+
+-- ===== 002_tables.sql =====
+
+-- ============================================================================
+-- 002_tables.sql · Modelo relacional adaptado a PostgreSQL 16
+--
+-- Las 25 tablas del respaldo Base_Final.sql se conservan con el mismo nombre.
+-- Adaptaciones documentadas en docs/modelo-relacional/Adaptacion_Base_Final.md:
+--   * AUTO_INCREMENT -> GENERATED BY DEFAULT AS IDENTITY
+--   * int unsigned / bigint unsigned -> integer / bigint + CHECK >= 0
+--   * bit(1) / tinyint(1) -> boolean
+--   * datetime -> timestamptz (UTC)
+--   * ENUM MySQL -> tipos ENUM PostgreSQL (001_types.sql)
+--   * Identificadores CamelCase -> snake_case (PostgreSQL pliega sin comillas)
+--   * ON UPDATE CURRENT_TIMESTAMP -> trigger u3_fn_set_last_update()
+--   * FK de tbd_cart_items a una clave no única -> FK a tb_products/tb_users
+--     + trigger de validación de la relación proveedor-producto
+--   * tbd_order_items.subtotal -> columna generada STORED
+--
+-- Columnas añadidas (justificadas por la guía) se documentan con COMMENT.
+-- ============================================================================
+
+-- ---------------------------------------------------------------------------
+-- 1. tb_users · identidad de negocio (Fase C, pág. 5)
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS tb_users (
+  id                    integer GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  email                 varchar(80)  NOT NULL,
+  nickname              varchar(100) NOT NULL,
+  -- Hash heredado MD5 del respaldo MySQL. Nunca se usa como contraseña nueva.
+  legacy_password_md5   varchar(64),
+  -- Hash seguro bcrypt (coste 12). Se llena al migrar la credencial heredada.
+  password_hash         varchar(255),
+  password_algo         varchar(20) NOT NULL DEFAULT 'bcrypt',
+  role                  u3_business_role NOT NULL DEFAULT 'common',
+  status                boolean NOT NULL DEFAULT true,
+  token_version         integer NOT NULL DEFAULT 0,
+  failed_login_attempts integer NOT NULL DEFAULT 0,
+  locked_until          timestamptz,
+  last_login            timestamptz,
+  role_changed_at       timestamptz,
+  created_by            integer,
+  updated_by            integer,
+  creation_date         timestamptz NOT NULL DEFAULT now(),
+  last_update           timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT uq_users_email    UNIQUE (email),
+  CONSTRAINT uq_users_nickname UNIQUE (nickname),
+  CONSTRAINT chk_users_email   CHECK (position('@' in email) > 1),
+  CONSTRAINT chk_users_pass    CHECK (password_hash IS NOT NULL OR legacy_password_md5 IS NOT NULL),
+  CONSTRAINT chk_users_attempts CHECK (failed_login_attempts >= 0)
+);
+
+COMMENT ON COLUMN tb_users.role IS
+  'Rol de negocio (Fase C). Los usuarios históricos se asignan a common; las identidades de prueba se siembran en 008_seed_demo.sql.';
+COMMENT ON COLUMN tb_users.legacy_password_md5 IS
+  'Hash MD5 heredado del respaldo MySQL. Se conserva solo para migración en el primer login exitoso.';
+COMMENT ON COLUMN tb_users.password_hash IS
+  'Hash bcrypt de la contraseña. Nunca se expone por la API.';
+COMMENT ON COLUMN tb_users.token_version IS
+  'Se incrementa al cambiar rol o contraseña para invalidar JWT emitidos.';
+
+-- ---------------------------------------------------------------------------
+-- 2. tb_people
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS tb_people (
+  person_id     bigint GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  user_id       integer NOT NULL,
+  title         varchar(30),
+  given_names   varchar(150) NOT NULL,
+  family_names  varchar(150),
+  birth_date    date,
+  gender_id     u3_gender,
+  phone         varchar(25),
+  country_code  char(2),
+  status        boolean NOT NULL DEFAULT true,
+  creation_date timestamptz NOT NULL DEFAULT now(),
+  last_update   timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT fk_people_user FOREIGN KEY (user_id) REFERENCES tb_users (id)
+    ON DELETE RESTRICT ON UPDATE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_people_user_id ON tb_people (user_id);
+
+-- ---------------------------------------------------------------------------
+-- 3. tbc_categories · catálogo jerárquico
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS tbc_categories (
+  id              integer GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  name            varchar(120) NOT NULL,
+  description     text,
+  sup_id_category integer,
+  status          boolean NOT NULL DEFAULT true,
+  creation_date   timestamptz NOT NULL DEFAULT now(),
+  last_update     timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT uq_categories_name UNIQUE (name),
+  CONSTRAINT fk_superior_category FOREIGN KEY (sup_id_category)
+    REFERENCES tbc_categories (id) DEFERRABLE INITIALLY DEFERRED
+);
+CREATE INDEX IF NOT EXISTS idx_categories_sup ON tbc_categories (sup_id_category);
+
+-- ---------------------------------------------------------------------------
+-- 4. tb_products
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS tb_products (
+  id            integer GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  sku           varchar(50) NOT NULL,
+  name          varchar(250) NOT NULL,
+  description   text,
+  current_price numeric(10,2) NOT NULL DEFAULT 0.00,
+  current_stock integer NOT NULL DEFAULT 0,
+  status        boolean NOT NULL DEFAULT true,
+  creation_date timestamptz NOT NULL DEFAULT now(),
+  last_update   timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT uq_products_sku UNIQUE (sku),
+  CONSTRAINT chk_products_price CHECK (current_price >= 0),
+  CONSTRAINT chk_products_stock CHECK (current_stock >= 0)
+);
+CREATE INDEX IF NOT EXISTS idx_products_status_name ON tb_products (status, name);
+
+-- ---------------------------------------------------------------------------
+-- 5. tbc_payment_methods_types
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS tbc_payment_methods_types (
+  id            integer GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  code          varchar(30) NOT NULL,
+  description   text NOT NULL,
+  status        boolean NOT NULL DEFAULT true,
+  creation_date timestamptz NOT NULL DEFAULT now(),
+  last_update   timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT uq_payment_method_type_code UNIQUE (code)
+);
+
+-- ---------------------------------------------------------------------------
+-- 6. tb_payment_methods
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS tb_payment_methods (
+  id            integer GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  name          varchar(60) NOT NULL,
+  description   varchar(255),
+  status        boolean NOT NULL DEFAULT true,
+  creation_date timestamptz NOT NULL DEFAULT now(),
+  last_update   timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT uq_payment_method_name UNIQUE (name)
+);
+
+-- ---------------------------------------------------------------------------
+-- 7. tb_user_addresses · domicilio relacional (complementa col_users_adress)
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS tb_user_addresses (
+  id                    bigint GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  user_id               integer NOT NULL,
+  address_label         varchar(100) NOT NULL,
+  recipient_name        varchar(150),
+  recipient_phone       varchar(25),
+  delivery_instructions varchar(500),
+  latitude              numeric(10,7),
+  longitude             numeric(10,7),
+  is_default            boolean NOT NULL DEFAULT false,
+  status                boolean NOT NULL DEFAULT true,
+  creation_date         timestamptz NOT NULL DEFAULT now(),
+  last_update           timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT fk_addresses_users FOREIGN KEY (user_id) REFERENCES tb_users (id),
+  CONSTRAINT chk_coordinates CHECK (
+    (latitude IS NULL AND longitude IS NULL) OR
+    (latitude IS NOT NULL AND longitude IS NOT NULL)
+  ),
+  CONSTRAINT chk_latitude  CHECK (latitude  IS NULL OR latitude  BETWEEN -90  AND 90),
+  CONSTRAINT chk_longitude CHECK (longitude IS NULL OR longitude BETWEEN -180 AND 180)
+);
+CREATE INDEX IF NOT EXISTS idx_user_addresses_user ON tb_user_addresses (user_id);
+
+-- ---------------------------------------------------------------------------
+-- 8. tb_orders
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS tb_orders (
+  id                    integer GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  key                   varchar(40) NOT NULL,
+  user_id               integer NOT NULL,
+  total_products        integer NOT NULL,
+  total_cost            numeric(10,3) NOT NULL DEFAULT 0.000,
+  status_string         u3_order_status NOT NULL DEFAULT 'Registered',
+  status                boolean NOT NULL DEFAULT true,
+  creation_date         timestamptz NOT NULL DEFAULT now(),
+  last_update           timestamptz,
+  subtotal              numeric(12,2) NOT NULL DEFAULT 0.00,
+  shipping_cost         numeric(12,2) NOT NULL DEFAULT 0.00,
+  fulfillment_status    u3_fulfillment_status NOT NULL DEFAULT 'Pending',
+  -- Adaptaciones Fase E (integración híbrida, pág. 8)
+  idempotency_key       varchar(140),
+  request_id            varchar(80),
+  hybrid_status         u3_hybrid_status NOT NULL DEFAULT 'SYNCED',
+  tracking_document_id  varchar(100),
+  CONSTRAINT fk_orders_user FOREIGN KEY (user_id) REFERENCES tb_users (id),
+  CONSTRAINT chk_orders_total_products CHECK (total_products >= 0),
+  CONSTRAINT chk_orders_cost CHECK (total_cost >= 0 AND subtotal >= 0 AND shipping_cost >= 0)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_orders_idempotency
+  ON tb_orders (idempotency_key) WHERE idempotency_key IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_orders_user_date ON tb_orders (user_id, creation_date DESC);
+CREATE INDEX IF NOT EXISTS idx_orders_status ON tb_orders (status_string);
+
+COMMENT ON COLUMN tb_orders.idempotency_key IS
+  'Clave de idempotencia de POST /orders (Fase E). Evita duplicar pedidos al reintentar.';
+COMMENT ON COLUMN tb_orders.hybrid_status IS
+  'Estado de sincronización con MongoDB: PENDING/SYNCED/FAILED/COMPENSATED.';
+
+-- ---------------------------------------------------------------------------
+-- 9. tb_carts
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS tb_carts (
+  id            integer GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  user_id       integer NOT NULL,
+  status        boolean DEFAULT true,
+  creation_date timestamptz NOT NULL DEFAULT now(),
+  last_update   timestamptz,
+  CONSTRAINT uq_cart_user UNIQUE (user_id),
+  CONSTRAINT fk_cart_user FOREIGN KEY (user_id) REFERENCES tb_users (id)
+);
+
+-- ---------------------------------------------------------------------------
+-- 10. tbd_products_categories
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS tbd_products_categories (
+  category_id   integer NOT NULL,
+  product_id    integer NOT NULL,
+  status        boolean NOT NULL DEFAULT true,
+  creation_date timestamptz NOT NULL DEFAULT now(),
+  last_update   timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (category_id, product_id),
+  CONSTRAINT fk_pc_category FOREIGN KEY (category_id) REFERENCES tbc_categories (id),
+  CONSTRAINT fk_pc_product  FOREIGN KEY (product_id)  REFERENCES tb_products (id)
+);
+CREATE INDEX IF NOT EXISTS idx_pc_product ON tbd_products_categories (product_id);
+
+-- ---------------------------------------------------------------------------
+-- 11. tbd_products_users_providers · vendedor/proveedor del producto
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS tbd_products_users_providers (
+  user_id         integer NOT NULL,
+  product_id      integer NOT NULL,
+  type_ownership  u3_ownership_type,
+  status          boolean NOT NULL DEFAULT true,
+  avalaible_date  timestamptz NOT NULL DEFAULT now(),
+  creation_date   timestamptz NOT NULL DEFAULT now(),
+  last_update     timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (user_id, product_id),
+  CONSTRAINT fk_pup_user    FOREIGN KEY (user_id)    REFERENCES tb_users (id),
+  CONSTRAINT fk_pup_product FOREIGN KEY (product_id) REFERENCES tb_products (id)
+);
+CREATE INDEX IF NOT EXISTS idx_pup_product ON tbd_products_users_providers (product_id);
+
+-- ---------------------------------------------------------------------------
+-- 12. tbd_users_wishlist_products
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS tbd_users_wishlist_products (
+  user_id       integer NOT NULL,
+  product_id    integer NOT NULL,
+  status        boolean NOT NULL DEFAULT true,
+  creation_date timestamptz NOT NULL DEFAULT now(),
+  last_update   timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (user_id, product_id),
+  CONSTRAINT fk_wishlist_user    FOREIGN KEY (user_id)    REFERENCES tb_users (id),
+  CONSTRAINT fk_wishlist_product FOREIGN KEY (product_id) REFERENCES tb_products (id)
+);
+
+-- ---------------------------------------------------------------------------
+-- 13. tbd_cart_items
+-- Adaptación: MySQL permitía FK a índices no únicos de
+-- tbd_products_users_providers. PostgreSQL exige PK/UNIQUE. Se referencia
+-- tb_carts, tb_users y tb_products, y un trigger valida que el par
+-- (provider_id, product_id) exista en la tabla de proveedores.
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS tbd_cart_items (
+  cart_id       integer NOT NULL,
+  provider_id   integer NOT NULL,
+  product_id    integer NOT NULL,
+  quantity      integer NOT NULL DEFAULT 1,
+  creation_date timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (cart_id, provider_id, product_id),
+  CONSTRAINT fk_cart_items_cart    FOREIGN KEY (cart_id)    REFERENCES tb_carts (id),
+  CONSTRAINT fk_cart_items_provider FOREIGN KEY (provider_id) REFERENCES tb_users (id),
+  CONSTRAINT fk_cart_items_product  FOREIGN KEY (product_id)  REFERENCES tb_products (id),
+  CONSTRAINT chk_cart_quantity CHECK (quantity > 0)
+);
+CREATE INDEX IF NOT EXISTS idx_cart_items_product ON tbd_cart_items (product_id);
+
+-- ---------------------------------------------------------------------------
+-- 14. tbd_order_items
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS tbd_order_items (
+  id             integer GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  buyer_order_id integer NOT NULL,
+  product_id     integer NOT NULL,
+  provider_id    integer,
+  product_name   varchar(255) NOT NULL,
+  quantity       integer NOT NULL,
+  unit_price     numeric(12,2) NOT NULL,
+  subtotal       numeric(14,2) GENERATED ALWAYS AS (quantity * unit_price) STORED,
+  creation_date  timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT fk_order_items_order    FOREIGN KEY (buyer_order_id) REFERENCES tb_orders (id),
+  CONSTRAINT fk_order_items_product  FOREIGN KEY (product_id)     REFERENCES tb_products (id),
+  CONSTRAINT fk_order_items_provider FOREIGN KEY (provider_id)    REFERENCES tb_users (id),
+  CONSTRAINT chk_order_items_quantity CHECK (quantity > 0),
+  CONSTRAINT chk_order_items_price CHECK (unit_price >= 0)
+);
+CREATE INDEX IF NOT EXISTS idx_order_items_order ON tbd_order_items (buyer_order_id);
+CREATE INDEX IF NOT EXISTS idx_order_items_product ON tbd_order_items (product_id);
+CREATE INDEX IF NOT EXISTS idx_order_items_provider ON tbd_order_items (provider_id);
+
+-- ---------------------------------------------------------------------------
+-- 15. tbd_address_components · jerarquía de componentes del domicilio SQL
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS tbd_address_components (
+  id              bigint GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  address_id      bigint NOT NULL,
+  value           varchar(255) NOT NULL,
+  component_type  varchar(50) NOT NULL,
+  status          boolean NOT NULL DEFAULT true,
+  address_sup_id  bigint,
+  creation_date   timestamptz NOT NULL DEFAULT now(),
+  last_update     timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT uq_address_component UNIQUE (address_id, id),
+  CONSTRAINT fk_component_address FOREIGN KEY (address_id)
+    REFERENCES tb_user_addresses (id) ON DELETE RESTRICT,
+  CONSTRAINT fk_component_parent FOREIGN KEY (address_id, address_sup_id)
+    REFERENCES tbd_address_components (address_id, id) ON DELETE RESTRICT
+    DEFERRABLE INITIALLY DEFERRED
+);
+CREATE INDEX IF NOT EXISTS idx_address_parent ON tbd_address_components (address_id, address_sup_id);
+
+-- ---------------------------------------------------------------------------
+-- 16. tb_shipments
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS tb_shipments (
+  id                    integer GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  buyer_order_id        integer NOT NULL,
+  address_id            bigint,
+  recipient_name        varchar(150),
+  recipient_phone       varchar(25),
+  address_line_1        varchar(255),
+  address_line_2        varchar(255),
+  city                  varchar(120),
+  state_region          varchar(120),
+  postal_code           varchar(20),
+  country_code          char(2),
+  carrier               varchar(100),
+  service_level         varchar(100),
+  tracking_number       varchar(150),
+  tracking_url          varchar(500),
+  shipment_status       u3_shipment_status NOT NULL DEFAULT 'Pending',
+  shipping_cost         numeric(12,2) NOT NULL DEFAULT 0.00,
+  shipped_at            timestamptz,
+  estimated_delivery_at timestamptz,
+  delivered_at          timestamptz,
+  creation_date         timestamptz NOT NULL DEFAULT now(),
+  last_update           timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT fk_shipments_address FOREIGN KEY (address_id) REFERENCES tb_user_addresses (id),
+  CONSTRAINT fk_shipments_order   FOREIGN KEY (buyer_order_id) REFERENCES tb_orders (id),
+  CONSTRAINT chk_shipments_cost CHECK (shipping_cost >= 0)
+);
+CREATE INDEX IF NOT EXISTS idx_shipments_order ON tb_shipments (buyer_order_id);
+CREATE INDEX IF NOT EXISTS idx_shipments_tracking ON tb_shipments (carrier, tracking_number);
+
+-- ---------------------------------------------------------------------------
+-- 17. tb_order_cancellations
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS tb_order_cancellations (
+  id                    integer GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  order_id              integer,
+  buyer_order_id        integer,
+  requested_by_user_id  integer,
+  cancellation_scope    u3_cancellation_scope NOT NULL DEFAULT 'WholeOrder',
+  reason_code           varchar(60),
+  reason_detail         varchar(1000),
+  cancellation_status   u3_cancellation_status NOT NULL DEFAULT 'Requested',
+  requested_at          timestamptz NOT NULL DEFAULT now(),
+  reviewed_at           timestamptz,
+  completed_at          timestamptz,
+  internal_notes        varchar(1000),
+  creation_date         timestamptz NOT NULL DEFAULT now(),
+  last_update           timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT fk_cancellations_order FOREIGN KEY (order_id) REFERENCES tb_orders (id),
+  CONSTRAINT fk_cancellations_requester FOREIGN KEY (requested_by_user_id) REFERENCES tb_users (id),
+  CONSTRAINT chk_cancellations_target CHECK (order_id IS NOT NULL AND buyer_order_id IS NULL)
+);
+CREATE INDEX IF NOT EXISTS idx_cancellations_order ON tb_order_cancellations (order_id);
+CREATE INDEX IF NOT EXISTS idx_cancellations_requester ON tb_order_cancellations (requested_by_user_id);
+
+-- ---------------------------------------------------------------------------
+-- 18. tbd_cancellation_items
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS tbd_cancellation_items (
+  id              integer GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  cancellation_id integer NOT NULL,
+  order_item_id   integer NOT NULL,
+  quantity        integer NOT NULL,
+  creation_date   timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT uq_cancellation_order_item UNIQUE (cancellation_id, order_item_id),
+  CONSTRAINT fk_ci_cancellation FOREIGN KEY (cancellation_id) REFERENCES tb_order_cancellations (id),
+  CONSTRAINT fk_ci_order_item   FOREIGN KEY (order_item_id)   REFERENCES tbd_order_items (id),
+  CONSTRAINT chk_cancellation_items_quantity CHECK (quantity > 0)
+);
+
+-- ---------------------------------------------------------------------------
+-- 19. tb_returns
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS tb_returns (
+  id                    integer GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  buyer_order_id        integer NOT NULL,
+  requested_by_user_id  integer,
+  reason_code           varchar(60),
+  reason_detail         varchar(1000),
+  return_status         u3_return_status NOT NULL DEFAULT 'Requested',
+  return_carrier        varchar(100),
+  return_tracking_number varchar(150),
+  requested_at          timestamptz NOT NULL DEFAULT now(),
+  authorized_at         timestamptz,
+  received_at           timestamptz,
+  closed_at             timestamptz,
+  internal_notes        varchar(1000),
+  creation_date         timestamptz NOT NULL DEFAULT now(),
+  last_update           timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT fk_returns_order FOREIGN KEY (buyer_order_id) REFERENCES tb_orders (id),
+  CONSTRAINT fk_returns_requester FOREIGN KEY (requested_by_user_id) REFERENCES tb_users (id)
+);
+CREATE INDEX IF NOT EXISTS idx_returns_order ON tb_returns (buyer_order_id);
+
+-- ---------------------------------------------------------------------------
+-- 20. tbd_return_items
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS tbd_return_items (
+  id                      integer GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  return_id               integer NOT NULL,
+  order_item_id           integer NOT NULL,
+  quantity                integer NOT NULL,
+  item_condition          u3_item_condition,
+  disposition             u3_disposition NOT NULL DEFAULT 'Pending',
+  approved_refund_amount  numeric(12,2) NOT NULL DEFAULT 0.00,
+  item_status             u3_return_item_status NOT NULL DEFAULT 'Requested',
+  creation_date           timestamptz NOT NULL DEFAULT now(),
+  last_update             timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT uq_return_order_item UNIQUE (return_id, order_item_id),
+  CONSTRAINT fk_ri_return     FOREIGN KEY (return_id)     REFERENCES tb_returns (id),
+  CONSTRAINT fk_ri_order_item FOREIGN KEY (order_item_id) REFERENCES tbd_order_items (id),
+  CONSTRAINT chk_return_items_quantity CHECK (quantity > 0),
+  CONSTRAINT chk_return_items_refund CHECK (approved_refund_amount >= 0)
+);
+
+-- ---------------------------------------------------------------------------
+-- 21. tb_payments
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS tb_payments (
+  id                integer GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  order_id          integer NOT NULL,
+  payment_method_id integer NOT NULL,
+  amount            numeric(10,2) NOT NULL,
+  currency          char(3) NOT NULL DEFAULT 'MXN',
+  payment_status    u3_payment_status NOT NULL DEFAULT 'Pending',
+  provider          varchar(60),
+  provider_reference varchar(150),
+  creation_date     timestamptz NOT NULL DEFAULT now(),
+  paid_date         timestamptz,
+  last_update       timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT fk_payment_method FOREIGN KEY (payment_method_id) REFERENCES tb_payment_methods (id),
+  CONSTRAINT fk_payment_order  FOREIGN KEY (order_id) REFERENCES tb_orders (id),
+  CONSTRAINT chk_payment_amount CHECK (amount > 0)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_payment_provider_reference
+  ON tb_payments (provider, provider_reference) WHERE provider_reference IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_payment_order ON tb_payments (order_id);
+
+-- ---------------------------------------------------------------------------
+-- 22. tb_refunds
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS tb_refunds (
+  id                    integer GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  payment_id            integer NOT NULL,
+  cancellation_id       integer,
+  return_id             integer,
+  reason                u3_refund_reason NOT NULL,
+  amount                numeric(10,2) NOT NULL,
+  currency              char(3) NOT NULL DEFAULT 'MXN',
+  refund_status         u3_refund_status NOT NULL DEFAULT 'Pending',
+  provider              varchar(60),
+  provider_reference    varchar(150),
+  requested_by_user_id  integer,
+  reason_detail         varchar(1000),
+  requested_at          timestamptz NOT NULL DEFAULT now(),
+  processed_at          timestamptz,
+  creation_date         timestamptz NOT NULL DEFAULT now(),
+  last_update           timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT uq_refunds_id_payment UNIQUE (id, payment_id),
+  CONSTRAINT fk_refunds_cancellation FOREIGN KEY (cancellation_id) REFERENCES tb_order_cancellations (id),
+  CONSTRAINT fk_refunds_payment     FOREIGN KEY (payment_id) REFERENCES tb_payments (id),
+  CONSTRAINT fk_refunds_requester   FOREIGN KEY (requested_by_user_id) REFERENCES tb_users (id),
+  CONSTRAINT fk_refunds_return      FOREIGN KEY (return_id) REFERENCES tb_returns (id),
+  CONSTRAINT chk_refunds_amount CHECK (amount > 0),
+  CONSTRAINT chk_refunds_source CHECK (
+    (reason = 'Cancellation' AND cancellation_id IS NOT NULL AND return_id IS NULL) OR
+    (reason = 'Return'       AND return_id IS NOT NULL AND cancellation_id IS NULL) OR
+    (reason IN ('Adjustment','Goodwill') AND cancellation_id IS NULL AND return_id IS NULL)
+  )
+);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_refunds_provider_reference
+  ON tb_refunds (provider, provider_reference) WHERE provider_reference IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_refunds_payment ON tb_refunds (payment_id);
+
+-- ---------------------------------------------------------------------------
+-- 23. tb_payment_transaction
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS tb_payment_transaction (
+  id                      integer GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  payment_id              integer NOT NULL,
+  refund_id               integer,
+  transaction_type        u3_transaction_type NOT NULL,
+  transaction_status      u3_transaction_status NOT NULL DEFAULT 'Pending',
+  amount                  numeric(10,2) NOT NULL,
+  currency                char(3) NOT NULL DEFAULT 'MXN',
+  provider                varchar(60),
+  provider_transaction_id varchar(150),
+  idempotency_key         varchar(100),
+  response_code           varchar(100),
+  response_message        varchar(500),
+  request_date            timestamptz NOT NULL DEFAULT now(),
+  response_date           timestamptz,
+  creation_date           timestamptz NOT NULL DEFAULT now(),
+  last_update             timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT fk_pt_payment FOREIGN KEY (payment_id) REFERENCES tb_payments (id),
+  CONSTRAINT fk_pt_refund_payment FOREIGN KEY (refund_id, payment_id)
+    REFERENCES tb_refunds (id, payment_id) DEFERRABLE INITIALLY DEFERRED,
+  CONSTRAINT chk_payment_transaction_amount CHECK (amount > 0),
+  CONSTRAINT chk_payment_transaction_refund CHECK (
+    transaction_type <> 'Refund' OR refund_id IS NOT NULL
+  )
+);
+CREATE UNIQUE INDEX IF NOT EXISTS uq_payment_transaction_provider_ref
+  ON tb_payment_transaction (provider, provider_transaction_id)
+  WHERE provider_transaction_id IS NOT NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS uq_payment_transaction_idempotency
+  ON tb_payment_transaction (provider, idempotency_key)
+  WHERE idempotency_key IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_payment_transaction_payment ON tb_payment_transaction (payment_id);
+
+-- ---------------------------------------------------------------------------
+-- 24. tbd_user_payment_methods
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS tbd_user_payment_methods (
+  id                     bigint GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  user_id                integer NOT NULL,
+  payment_method_type_id integer NOT NULL,
+  provider               varchar(60) NOT NULL,
+  provider_method_ref    varchar(255) NOT NULL,
+  label                  varchar(100),
+  last_four              char(4),
+  is_default             boolean NOT NULL DEFAULT false,
+  status                 boolean NOT NULL DEFAULT true,
+  creation_date          timestamptz NOT NULL DEFAULT now(),
+  last_update            timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT uq_provider_method UNIQUE (provider, provider_method_ref),
+  CONSTRAINT fk_upm_user FOREIGN KEY (user_id) REFERENCES tb_users (id),
+  CONSTRAINT fk_upm_type FOREIGN KEY (payment_method_type_id) REFERENCES tbc_payment_methods_types (id),
+  CONSTRAINT chk_upm_last_four CHECK (last_four IS NULL OR last_four ~ '^[0-9]{4}$')
+);
+CREATE INDEX IF NOT EXISTS idx_upm_user ON tbd_user_payment_methods (user_id);
+
+-- ---------------------------------------------------------------------------
+-- 25. tb_logs · auditoría (Fase G, págs. 10-11)
+-- Se conserva la tabla y sus columnas heredadas; se añaden campos lógicos.
+-- NUNCA se guardan contraseñas, hashes, JWT, secretos ni datos de pago.
+-- ---------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS tb_logs (
+  id              bigint GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
+  -- Columnas heredadas MySQL
+  table_name      varchar(100) NOT NULL DEFAULT '',
+  operation       varchar(30)  NOT NULL,
+  db_users        varchar(120) NOT NULL DEFAULT 'api',
+  description     text         NOT NULL DEFAULT '',
+  operation_date  timestamptz  NOT NULL DEFAULT now(),
+  operation_status boolean     NOT NULL DEFAULT true,
+  -- Campos lógicos exigidos
+  event_id        uuid         NOT NULL DEFAULT gen_random_uuid(),
+  request_id      varchar(80),
+  job_id          uuid,
+  actor_id        integer,
+  actor_role      varchar(30),
+  occurred_at     timestamptz  NOT NULL DEFAULT now(),
+  ip              inet,
+  engine          varchar(20),
+  resource        varchar(100),
+  record_id       varchar(100),
+  method          varchar(10),
+  endpoint        varchar(300),
+  before_state    jsonb,
+  after_state     jsonb,
+  outcome         u3_audit_outcome NOT NULL DEFAULT 'SUCCESS',
+  http_status     smallint,
+  source          varchar(30),
+  duration_ms     integer,
+  CONSTRAINT uq_logs_event UNIQUE (event_id),
+  CONSTRAINT chk_logs_http_status CHECK (http_status IS NULL OR http_status BETWEEN 100 AND 599),
+  CONSTRAINT chk_logs_duration CHECK (duration_ms IS NULL OR duration_ms >= 0)
+);
+CREATE INDEX IF NOT EXISTS idx_logs_table_operation_date ON tb_logs (table_name, operation, operation_date);
+CREATE INDEX IF NOT EXISTS idx_logs_occurred_at ON tb_logs (occurred_at DESC);
+CREATE INDEX IF NOT EXISTS idx_logs_request_id ON tb_logs (request_id);
+CREATE INDEX IF NOT EXISTS idx_logs_job_id ON tb_logs (job_id);
+CREATE INDEX IF NOT EXISTS idx_logs_actor ON tb_logs (actor_id, occurred_at DESC);
+CREATE INDEX IF NOT EXISTS idx_logs_role_outcome ON tb_logs (actor_role, outcome);
+CREATE INDEX IF NOT EXISTS idx_logs_resource_record ON tb_logs (resource, record_id);
+CREATE INDEX IF NOT EXISTS idx_logs_outcome_date ON tb_logs (outcome, occurred_at DESC);
+
+COMMENT ON COLUMN tb_logs.before_state  IS 'Equivalente lógico a "before"; datos sensibles redactados.';
+COMMENT ON COLUMN tb_logs.after_state   IS 'Equivalente lógico a "after"; datos sensibles redactados.';
+COMMENT ON COLUMN tb_logs.operation     IS 'CREATE/READ/UPDATE/DELETE/AUTH/LOGIN/DENIED/ERROR/SIMULATION/GRAPHQL y valores heredados Create/Read/Update/Delete.';
+
+-- ---------------------------------------------------------------------------
+-- Estructuras técnicas de la Unidad 3 (no sustituyen tablas de negocio)
+-- ---------------------------------------------------------------------------
+
+-- Registro de migraciones aplicadas por scripts/migracion/run_migrations.js
+CREATE TABLE IF NOT EXISTS tb_u3_schema_migrations (
+  version     varchar(120) PRIMARY KEY,
+  checksum    varchar(64) NOT NULL,
+  applied_at  timestamptz NOT NULL DEFAULT now()
+);
+
+-- Idempotencia, outbox y reconciliación de operaciones híbridas (Fase E).
+CREATE TABLE IF NOT EXISTS tb_u3_hybrid_operations (
+  id              uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  request_id      varchar(80) NOT NULL,
+  idempotency_key varchar(140) NOT NULL,
+  operation       varchar(60) NOT NULL,
+  resource        varchar(100) NOT NULL,
+  record_id       varchar(100),
+  sql_state       varchar(20) NOT NULL DEFAULT 'PENDING',
+  nosql_state     varchar(20) NOT NULL DEFAULT 'PENDING',
+  status          u3_hybrid_status NOT NULL DEFAULT 'PENDING',
+  payload         jsonb,
+  attempts        integer NOT NULL DEFAULT 0,
+  last_error      text,
+  created_at      timestamptz NOT NULL DEFAULT now(),
+  updated_at      timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT uq_hybrid_idempotency UNIQUE (idempotency_key),
+  CONSTRAINT chk_hybrid_attempts CHECK (attempts >= 0)
+);
+CREATE INDEX IF NOT EXISTS idx_hybrid_status ON tb_u3_hybrid_operations (status, created_at);
+CREATE INDEX IF NOT EXISTS idx_hybrid_request ON tb_u3_hybrid_operations (request_id);
+
+-- Trabajos de simulación masiva (Fase F, pág. 9).
+CREATE TABLE IF NOT EXISTS tb_u3_simulation_jobs (
+  id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  job_type      varchar(40) NOT NULL,
+  parameters    jsonb NOT NULL,
+  status        varchar(20) NOT NULL DEFAULT 'PENDING',
+  requested_by  integer,
+  request_id    varchar(80),
+  created_at    timestamptz NOT NULL DEFAULT now(),
+  started_at    timestamptz,
+  finished_at   timestamptz,
+  counts        jsonb,
+  errors        jsonb,
+  duration_ms   integer,
+  CONSTRAINT chk_job_status CHECK (status IN ('PENDING','RUNNING','COMPLETED','FAILED','PARTIAL')),
+  CONSTRAINT chk_job_duration CHECK (duration_ms IS NULL OR duration_ms >= 0)
+);
+CREATE INDEX IF NOT EXISTS idx_sim_jobs_status ON tb_u3_simulation_jobs (status, created_at DESC);
+
+COMMENT ON TABLE tb_u3_hybrid_operations IS
+  'Estructura técnica justificada por Fase E: idempotencia, outbox y reconciliación SQL-NoSQL. No es una tabla de negocio.';
+COMMENT ON TABLE tb_u3_simulation_jobs IS
+  'Estructura técnica justificada por Fase F: trabajos de simulación, conteos, errores y duración.';
+
+
+-- ===== 003_functions.sql =====
+
+-- ============================================================================
+-- 003_functions.sql · Funciones de negocio, auditoría y mantenimiento
+-- PostgreSQL 16 · base ecommerce_u3
+--
+-- Reglas de la Fase G:
+--   * El contexto (actor, rol, request_id, IP) llega por set_config() dentro de
+--     la misma transacción/conexión; nunca por el cuerpo de la petición.
+--   * Las funciones de trigger no escriben en tb_logs cuando el origen ya es
+--     tb_logs, evitando auditoría recursiva.
+--   * Los estados before/after se redactan de forma recursiva.
+-- ============================================================================
+
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+-- ---------------------------------------------------------------------------
+-- Contexto de petición. La API fija estos valores con set_config(..., true)
+-- antes de ejecutar la consulta. Los valores por defecto son seguros.
+-- ---------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION u3_fn_current_actor()
+RETURNS integer
+LANGUAGE sql
+STABLE
+AS $$
+  SELECT NULLIF(current_setting('app.actor_id', true), '')::integer;
+$$;
+
+CREATE OR REPLACE FUNCTION u3_fn_current_role()
+RETURNS text
+LANGUAGE sql
+STABLE
+AS $$
+  SELECT COALESCE(NULLIF(current_setting('app.actor_role', true), ''), 'not_registered');
+$$;
+
+CREATE OR REPLACE FUNCTION u3_fn_current_request()
+RETURNS text
+LANGUAGE sql
+STABLE
+AS $$
+  SELECT NULLIF(current_setting('app.request_id', true), '');
+$$;
+
+-- ---------------------------------------------------------------------------
+-- Redacción recursiva de datos sensibles antes de guardarlos en la bitácora.
+-- ---------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION u3_fn_redact(p_value jsonb)
+RETURNS jsonb
+LANGUAGE sql
+IMMUTABLE
+AS $$
+  SELECT CASE jsonb_typeof(p_value)
+    WHEN 'object' THEN (
+      SELECT COALESCE(jsonb_object_agg(
+        key,
+        CASE
+          WHEN lower(key) = ANY (ARRAY[
+            'password', 'password_hash', 'legacy_password_md5', 'password_algo',
+            'authorization', 'token', 'jwt', 'secret', 'api_key', 'card_number',
+            'cvv', 'cvc', 'pin', 'provider_method_ref', 'provider_reference'
+          ]) THEN to_jsonb('***'::text)
+          ELSE u3_fn_redact(value)
+        END
+      ), '{}'::jsonb)
+      FROM jsonb_each(p_value) AS e(key, value)
+    )
+    WHEN 'array' THEN (
+      SELECT COALESCE(jsonb_agg(u3_fn_redact(value)), '[]'::jsonb)
+      FROM jsonb_array_elements(p_value) AS a(value)
+    )
+    ELSE p_value
+  END;
+$$;
+
+COMMENT ON FUNCTION u3_fn_redact(jsonb) IS
+  'Elimina contraseñas, hashes, JWT, secretos y referencias de pago de los estados before/after.';
+
+-- ---------------------------------------------------------------------------
+-- Clave lógica del registro afectado, aun en tablas puente sin columna id.
+-- ---------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION u3_fn_record_key(p_table text, p_after jsonb, p_before jsonb)
+RETURNS text
+LANGUAGE sql
+IMMUTABLE
+AS $$
+  SELECT CASE p_table
+    WHEN 'tbd_products_categories' THEN
+      concat_ws(':', COALESCE(p_after->>'category_id', p_before->>'category_id'),
+                     COALESCE(p_after->>'product_id', p_before->>'product_id'))
+    WHEN 'tbd_products_users_providers' THEN
+      concat_ws(':', COALESCE(p_after->>'user_id', p_before->>'user_id'),
+                     COALESCE(p_after->>'product_id', p_before->>'product_id'))
+    WHEN 'tbd_users_wishlist_products' THEN
+      concat_ws(':', COALESCE(p_after->>'user_id', p_before->>'user_id'),
+                     COALESCE(p_after->>'product_id', p_before->>'product_id'))
+    WHEN 'tbd_cart_items' THEN
+      concat_ws(':', COALESCE(p_after->>'cart_id', p_before->>'cart_id'),
+                     COALESCE(p_after->>'provider_id', p_before->>'provider_id'),
+                     COALESCE(p_after->>'product_id', p_before->>'product_id'))
+    ELSE
+      COALESCE(p_after->>'id', p_before->>'id',
+               p_after->>'person_id', p_before->>'person_id',
+               p_after->>'event_id', p_before->>'event_id',
+               md5(COALESCE(p_after, p_before)::text))
+  END;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- Auditoría automática de cambios. Un trigger por tabla de negocio.
+-- ---------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION u3_fn_audit()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
+DECLARE
+  v_before  jsonb;
+  v_after   jsonb;
+  v_op      text;
+  v_record  text;
+  v_actor   integer := u3_fn_current_actor();
+  v_role    text    := u3_fn_current_role();
+  v_request text    := u3_fn_current_request();
+BEGIN
+  IF TG_TABLE_NAME IN (
+    'tb_logs', 'tb_u3_schema_migrations', 'tb_u3_hybrid_operations', 'tb_u3_simulation_jobs'
+  ) THEN
+    RETURN NULL;
+  END IF;
+
+  IF TG_OP IN ('UPDATE', 'DELETE') THEN
+    v_before := u3_fn_redact(to_jsonb(OLD));
+  END IF;
+  IF TG_OP IN ('INSERT', 'UPDATE') THEN
+    v_after := u3_fn_redact(to_jsonb(NEW));
+  END IF;
+
+  v_op := CASE TG_OP
+    WHEN 'INSERT' THEN 'CREATE'
+    WHEN 'UPDATE' THEN 'UPDATE'
+    WHEN 'DELETE' THEN 'DELETE'
+    ELSE upper(TG_OP)
+  END;
+
+  v_record := u3_fn_record_key(TG_TABLE_NAME, v_after, v_before);
+
+  INSERT INTO tb_logs (
+    table_name, operation, db_users, description, operation_date, operation_status,
+    request_id, actor_id, actor_role, occurred_at, ip, engine, resource, record_id,
+    method, endpoint, before_state, after_state, outcome, source
+  ) VALUES (
+    TG_TABLE_NAME, v_op, current_user,
+    format('Cambio %s automático en %s', TG_OP, TG_TABLE_NAME),
+    now(), true,
+    v_request, v_actor, v_role, now(),
+    NULLIF(current_setting('app.client_ip', true), '')::inet,
+    'postgresql', TG_TABLE_NAME, v_record,
+    NULL, NULL, v_before, v_after, 'SUCCESS', 'trigger'
+  );
+
+  IF TG_OP = 'DELETE' THEN
+    RETURN OLD;
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+COMMENT ON FUNCTION u3_fn_audit() IS
+  'Registra INSERT/UPDATE/DELETE en tb_logs con actor, rol, request_id y estados redactados.';
+
+-- ---------------------------------------------------------------------------
+-- Actualización automática de last_update (sustituye ON UPDATE CURRENT_TIMESTAMP).
+-- ---------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION u3_fn_touch_last_update()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  NEW.last_update := now();
+  RETURN NEW;
+END;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- Integridad de tbd_cart_items: el proveedor debe ofrecer el producto.
+-- Reemplaza las FK inválidas del respaldo MySQL.
+-- ---------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION u3_fn_validate_cart_provider()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1
+    FROM tbd_products_users_providers p
+    WHERE p.user_id = NEW.provider_id
+      AND p.product_id = NEW.product_id
+      AND p.status = true
+  ) THEN
+    RAISE EXCEPTION
+      'El proveedor % no ofrece el producto % en tbd_products_users_providers',
+      NEW.provider_id, NEW.product_id
+      USING ERRCODE = '23503';
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- Totales del pedido a partir de sus partidas.
+-- ---------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION u3_fn_recalc_order_totals()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+DECLARE
+  v_order_id integer := COALESCE(NEW.buyer_order_id, OLD.buyer_order_id);
+  v_items    integer;
+  v_subtotal numeric(14,2);
+BEGIN
+  SELECT count(*), COALESCE(sum(subtotal), 0)
+    INTO v_items, v_subtotal
+  FROM tbd_order_items
+  WHERE buyer_order_id = v_order_id;
+
+  UPDATE tb_orders
+     SET total_products = v_items,
+         subtotal       = v_subtotal,
+         total_cost     = v_subtotal + shipping_cost,
+         last_update    = now()
+   WHERE id = v_order_id;
+
+  RETURN NULL;
+END;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- Transiciones de estado del pedido (regla de negocio, Fase D).
+-- ---------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION u3_fn_guard_order_status()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  IF NEW.status_string IS DISTINCT FROM OLD.status_string THEN
+    IF NOT (
+      (OLD.status_string = 'Registered' AND NEW.status_string IN ('Payed', 'Canceled', 'Attended')) OR
+      (OLD.status_string = 'Payed'      AND NEW.status_string IN ('Sended', 'Canceled', 'Devolved')) OR
+      (OLD.status_string = 'Sended'     AND NEW.status_string IN ('Delivered', 'Devolved')) OR
+      (OLD.status_string = 'Delivered'  AND NEW.status_string IN ('Devolved', 'Attended')) OR
+      (OLD.status_string = 'Attended'   AND NEW.status_string IN ('Payed', 'Canceled')) OR
+      (OLD.status_string = 'Devolved'   AND NEW.status_string = 'Attended')
+    ) THEN
+      RAISE EXCEPTION 'Transición de pedido no permitida: % -> %',
+        OLD.status_string, NEW.status_string
+        USING ERRCODE = '23514';
+    END IF;
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- Marca de actualización de operaciones híbridas.
+-- ---------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION u3_fn_hybrid_touch()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  NEW.updated_at := now();
+  RETURN NEW;
+END;
+$$;
+
+-- ---------------------------------------------------------------------------
+-- Migración controlada de credencial MD5 a bcrypt (primer login exitoso).
+-- Se ejecuta dentro de una transacción verificada por el servicio de auth.
+-- ---------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION u3_sp_upgrade_legacy_password(
+  p_user_id integer,
+  p_password_hash text,
+  p_algo text DEFAULT 'bcrypt'
+)
+RETURNS boolean
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
+BEGIN
+  UPDATE tb_users
+     SET legacy_password_md5 = NULL,
+         password_hash       = p_password_hash,
+         password_algo       = p_algo,
+         token_version       = token_version + 1,
+         last_update         = now()
+   WHERE id = p_user_id
+     AND legacy_password_md5 IS NOT NULL;
+  RETURN FOUND;
+END;
+$$;
+
+COMMENT ON FUNCTION u3_sp_upgrade_legacy_password(integer, text, text) IS
+  'Reemplaza el MD5 heredado por bcrypt/Argon2id. Idempotente: solo actúa si aún existe el hash heredado.';
+
+
+-- ===== 004_triggers.sql =====
+
+-- ============================================================================
+-- 004_triggers.sql · Triggers de auditoría, timestamps e integridad
+--
+-- Los 72 triggers MySQL (trg_after_insert/update/delete_* + triggers de datos
+-- personales) se sustituyen por:
+--   * un trigger de auditoría genérico por tabla (u3_fn_audit),
+--   * un trigger de timestamp por tabla con last_update,
+--   * triggers específicos de integridad y totales.
+-- No se crea ningún trigger sobre tb_logs para evitar recursión.
+-- ============================================================================
+
+DO $$
+DECLARE
+  v_table text;
+  v_tables text[] := ARRAY[
+    'tb_users', 'tb_people', 'tbc_categories', 'tb_products',
+    'tbc_payment_methods_types', 'tb_payment_methods', 'tb_user_addresses',
+    'tb_orders', 'tb_carts', 'tbd_products_categories',
+    'tbd_products_users_providers', 'tbd_users_wishlist_products',
+    'tbd_cart_items', 'tbd_order_items', 'tbd_address_components',
+    'tb_shipments', 'tb_order_cancellations', 'tbd_cancellation_items',
+    'tb_returns', 'tbd_return_items', 'tb_payments', 'tb_refunds',
+    'tb_payment_transaction', 'tbd_user_payment_methods'
+  ];
+BEGIN
+  FOREACH v_table IN ARRAY v_tables LOOP
+    EXECUTE format('DROP TRIGGER IF EXISTS %I ON %I', 'trg_u3_audit_' || v_table, v_table);
+    EXECUTE format(
+      'CREATE TRIGGER %I AFTER INSERT OR UPDATE OR DELETE ON %I
+       FOR EACH ROW EXECUTE FUNCTION u3_fn_audit()',
+      'trg_u3_audit_' || v_table, v_table
+    );
+  END LOOP;
+END $$;
+
+DO $$
+DECLARE
+  v_table text;
+  v_tables text[] := ARRAY[
+    'tb_users', 'tb_people', 'tbc_categories', 'tb_products',
+    'tbc_payment_methods_types', 'tb_payment_methods', 'tb_user_addresses',
+    'tb_orders', 'tb_carts', 'tbd_products_categories',
+    'tbd_products_users_providers', 'tbd_users_wishlist_products',
+    'tbd_address_components', 'tb_shipments', 'tb_order_cancellations',
+    'tb_returns', 'tbd_return_items', 'tb_payments', 'tb_refunds',
+    'tb_payment_transaction', 'tbd_user_payment_methods'
+  ];
+BEGIN
+  FOREACH v_table IN ARRAY v_tables LOOP
+    EXECUTE format('DROP TRIGGER IF EXISTS %I ON %I', 'trg_u3_touch_' || v_table, v_table);
+    EXECUTE format(
+      'CREATE TRIGGER %I BEFORE UPDATE ON %I
+       FOR EACH ROW EXECUTE FUNCTION u3_fn_touch_last_update()',
+      'trg_u3_touch_' || v_table, v_table
+    );
+  END LOOP;
+END $$;
+
+-- Integridad del carrito: proveedor y producto deben estar relacionados.
+DROP TRIGGER IF EXISTS trg_u3_cart_provider ON tbd_cart_items;
+CREATE TRIGGER trg_u3_cart_provider
+BEFORE INSERT OR UPDATE OF provider_id, product_id ON tbd_cart_items
+FOR EACH ROW EXECUTE FUNCTION u3_fn_validate_cart_provider();
+
+-- Reglas de transición de estado del pedido.
+DROP TRIGGER IF EXISTS trg_u3_order_status ON tb_orders;
+CREATE TRIGGER trg_u3_order_status
+BEFORE UPDATE OF status_string ON tb_orders
+FOR EACH ROW EXECUTE FUNCTION u3_fn_guard_order_status();
+
+-- Totales coherentes al crear/editar/eliminar partidas.
+DROP TRIGGER IF EXISTS trg_u3_order_totals ON tbd_order_items;
+CREATE TRIGGER trg_u3_order_totals
+AFTER INSERT OR UPDATE OR DELETE ON tbd_order_items
+FOR EACH ROW EXECUTE FUNCTION u3_fn_recalc_order_totals();
+
+-- Marca de actualización de la tabla técnica de operaciones híbridas.
+DROP TRIGGER IF EXISTS trg_u3_hybrid_touch ON tb_u3_hybrid_operations;
+CREATE TRIGGER trg_u3_hybrid_touch
+BEFORE UPDATE ON tb_u3_hybrid_operations
+FOR EACH ROW EXECUTE FUNCTION u3_fn_hybrid_touch();
+
+COMMENT ON TRIGGER trg_u3_audit_tb_users ON tb_users IS
+  'Auditoría automática Fase G: CREATE/UPDATE/DELETE con actor y request_id.';
+
+
+-- ===== 005_views.sql =====
+
+-- ============================================================================
+-- 005_views.sql ? Vistas adaptadas (31)
+--
+-- El respaldo MySQL solo conserva estructuras temporales de las vistas
+-- (CREATE VIEW ... SELECT 1 AS ...), no su cuerpo original. Por ello las cinco
+-- vistas vw_practica04_caso_* se reconstruyen con columnas equivalentes y las
+-- vistas de trazabilidad se implementan sobre el esquema y la auditor?a reales.
+-- Esta decisi?n se documenta en docs/modelo-relacional/Adaptacion_Base_Final.md.
+-- ============================================================================
+
+
+CREATE OR REPLACE VIEW vw_trazabilidad_usuarios AS
+SELECT u.*,
+       l.event_id,
+       l.operation      AS log_operation,
+       l.occurred_at    AS log_occurred_at,
+       l.actor_id       AS log_actor_id,
+       l.actor_role     AS log_actor_role,
+       l.request_id     AS log_request_id,
+       l.outcome        AS log_outcome
+FROM tb_users AS u
+LEFT JOIN tb_logs AS l
+  ON l.table_name = 'tb_users'
+ AND l.record_id = u.id::text;
+
+CREATE OR REPLACE VIEW vw_trazabilidad_people AS
+SELECT p.*,
+       l.event_id,
+       l.operation      AS log_operation,
+       l.occurred_at    AS log_occurred_at,
+       l.actor_id       AS log_actor_id,
+       l.actor_role     AS log_actor_role,
+       l.request_id     AS log_request_id,
+       l.outcome        AS log_outcome
+FROM tb_people AS p
+LEFT JOIN tb_logs AS l
+  ON l.table_name = 'tb_people'
+ AND l.record_id = p.person_id::text;
+
+CREATE OR REPLACE VIEW vw_trazabilidad_categorias AS
+SELECT c.*,
+       l.event_id,
+       l.operation      AS log_operation,
+       l.occurred_at    AS log_occurred_at,
+       l.actor_id       AS log_actor_id,
+       l.actor_role     AS log_actor_role,
+       l.request_id     AS log_request_id,
+       l.outcome        AS log_outcome
+FROM tbc_categories AS c
+LEFT JOIN tb_logs AS l
+  ON l.table_name = 'tbc_categories'
+ AND l.record_id = c.id::text;
+
+CREATE OR REPLACE VIEW vw_trazabilidad_productos AS
+SELECT p.*,
+       l.event_id,
+       l.operation      AS log_operation,
+       l.occurred_at    AS log_occurred_at,
+       l.actor_id       AS log_actor_id,
+       l.actor_role     AS log_actor_role,
+       l.request_id     AS log_request_id,
+       l.outcome        AS log_outcome
+FROM tb_products AS p
+LEFT JOIN tb_logs AS l
+  ON l.table_name = 'tb_products'
+ AND l.record_id = p.id::text;
+
+CREATE OR REPLACE VIEW vw_trazabilidad_payment_methods_types AS
+SELECT t.*,
+       l.event_id,
+       l.operation      AS log_operation,
+       l.occurred_at    AS log_occurred_at,
+       l.actor_id       AS log_actor_id,
+       l.actor_role     AS log_actor_role,
+       l.request_id     AS log_request_id,
+       l.outcome        AS log_outcome
+FROM tbc_payment_methods_types AS t
+LEFT JOIN tb_logs AS l
+  ON l.table_name = 'tbc_payment_methods_types'
+ AND l.record_id = t.id::text;
+
+CREATE OR REPLACE VIEW vw_trazabilidad_payment_methods AS
+SELECT m.*,
+       l.event_id,
+       l.operation      AS log_operation,
+       l.occurred_at    AS log_occurred_at,
+       l.actor_id       AS log_actor_id,
+       l.actor_role     AS log_actor_role,
+       l.request_id     AS log_request_id,
+       l.outcome        AS log_outcome
+FROM tb_payment_methods AS m
+LEFT JOIN tb_logs AS l
+  ON l.table_name = 'tb_payment_methods'
+ AND l.record_id = m.id::text;
+
+CREATE OR REPLACE VIEW vw_trazabilidad_user_addresses AS
+SELECT a.*,
+       l.event_id,
+       l.operation      AS log_operation,
+       l.occurred_at    AS log_occurred_at,
+       l.actor_id       AS log_actor_id,
+       l.actor_role     AS log_actor_role,
+       l.request_id     AS log_request_id,
+       l.outcome        AS log_outcome
+FROM tb_user_addresses AS a
+LEFT JOIN tb_logs AS l
+  ON l.table_name = 'tb_user_addresses'
+ AND l.record_id = a.id::text;
+
+CREATE OR REPLACE VIEW vw_trazabilidad_orders AS
+SELECT o.*,
+       l.event_id,
+       l.operation      AS log_operation,
+       l.occurred_at    AS log_occurred_at,
+       l.actor_id       AS log_actor_id,
+       l.actor_role     AS log_actor_role,
+       l.request_id     AS log_request_id,
+       l.outcome        AS log_outcome
+FROM tb_orders AS o
+LEFT JOIN tb_logs AS l
+  ON l.table_name = 'tb_orders'
+ AND l.record_id = o.id::text;
+
+CREATE OR REPLACE VIEW vw_trazabilidad_carts AS
+SELECT c.*,
+       l.event_id,
+       l.operation      AS log_operation,
+       l.occurred_at    AS log_occurred_at,
+       l.actor_id       AS log_actor_id,
+       l.actor_role     AS log_actor_role,
+       l.request_id     AS log_request_id,
+       l.outcome        AS log_outcome
+FROM tb_carts AS c
+LEFT JOIN tb_logs AS l
+  ON l.table_name = 'tb_carts'
+ AND l.record_id = c.id::text;
+
+CREATE OR REPLACE VIEW vw_trazabilidad_products_categories AS
+SELECT pc.*,
+       l.event_id,
+       l.operation      AS log_operation,
+       l.occurred_at    AS log_occurred_at,
+       l.actor_id       AS log_actor_id,
+       l.actor_role     AS log_actor_role,
+       l.request_id     AS log_request_id,
+       l.outcome        AS log_outcome
+FROM tbd_products_categories AS pc
+LEFT JOIN tb_logs AS l
+  ON l.table_name = 'tbd_products_categories'
+ AND l.record_id = concat_ws(':', pc.category_id, pc.product_id);
+
+CREATE OR REPLACE VIEW vw_trazabilidad_products_users_providers AS
+SELECT pp.*,
+       l.event_id,
+       l.operation      AS log_operation,
+       l.occurred_at    AS log_occurred_at,
+       l.actor_id       AS log_actor_id,
+       l.actor_role     AS log_actor_role,
+       l.request_id     AS log_request_id,
+       l.outcome        AS log_outcome
+FROM tbd_products_users_providers AS pp
+LEFT JOIN tb_logs AS l
+  ON l.table_name = 'tbd_products_users_providers'
+ AND l.record_id = concat_ws(':', pp.user_id, pp.product_id);
+
+CREATE OR REPLACE VIEW vw_trazabilidad_users_wishlist_products AS
+SELECT w.*,
+       l.event_id,
+       l.operation      AS log_operation,
+       l.occurred_at    AS log_occurred_at,
+       l.actor_id       AS log_actor_id,
+       l.actor_role     AS log_actor_role,
+       l.request_id     AS log_request_id,
+       l.outcome        AS log_outcome
+FROM tbd_users_wishlist_products AS w
+LEFT JOIN tb_logs AS l
+  ON l.table_name = 'tbd_users_wishlist_products'
+ AND l.record_id = concat_ws(':', w.user_id, w.product_id);
+
+CREATE OR REPLACE VIEW vw_trazabilidad_cart_items AS
+SELECT ci.*,
+       l.event_id,
+       l.operation      AS log_operation,
+       l.occurred_at    AS log_occurred_at,
+       l.actor_id       AS log_actor_id,
+       l.actor_role     AS log_actor_role,
+       l.request_id     AS log_request_id,
+       l.outcome        AS log_outcome
+FROM tbd_cart_items AS ci
+LEFT JOIN tb_logs AS l
+  ON l.table_name = 'tbd_cart_items'
+ AND l.record_id = concat_ws(':', ci.cart_id, ci.provider_id, ci.product_id);
+
+CREATE OR REPLACE VIEW vw_trazabilidad_order_items AS
+SELECT oi.*,
+       l.event_id,
+       l.operation      AS log_operation,
+       l.occurred_at    AS log_occurred_at,
+       l.actor_id       AS log_actor_id,
+       l.actor_role     AS log_actor_role,
+       l.request_id     AS log_request_id,
+       l.outcome        AS log_outcome
+FROM tbd_order_items AS oi
+LEFT JOIN tb_logs AS l
+  ON l.table_name = 'tbd_order_items'
+ AND l.record_id = oi.id::text;
+
+CREATE OR REPLACE VIEW vw_trazabilidad_address_components AS
+SELECT ac.*,
+       l.event_id,
+       l.operation      AS log_operation,
+       l.occurred_at    AS log_occurred_at,
+       l.actor_id       AS log_actor_id,
+       l.actor_role     AS log_actor_role,
+       l.request_id     AS log_request_id,
+       l.outcome        AS log_outcome
+FROM tbd_address_components AS ac
+LEFT JOIN tb_logs AS l
+  ON l.table_name = 'tbd_address_components'
+ AND l.record_id = ac.id::text;
+
+CREATE OR REPLACE VIEW vw_trazabilidad_shipments AS
+SELECT s.*,
+       l.event_id,
+       l.operation      AS log_operation,
+       l.occurred_at    AS log_occurred_at,
+       l.actor_id       AS log_actor_id,
+       l.actor_role     AS log_actor_role,
+       l.request_id     AS log_request_id,
+       l.outcome        AS log_outcome
+FROM tb_shipments AS s
+LEFT JOIN tb_logs AS l
+  ON l.table_name = 'tb_shipments'
+ AND l.record_id = s.id::text;
+
+CREATE OR REPLACE VIEW vw_trazabilidad_order_cancellations AS
+SELECT oc.*,
+       l.event_id,
+       l.operation      AS log_operation,
+       l.occurred_at    AS log_occurred_at,
+       l.actor_id       AS log_actor_id,
+       l.actor_role     AS log_actor_role,
+       l.request_id     AS log_request_id,
+       l.outcome        AS log_outcome
+FROM tb_order_cancellations AS oc
+LEFT JOIN tb_logs AS l
+  ON l.table_name = 'tb_order_cancellations'
+ AND l.record_id = oc.id::text;
+
+CREATE OR REPLACE VIEW vw_trazabilidad_cancellation_items AS
+SELECT ci.*,
+       l.event_id,
+       l.operation      AS log_operation,
+       l.occurred_at    AS log_occurred_at,
+       l.actor_id       AS log_actor_id,
+       l.actor_role     AS log_actor_role,
+       l.request_id     AS log_request_id,
+       l.outcome        AS log_outcome
+FROM tbd_cancellation_items AS ci
+LEFT JOIN tb_logs AS l
+  ON l.table_name = 'tbd_cancellation_items'
+ AND l.record_id = ci.id::text;
+
+CREATE OR REPLACE VIEW vw_trazabilidad_returns AS
+SELECT r.*,
+       l.event_id,
+       l.operation      AS log_operation,
+       l.occurred_at    AS log_occurred_at,
+       l.actor_id       AS log_actor_id,
+       l.actor_role     AS log_actor_role,
+       l.request_id     AS log_request_id,
+       l.outcome        AS log_outcome
+FROM tb_returns AS r
+LEFT JOIN tb_logs AS l
+  ON l.table_name = 'tb_returns'
+ AND l.record_id = r.id::text;
+
+CREATE OR REPLACE VIEW vw_trazabilidad_return_items AS
+SELECT ri.*,
+       l.event_id,
+       l.operation      AS log_operation,
+       l.occurred_at    AS log_occurred_at,
+       l.actor_id       AS log_actor_id,
+       l.actor_role     AS log_actor_role,
+       l.request_id     AS log_request_id,
+       l.outcome        AS log_outcome
+FROM tbd_return_items AS ri
+LEFT JOIN tb_logs AS l
+  ON l.table_name = 'tbd_return_items'
+ AND l.record_id = ri.id::text;
+
+CREATE OR REPLACE VIEW vw_trazabilidad_payments AS
+SELECT p.*,
+       l.event_id,
+       l.operation      AS log_operation,
+       l.occurred_at    AS log_occurred_at,
+       l.actor_id       AS log_actor_id,
+       l.actor_role     AS log_actor_role,
+       l.request_id     AS log_request_id,
+       l.outcome        AS log_outcome
+FROM tb_payments AS p
+LEFT JOIN tb_logs AS l
+  ON l.table_name = 'tb_payments'
+ AND l.record_id = p.id::text;
+
+CREATE OR REPLACE VIEW vw_trazabilidad_refunds AS
+SELECT r.*,
+       l.event_id,
+       l.operation      AS log_operation,
+       l.occurred_at    AS log_occurred_at,
+       l.actor_id       AS log_actor_id,
+       l.actor_role     AS log_actor_role,
+       l.request_id     AS log_request_id,
+       l.outcome        AS log_outcome
+FROM tb_refunds AS r
+LEFT JOIN tb_logs AS l
+  ON l.table_name = 'tb_refunds'
+ AND l.record_id = r.id::text;
+
+CREATE OR REPLACE VIEW vw_trazabilidad_payment_transaction AS
+SELECT pt.*,
+       l.event_id,
+       l.operation      AS log_operation,
+       l.occurred_at    AS log_occurred_at,
+       l.actor_id       AS log_actor_id,
+       l.actor_role     AS log_actor_role,
+       l.request_id     AS log_request_id,
+       l.outcome        AS log_outcome
+FROM tb_payment_transaction AS pt
+LEFT JOIN tb_logs AS l
+  ON l.table_name = 'tb_payment_transaction'
+ AND l.record_id = pt.id::text;
+
+CREATE OR REPLACE VIEW vw_trazabilidad_user_payment_methods AS
+SELECT upm.*,
+       l.event_id,
+       l.operation      AS log_operation,
+       l.occurred_at    AS log_occurred_at,
+       l.actor_id       AS log_actor_id,
+       l.actor_role     AS log_actor_role,
+       l.request_id     AS log_request_id,
+       l.outcome        AS log_outcome
+FROM tbd_user_payment_methods AS upm
+LEFT JOIN tb_logs AS l
+  ON l.table_name = 'tbd_user_payment_methods'
+ AND l.record_id = upm.id::text;
+
+-- ---------------------------------------------------------------------------
+-- An?lisis demogr?fico de usuarios
+-- ---------------------------------------------------------------------------
+CREATE OR REPLACE VIEW vw_analisis_usuarios_demografico AS
+SELECT u.id                                AS user_id,
+       u.nickname,
+       u.email,
+       u.creation_date                     AS fecha_registro,
+       u.last_login                        AS ultimo_acceso,
+       u.status                            AS estado_cuenta,
+       p.person_id,
+       NULLIF(concat_ws(' ', p.given_names, p.family_names), '') AS nombre_completo,
+       p.birth_date                        AS fecha_nacimiento,
+       CASE WHEN p.birth_date IS NULL THEN NULL
+            ELSE extract(year FROM age(p.birth_date))::integer END AS edad,
+       p.gender_id                         AS genero,
+       p.country_code                      AS codigo_pais,
+       CASE upper(p.country_code)
+         WHEN 'MX' THEN 'M?xico'
+         WHEN 'US' THEN 'Estados Unidos'
+         WHEN 'CA' THEN 'Canad?'
+         WHEN 'ES' THEN 'Espa?a'
+         ELSE p.country_code
+       END                                 AS pais,
+       p.status                            AS estado_perfil_personal
+FROM tb_users u
+LEFT JOIN tb_people p ON p.user_id = u.id;
+
+-- ---------------------------------------------------------------------------
+-- Totales de productos por categor?a (incluye jerarqu?a superior)
+-- ---------------------------------------------------------------------------
+CREATE OR REPLACE VIEW vw_total_products_by_category AS
+SELECT c.id                    AS category_id,
+       c.name                  AS category_name,
+       c.sup_id_category,
+       parent.name             AS parent_category_name,
+       count(DISTINCT p.id)    AS total_products,
+       count(DISTINCT p.id) FILTER (WHERE p.status) AS active_products,
+       COALESCE(sum(p.current_stock), 0) AS total_stock,
+       COALESCE(round(avg(p.current_price), 2), 0) AS average_price
+FROM tbc_categories c
+LEFT JOIN tbc_categories parent ON parent.id = c.sup_id_category
+LEFT JOIN tbd_products_categories pc ON pc.category_id = c.id AND pc.status
+LEFT JOIN tb_products p ON p.id = pc.product_id
+GROUP BY c.id, c.name, c.sup_id_category, parent.name;
+
+-- ---------------------------------------------------------------------------
+-- Vistas de pr?ctica reconstruidas con la misma forma del respaldo
+-- ---------------------------------------------------------------------------
+CREATE OR REPLACE VIEW vw_practica04_caso_1 AS
+SELECT 'Caso 1 ? identidades por rol'::text AS caso,
+       'Fase C ? autenticaci?n y roles'::text AS fase,
+       u.role::text AS rol,
+       string_agg(u.email, ', ' ORDER BY u.email) AS usuario_ejecutor,
+       'PostgreSQL ? ecommerce_u3'::text AS conexion_bd
+FROM tb_users u
+GROUP BY u.role;
+
+CREATE OR REPLACE VIEW vw_practica04_caso_2 AS
+SELECT 'Caso 2 ? perfil demogr?fico'::text AS caso,
+       'Fase C ? identidad'::text AS fase,
+       u.role::text AS rol,
+       string_agg(u.email, ', ' ORDER BY u.email) AS usuario_ejecutor,
+       'PostgreSQL ? tb_people'::text AS conexion_bd
+FROM tb_users u
+JOIN tb_people p ON p.user_id = u.id
+GROUP BY u.role;
+
+CREATE OR REPLACE VIEW vw_practica04_caso_3 AS
+SELECT 'Caso 3 ? cat?logo por categor?a'::text AS caso,
+       'Fase D ? cat?logo'::text AS fase,
+       c.name AS rol,
+       count(DISTINCT pc.product_id)::text AS usuario_ejecutor,
+       'PostgreSQL ? tb_products'::text AS conexion_bd
+FROM tbc_categories c
+LEFT JOIN tbd_products_categories pc ON pc.category_id = c.id
+GROUP BY c.name;
+
+CREATE OR REPLACE VIEW vw_practica04_caso_4 AS
+SELECT 'Caso 4 ? pedidos por estado'::text AS caso,
+       'Fase D ? pedidos'::text AS fase,
+       o.status_string::text AS rol,
+       count(*)::text AS usuario_ejecutor,
+       'PostgreSQL ? tb_orders'::text AS conexion_bd
+FROM tb_orders o
+GROUP BY o.status_string;
+
+CREATE OR REPLACE VIEW vw_practica04_caso_5 AS
+SELECT 'Caso 5 ? auditor?a por operaci?n'::text AS caso,
+       'Fase G ? trazabilidad'::text AS fase,
+       COALESCE(l.actor_role, 'not_registered') AS rol,
+       count(*)::text AS usuario_ejecutor,
+       'PostgreSQL ? tb_logs'::text AS conexion_bd
+FROM tb_logs l
+GROUP BY COALESCE(l.actor_role, 'not_registered');
+
+COMMENT ON VIEW vw_trazabilidad_orders IS
+  'Pedidos con sus eventos de auditor?a; log_operation distingue CREATE/UPDATE/DELETE.';
+
+
+-- ===== 006_procedures.sql =====
+
+-- ============================================================================
+-- 006_procedures.sql · Procedimientos almacenados adaptados
+--
+-- Se conservan equivalentes de los procedimientos MySQL:
+--   sp_registrar_usuario, sp_insertar_usuarios_masivo, sp_soft_delete_user
+-- y se agrega sp_reset_identities para sincronizar secuencias tras restaurar
+-- un respaldo con IDs explícitos.
+-- ============================================================================
+
+CREATE OR REPLACE PROCEDURE sp_registrar_usuario(
+  IN  p_email        varchar,
+  IN  p_nickname     varchar,
+  IN  p_password_hash varchar,
+  IN  p_role         u3_business_role DEFAULT 'common',
+  IN  p_given_names  varchar DEFAULT NULL,
+  IN  p_family_names varchar DEFAULT NULL,
+  IN  p_phone        varchar DEFAULT NULL,
+  IN  p_country_code char(2) DEFAULT 'MX',
+  INOUT p_user_id    integer DEFAULT NULL
+)
+LANGUAGE plpgsql
+AS $$
+DECLARE
+  v_person_id bigint;
+BEGIN
+  IF p_role NOT IN ('superadmin', 'admin', 'seller', 'buyer', 'support', 'common') THEN
+    RAISE EXCEPTION 'Rol no permitido: %', p_role USING ERRCODE = '22023';
+  END IF;
+  IF p_email IS NULL OR position('@' IN p_email) < 2 THEN
+    RAISE EXCEPTION 'Correo inválido' USING ERRCODE = '22023';
+  END IF;
+  IF p_password_hash IS NULL OR length(p_password_hash) < 20 THEN
+    RAISE EXCEPTION 'Se requiere un hash seguro de contraseña' USING ERRCODE = '22023';
+  END IF;
+
+  INSERT INTO tb_users (email, nickname, password_hash, password_algo, role)
+  VALUES (lower(p_email), p_nickname, p_password_hash, 'bcrypt', p_role)
+  RETURNING id INTO p_user_id;
+
+  IF p_given_names IS NOT NULL THEN
+    INSERT INTO tb_people (user_id, given_names, family_names, phone, country_code)
+    VALUES (p_user_id, p_given_names, p_family_names, p_phone, p_country_code)
+    RETURNING person_id INTO v_person_id;
+  END IF;
+END;
+$$;
+
+COMMENT ON PROCEDURE sp_registrar_usuario(varchar, varchar, varchar, u3_business_role, varchar, varchar, varchar, char, integer) IS
+  'Alta transaccional de usuario y persona. El rol lo valida la capa autorizada, nunca el registro público.';
+
+CREATE OR REPLACE PROCEDURE sp_soft_delete_user(
+  IN p_user_id integer,
+  OUT p_affected integer
+)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  UPDATE tb_users
+     SET status = false,
+         token_version = token_version + 1,
+         last_update = now()
+   WHERE id = p_user_id;
+  GET DIAGNOSTICS p_affected = ROW_COUNT;
+END;
+$$;
+
+COMMENT ON PROCEDURE sp_soft_delete_user(integer, integer) IS
+  'Baja lógica. Invalida los JWT emitidos incrementando token_version.';
+
+CREATE OR REPLACE PROCEDURE sp_insertar_usuarios_masivo(
+  IN  p_cantidad integer,
+  IN  p_prefijo  varchar DEFAULT 'sim',
+  IN  p_role     u3_business_role DEFAULT 'common',
+  INOUT p_creados integer DEFAULT 0
+)
+LANGUAGE plpgsql
+AS $$
+DECLARE
+  v_hash text := crypt('Simulacion#' || gen_random_uuid()::text, gen_salt('bf', 10));
+BEGIN
+  IF p_cantidad < 1 OR p_cantidad > 5000 THEN
+    RAISE EXCEPTION 'Cantidad fuera de rango (1..5000)' USING ERRCODE = '22023';
+  END IF;
+  IF p_role NOT IN ('common', 'buyer', 'seller', 'support') THEN
+    RAISE EXCEPTION 'El procedimiento masivo solo crea roles no administrativos' USING ERRCODE = '22023';
+  END IF;
+
+  WITH nuevos AS (
+    INSERT INTO tb_users (email, nickname, password_hash, password_algo, role)
+    SELECT lower(p_prefijo || '_' || g || '_' || substr(md5(random()::text), 1, 8) || '@sim.local'),
+           p_prefijo || '_' || g || '_' || substr(md5(random()::text), 1, 6),
+           v_hash, 'bcrypt', p_role
+    FROM generate_series(1, p_cantidad) AS g
+    ON CONFLICT DO NOTHING
+    RETURNING id
+  )
+  SELECT count(*) INTO p_creados FROM nuevos;
+END;
+$$;
+
+COMMENT ON PROCEDURE sp_insertar_usuarios_masivo(integer, varchar, u3_business_role, integer) IS
+  'Genera usuarios sintéticos por lotes con contraseña aleatoria no recuperable.';
+
+CREATE OR REPLACE PROCEDURE sp_reset_identities()
+LANGUAGE plpgsql
+AS $$
+DECLARE
+  v_record record;
+  v_seq text;
+BEGIN
+  FOR v_record IN
+    SELECT c.table_name, c.column_name
+    FROM information_schema.columns c
+    WHERE c.table_schema = 'public'
+      AND c.is_identity = 'YES'
+  LOOP
+    v_seq := pg_get_serial_sequence('public.' || quote_ident(v_record.table_name),
+                                    v_record.column_name);
+    IF v_seq IS NOT NULL THEN
+      EXECUTE format(
+        'SELECT setval(%L, GREATEST(COALESCE((SELECT max(%I) FROM %I), 1), 1),
+                (SELECT max(%I) IS NOT NULL FROM %I))',
+        v_seq, v_record.column_name, v_record.table_name,
+        v_record.column_name, v_record.table_name
+      );
+    END IF;
+  END LOOP;
+END;
+$$;
+
+COMMENT ON PROCEDURE sp_reset_identities() IS
+  'Sincroniza todas las secuencias identity después de una restauración con IDs explícitos.';

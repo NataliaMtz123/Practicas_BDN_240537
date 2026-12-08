@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\arquitectura-u3.json",
+    "sha256": "8fa6f54a825bad32dc6240b43cce65f8535e5b1326178ec9fa0ba12185cbaece",
+    "bytes": 5815
+  },
+  "artifact": {
+    "path": "C:\\Users\\YAZMIN~1\\AppData\\Local\\Temp\\archify-u3\\arquitectura-u3.html",
+    "sha256": "f6dceaf13219163664e72f65fdd81d4770dfcb7196fd388bce9d8d85b3fff11d",
+    "bytes": 855141
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\Yazmin Ariana\\AppData\\Local\\Temp\\archify-u3\\arquitectura-u3.finalize.json",
+    "summaryReceipt": "C:\\Users\\Yazmin Ariana\\AppData\\Local\\Temp\\archify-u3\\arquitectura-u3.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\YAZMIN~1\\AppData\\Local\\Temp\\archify-u3\\arquitectura-u3.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.2.0",
+    "availableVersion": "3.3.5",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.5",
+    "severity": "normal",
+    "summary": "Fixes the macOS Chrome disk leak in visual-check, speeds up Architecture routing ~28%, adds Thai locale, and ships Light-DOM Explainer and layout updates.",
+    "checkedAt": "2026-12-08T00:40:36.780Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.2.0 → 3.3.5. A previous check at 2026-12-08T00:40:36.780Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.5. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:9bd02384334090925b39bd08475b08853969c123bd8d120e85eefcc11c903277"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3144,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "resolvedCrossovers": 1,
+      "routesOverSuggestedBends": 2
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [
+        {
+          "left": {
+            "id": "c-api-mg",
+            "from": "api",
+            "to": "mongodb",
+            "label": "CRUD + col_logs",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "right": {
+            "id": "c-gql-pg",
+            "from": "graphql",
+            "to": "postgres",
+            "label": "revalida actor/FK",
+            "collectionIndex": 6,
+            "artifactIndex": 7
+          },
+          "point": [
+            776,
+            272
+          ]
+        }
+      ],
+      "detours": [
+        {
+          "relationship": {
+            "id": "c-gql-pg",
+            "from": "graphql",
+            "to": "postgres",
+            "label": "revalida actor/FK",
+            "collectionIndex": 6,
+            "artifactIndex": 7
+          },
+          "bends": 4,
+          "stretch": 1
+        },
+        {
+          "relationship": {
+            "id": "c-mg-me",
+            "from": "mongodb",
+            "to": "mongo_express",
+            "label": "8081 solo lectura",
+            "collectionIndex": 9,
+            "artifactIndex": 10
+          },
+          "bends": 3,
+          "stretch": 1.267
+        }
+      ],
+      "truncated": false
+    },
+    "hints": [
+      "api → mongodb crosses graphql → postgres: move the node of whichever is a branch, return, or second entrance to the other side of the main path, so that relationship runs through an empty corridor.",
+      "graphql → postgres needs 4 bends: move node graphql or postgres so they share a row or column with matching centers, or sit diagonally with a clear corner.",
+      "mongodb → mongo_express needs 3 bends: move node mongodb or mongo_express so they share a row or column with matching centers, or sit diagonally with a clear corner."
+    ],
+    "repair": "Trace these relationships at the desktop viewport. For Architecture, use references/architecture-layout-repair.md: reflow a blocked main path or tangled connected scene, and repair an isolated defect locally only when the surrounding composition is accepted. Preserve all semantic content and user-fixed geometry. Rerun finalize once after the edit."
+  }
+}

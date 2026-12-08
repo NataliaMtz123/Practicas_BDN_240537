@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="520" viewBox="0 0 1400 520">
+<style>.bg{fill:#F8FAFC}.t{font:700 28px Segoe UI,Arial}.s{font:13px Segoe UI,Arial;fill:#475569}.b{rx:14;ry:14;fill:#fff;stroke:#2563EB;stroke-width:2}.h{font:700 14px Segoe UI,Arial}.p{font:11px Segoe UI,Arial;fill:#334155}.a{stroke:#475569;stroke-width:2;marker-end:url(#ar)}</style>
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker></defs>
+<rect class="bg" width="1400" height="520"/><text class="t" x="40" y="48">Despliegue Docker Compose (U3 sobre U2)</text><text class="s" x="40" y="72">Respaldo ? migración ? build/up ? healthchecks ? verificación Swagger/GraphQL.</text>
+<rect class="b" x="40" y="220" width="150" height="80"/><text class="h" x="115" y="252" text-anchor="middle">Backup</text><text class="p" x="115" y="272" text-anchor="middle">SQL + Mongo</text>
+<rect class="b" x="230" y="220" width="170" height="80"/><text class="h" x="315" y="252" text-anchor="middle">Migraciones</text><text class="p" x="315" y="272" text-anchor="middle">run_migrations.js</text>
+<rect class="b" x="440" y="220" width="170" height="80"/><text class="h" x="525" y="252" text-anchor="middle">Compose up</text><text class="p" x="525" y="272" text-anchor="middle">u3-postgres/api/graphql</text>
+<rect class="b" x="650" y="220" width="150" height="80"/><text class="h" x="725" y="252" text-anchor="middle">Health</text><text class="p" x="725" y="272" text-anchor="middle">/health /ready</text>
+<rect class="b" x="840" y="170" width="170" height="70"/><text class="h" x="925" y="200" text-anchor="middle">Swagger</text><text class="p" x="925" y="220" text-anchor="middle">/docs HTTPS</text>
+<rect class="b" x="840" y="290" width="170" height="70"/><text class="h" x="925" y="320" text-anchor="middle">GraphQL</text><text class="p" x="925" y="340" text-anchor="middle">/graphql</text>
+<rect class="b" x="1050" y="220" width="170" height="80" stroke="#16A34A"/><text class="h" x="1135" y="252" text-anchor="middle">Evidencias</text><text class="p" x="1135" y="272" text-anchor="middle">capturas + logs</text>
+<line class="a" x1="190" y1="260" x2="230" y2="260"/><line class="a" x1="400" y1="260" x2="440" y2="260"/><line class="a" x1="610" y1="260" x2="650" y2="260"/>
+<line class="a" x1="800" y1="245" x2="840" y2="210"/><line class="a" x1="800" y1="275" x2="840" y2="320"/><line class="a" x1="1010" y1="205" x2="1050" y2="245"/><line class="a" x1="1010" y1="325" x2="1050" y2="275"/>
+</svg>

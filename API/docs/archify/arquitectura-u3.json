@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Arquitectura Tecnológica · API Híbrida E-Commerce (Unidad 3)",
+    "locale": "es",
+    "output": "docs/archify/arquitectura-u3.html",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "flujo-rest",
+        "label": "Flujo REST híbrido",
+        "focus": ["cliente", "nginx", "api", "jwt", "postgres", "mongodb"],
+        "note": "El cliente accede por HTTPS a la API REST; JWT valida en PostgreSQL y las operaciones híbridas integran ambos motores."
+      },
+      {
+        "id": "continuidad-gql",
+        "label": "Continuidad GraphQL y Admin",
+        "focus": ["cliente", "nginx", "graphql", "mongodb", "pgadmin", "mongo_express"],
+        "note": "GraphQL conserva acceso a db_test y revalida identidad en PostgreSQL; pgAdmin y Mongo Express conservan acceso restringido."
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "cliente",
+      "type": "external",
+      "label": "Cliente Externo",
+      "sublabel": "Swagger UI / Bruno / Curl",
+      "pos": [40, 220],
+      "size": [160, 64]
+    },
+    {
+      "id": "nginx",
+      "type": "cloud",
+      "label": "Nginx HTTPS Proxy",
+      "sublabel": "xicode.site · TLS 443",
+      "pos": [280, 220],
+      "size": [150, 64]
+    },
+    {
+      "id": "jwt",
+      "type": "security",
+      "label": "JWT HS256 + RBAC",
+      "sublabel": "7 roles y propiedad",
+      "tag": "token_version",
+      "pos": [520, 60],
+      "size": [160, 64]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "API REST (Express)",
+      "sublabel": "Port 3000 · /api/v1 · Zod",
+      "tag": "Sequelize + Mongoose",
+      "pos": [520, 220],
+      "size": [175, 68]
+    },
+    {
+      "id": "graphql",
+      "type": "backend",
+      "label": "GraphQL 16 (U2+U3)",
+      "sublabel": "Port 4000 · Apollo Sandbox",
+      "tag": "Servicio conservado",
+      "pos": [520, 390],
+      "size": [175, 68]
+    },
+    {
+      "id": "postgres",
+      "type": "database",
+      "label": "PostgreSQL 16",
+      "sublabel": "ecommerce_u3 · 25+3 tablas",
+      "tag": "u3-postgres:5432",
+      "pos": [800, 140],
+      "size": [175, 68]
+    },
+    {
+      "id": "mongodb",
+      "type": "database",
+      "label": "MongoDB 7 (U2)",
+      "sublabel": "db_test · 4 col · 5 vistas",
+      "tag": "mongodb:27017",
+      "pos": [800, 320],
+      "size": [175, 68]
+    },
+    {
+      "id": "pgadmin",
+      "type": "frontend",
+      "label": "pgAdmin 9",
+      "sublabel": "Admin SQL restringida",
+      "pos": [1050, 140],
+      "size": [150, 64]
+    },
+    {
+      "id": "mongo_express",
+      "type": "frontend",
+      "label": "Mongo Express",
+      "sublabel": "Lectura evaluador U2",
+      "pos": [1050, 320],
+      "size": [150, 64]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "VPS Docker Compose · natalia-nosql + ecommerce-u3 (Red privada nosql_net)",
+      "wraps": ["nginx", "jwt", "api", "graphql", "postgres", "mongodb", "pgadmin", "mongo_express"]
+    },
+    {
+      "kind": "security-group",
+      "label": "Capa de Servicios y Control de Acceso",
+      "wraps": ["jwt", "api", "graphql"]
+    }
+  ],
+  "connections": [
+    {
+      "id": "c-client-nginx",
+      "from": "cliente",
+      "to": "nginx",
+      "label": "HTTPS",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-nginx-api",
+      "from": "nginx",
+      "to": "api",
+      "label": "REST + /docs",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-nginx-gql",
+      "from": "nginx",
+      "to": "graphql",
+      "label": "/graphql",
+      "fromSide": "bottom",
+      "toSide": "left"
+    },
+    {
+      "id": "c-jwt-api",
+      "from": "jwt",
+      "to": "api",
+      "label": "valida claims",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "c-api-pg",
+      "from": "api",
+      "to": "postgres",
+      "label": "SQL + tb_logs",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-api-mg",
+      "from": "api",
+      "to": "mongodb",
+      "label": "CRUD + col_logs",
+      "variant": "emphasis"
+    },
+    {
+      "id": "c-gql-pg",
+      "from": "graphql",
+      "to": "postgres",
+      "label": "revalida actor/FK",
+      "variant": "security"
+    },
+    {
+      "id": "c-gql-mg",
+      "from": "graphql",
+      "to": "mongodb",
+      "label": "NoSQL + col_logs"
+    },
+    {
+      "id": "c-pg-pgadmin",
+      "from": "postgres",
+      "to": "pgadmin",
+      "label": "5050 local",
+      "variant": "dashed"
+    },
+    {
+      "id": "c-mg-me",
+      "from": "mongodb",
+      "to": "mongo_express",
+      "label": "8081 solo lectura",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Persistencia e Infraestructura",
+      "items": [
+        "Red privada nosql_net con puertos enlazados a 127.0.0.1",
+        "Volúmenes persistentes separados (ecommerce-u3_postgres_data y natalia-nosql_mongodb_data)",
+        "Base ecommerce_u3 conserva intacta la base ecommerce de la Unidad 2"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Seguridad y Auditoría",
+      "items": [
+        "JWT HS256 propio con revalidación de status, rol y token_version en PostgreSQL",
+        "GraphQL falla cerrado en consultas protegidas y escrituras si PostgreSQL cae",
+        "Auditoría automática correlacionada por request_id en tb_logs y col_logs"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Integración Híbrida",
+      "items": [
+        "POST /orders usa idempotency_key, transacción SQL y outbox tb_u3_hybrid_operations",
+        "Devuelve 202 Accepted si MongoDB no está disponible y permite reconciliación",
+        "Simulación masiva determinista por semilla restringida a superadmin"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="900" viewBox="0 0 1500 900">
+<style>
+.bg{fill:#F8FAFC}.t{font:700 28px Segoe UI,Arial}.s{font:13px Segoe UI,Arial;fill:#475569}
+.e{fill:#FFFFFF;stroke:#1D4ED8;stroke-width:1.5;rx:8;ry:8}.et{fill:#0B1F3A}.th{font:700 11px Segoe UI,Arial;fill:#FFFFFF}.td{font:10px Segoe UI,Arial;fill:#334155}
+.g{fill:#ECFDF5;stroke:#0D9488}
+</style>
+<rect class="bg" width="1500" height="900"/>
+<text class="t" x="40" y="44">Modelo relacional (resumen) ? 25 tablas originales + 3 técnicas U3</text>
+<text class="s" x="40" y="68">Detalle completo de campos/tipos/FKs: docs/diccionarios/Diccionario_SQL.md y docs/modelo-relacional/*.md</text>
+<!-- groups -->
+<text x="40" y="100" font-family="Segoe UI,Arial" font-size="13" font-weight="700" fill="#1D4ED8">Identidad y catálogo</text>
+<rect class="e" x="40" y="110" width="210" height="105"/><rect class="et" x="40" y="110" width="210" height="24" rx="8"/><text class="th" x="50" y="127">tb_users</text><text class="td" x="50" y="150">PK id, email, role, status</text><text class="td" x="50" y="165">password_hash/bcrypt</text><text class="td" x="50" y="180">token_version, timestamps</text><text class="td" x="50" y="195">10,233 registros</text>
+<rect class="e" x="270" y="110" width="210" height="105"/><rect class="et" x="270" y="110" width="210" height="24" rx="8"/><text class="th" x="280" y="127">tb_people</text><text class="td" x="280" y="150">PK id, FK user_id</text><text class="td" x="280" y="165">nombre, apellido, birth</text><text class="td" x="280" y="180">datos personales</text><text class="td" x="280" y="195">10,226 registros</text>
+<rect class="e" x="500" y="110" width="210" height="105"/><rect class="et" x="500" y="110" width="210" height="24" rx="8"/><text class="th" x="510" y="127">tbc_categories</text><text class="td" x="510" y="150">PK id, name, parent_id</text><text class="td" x="510" y="165">jerarquéa de catálogo</text><text class="td" x="510" y="195">100 registros</text>
+<rect class="e" x="730" y="110" width="210" height="105"/><rect class="et" x="730" y="110" width="210" height="24" rx="8"/><text class="th" x="740" y="127">tb_products</text><text class="td" x="740" y="150">PK id, sku, name, price</text><text class="td" x="740" y="165">stock, status</text><text class="td" x="740" y="195">15,046 registros</text>
+<rect class="e" x="960" y="110" width="240" height="105"/><rect class="et" x="960" y="110" width="240" height="24" rx="8"/><text class="th" x="970" y="127">tbd_products_categories / providers</text><text class="td" x="970" y="150">N:M producto-categoría (35,695)</text><text class="td" x="970" y="165">N:M producto-vendedor (100)</text><text class="td" x="970" y="180">wishlist (5)</text>
+
+<text x="40" y="255" font-family="Segoe UI,Arial" font-size="13" font-weight="700" fill="#1D4ED8">Compra, carrito y pedidos</text>
+<rect class="e" x="40" y="265" width="210" height="100"/><rect class="et" x="40" y="265" width="210" height="24" rx="8"/><text class="th" x="50" y="282">tb_carts / tbd_cart_items</text><text class="td" x="50" y="302">carrito por usuario</text><text class="td" x="50" y="317">items con producto/cantidad</text><text class="td" x="50" y="332">5 / 22 registros</text>
+<rect class="e" x="270" y="265" width="230" height="100"/><rect class="et" x="270" y="265" width="230" height="24" rx="8"/><text class="th" x="280" y="282">tb_orders</text><text class="td" x="280" y="302">PK id, FK user_id, status</text><text class="td" x="280" y="317">totales, idempotency/contexto</text><text class="td" x="280" y="332">6 registros</text>
+<rect class="e" x="520" y="265" width="230" height="100"/><rect class="et" x="520" y="265" width="230" height="24" rx="8"/><text class="th" x="530" y="282">tbd_order_items</text><text class="td" x="530" y="302">FK order_id/product_id</text><text class="td" x="530" y="317">cantidad, precio, subtotal</text><text class="td" x="530" y="332">0 original; se puebla por API/simulación</text>
+<rect class="e" x="770" y="265" width="210" height="100"/><rect class="et" x="770" y="265" width="210" height="24" rx="8"/><text class="th" x="780" y="282">tb_user_addresses</text><text class="td" x="780" y="302">domicilios SQL</text><text class="td" x="780" y="317">componentes normalizados</text><text class="td" x="780" y="332">6 + 47 registros</text>
+
+<text x="40" y="405" font-family="Segoe UI,Arial" font-size="13" font-weight="700" fill="#1D4ED8">Pagos, envíos y postventa</text>
+<rect class="e" x="40" y="415" width="200" height="95"/><rect class="et" x="40" y="415" width="200" height="24" rx="8"/><text class="th" x="50" y="432">tb_payments</text><text class="td" x="50" y="452">FK order_id, amount, status</text><text class="td" x="50" y="467">10 registros</text>
+<rect class="e" x="260" y="415" width="220" height="95"/><rect class="et" x="260" y="415" width="220" height="24" rx="8"/><text class="th" x="270" y="432">tb_payment_transaction</text><text class="td" x="270" y="452">FK payment_id, gateway/status</text><text class="td" x="270" y="467">11 registros</text>
+<rect class="e" x="500" y="415" width="200" height="95"/><rect class="et" x="500" y="415" width="200" height="24" rx="8"/><text class="th" x="510" y="432">tb_shipments</text><text class="td" x="510" y="452">FK order_id, tracking/status</text><text class="td" x="510" y="467">5 registros</text>
+<rect class="e" x="720" y="415" width="220" height="95"/><rect class="et" x="720" y="415" width="220" height="24" rx="8"/><text class="th" x="730" y="432">cancellations / returns</text><text class="td" x="730" y="452">cancelaciones y devoluciones</text><text class="td" x="730" y="467">+ items detalle</text>
+<rect class="e" x="960" y="415" width="220" height="95"/><rect class="et" x="960" y="415" width="220" height="24" rx="8"/><text class="th" x="970" y="432">tb_refunds / payment methods</text><text class="td" x="970" y="452">reembolsos y m?todos guardados</text><text class="td" x="970" y="467">tipos/m?todos de pago</text>
+
+<text x="40" y="555" font-family="Segoe UI,Arial" font-size="13" font-weight="700" fill="#0D9488">Auditoría y extensiones técnicas U3</text>
+<rect class="e" x="40" y="565" width="300" height="95"/><rect class="et" x="40" y="565" width="300" height="24" rx="8"/><text class="th" x="50" y="582">tb_logs (original)</text><text class="td" x="50" y="602">auditoría SQL: actor, acción, tabla, before/after</text><text class="td" x="50" y="617">request_id, outcome, status_code</text><text class="td" x="50" y="632">159,886 registros</text>
+<rect class="e g" x="360" y="565" width="260" height="95"/><rect x="360" y="565" width="260" height="24" rx="8" fill="#0D9488"/><text class="th" x="370" y="582">tb_u3_schema_migrations (U3)</text><text class="td" x="370" y="602">version, checksum SHA-256, applied_at</text><text class="td" x="370" y="622">control de migraciones</text>
+<rect class="e g" x="640" y="565" width="280" height="95"/><rect x="640" y="565" width="280" height="24" rx="8" fill="#0D9488"/><text class="th" x="650" y="582">tb_u3_hybrid_operations (U3)</text><text class="td" x="650" y="602">request_id, idempotency_key</text><text class="td" x="650" y="617">sql_state, nosql_state, status, reconcile</text>
+<rect class="e g" x="940" y="565" width="260" height="95"/><rect x="940" y="565" width="260" height="24" rx="8" fill="#0D9488"/><text class="th" x="950" y="582">tb_u3_simulation_jobs (U3)</text><text class="td" x="950" y="602">job_type, parameters, counts</text><text class="td" x="950" y="622">status, duration, actor</text>
+
+<text x="40" y="700" font-family="Segoe UI,Arial" font-size="13" font-weight="700" fill="#475569">MongoDB (db_test, conservado U2)</text>
+<rect class="e" x="40" y="715" width="260" height="80" stroke="#16A34A"/><text class="th" x="50" y="740" fill="#166534">col_users_adress</text><text class="td" x="50" y="760">user_id -> tb_users.id</text>
+<rect class="e" x="320" y="715" width="260" height="80" stroke="#16A34A"/><text class="th" x="330" y="740" fill="#166534">col_products_reviews</text><text class="td" x="330" y="760">user_id/product_id -> SQL</text>
+<rect class="e" x="600" y="715" width="260" height="80" stroke="#16A34A"/><text class="th" x="610" y="740" fill="#166534">col_shipment_tracking</text><text class="td" x="610" y="760">order_id -> tb_orders.id (U3)</text>
+<rect class="e" x="880" y="715" width="260" height="80" stroke="#16A34A"/><text class="th" x="890" y="740" fill="#166534">col_logs</text><text class="td" x="890" y="760">request_id correlación con tb_logs</text>
+<text class="s" x="40" y="835">Vistas Mongo conservadas: vw_user_addresses, vw_public_reviews, vw_seller_reviews, vw_shipments_in_transit, vw_logs_denied.</text>
+<text class="s" x="40" y="855">FKs y detalle completo: ver Diccionario SQL y migraciones 002_tables.sql / 004_triggers.sql.</text>
+</svg>
