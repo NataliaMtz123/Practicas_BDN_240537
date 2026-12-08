@@ -1,0 +1,19 @@
+VPS-02: datos SQL persistieron tras reinicio U3. Los cinco contenedores U2 conservaron su fecha de inicio.
+22
+7
+ecommerce-u3-u3-api-1 Up 57 seconds (healthy) 127.0.0.1:3002->3000/tcp
+ecommerce-u3-u3-graphql-1 Up 57 seconds (healthy) 127.0.0.1:4001->4000/tcp
+ecommerce-u3-u3-postgres-1 Up 57 seconds (healthy) 127.0.0.1:55432->5432/tcp
+== Health ==
+{"status":"ok","service":"ecommerce-u3-api","version":"1.0.0","environment":"production","uptime_seconds":56,"timestamp":"2026-12-08T06:10:38.438Z"}{"status":"ready","checks":{"postgresql":{"status":"up","database":"ecommerce_u3"},"mongodb":{"status":"up","database":"db_test_u3"}},"timestamp":"2026-12-08T06:10:38.952Z"}OpenAPI: 71 rutas
+
+== GraphQL ==
+GraphQL: Query
+
+pgAdmin network/SQL: ecommerce_u3
+Mongo Express /express/ 200
+Mongo Express /express/db/db_test 200
+Mongo Express /express/db/db_test_u3 200
+Mongo Express /express/db/db_test_u3/col_users_adress 200
+/home/ubuntu/backups/unidad3-20261208-035857-qS89Go/ecommerce_u2.dump: OK
+/home/ubuntu/backups/unidad3-20261208-035857-qS89Go/db_test_u2.archive.gz: OK

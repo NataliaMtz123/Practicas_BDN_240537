@@ -1,111 +1,673 @@
-# Schemas NoSQL (MongoDB 7 / db_test)
+# Validadores y vistas MongoDB 7
 
-
-**Integrantes del equipo (7A-IDGDS):** Yazmin Ariana Esquivel Márquez (240235), Cristopher Joseph Escamilla Vargas (240687), Jorge Olaf García Quiroga (240508), Uriel Leonardo González Hernández (240463), Ingrid Natalia Martínez Carrasco (240537), Yhostin Manuel Ramírez González (240071).
-
-Modelos l?gicos/validadores de las 4 colecciones conservadas de la Unidad 2. Fuente: `mongodb/01_migrate_validators.js`, `mongodb/02_indexes.js`, `mongodb/03_views.js`.
-
-## Convenciones
-- `_id`: ObjectId nativo MongoDB.
-- Referencias SQL se guardan como IDs num?ricos (ej. `user_id`, `product_id`, `order_id`).
-- Campos de control: `status` booleano (baja lógica), `created_at`, `last_update`.
-- Auditoría en `col_logs` no almacena secretos.
-
-## col_users_adress
-**Propósito:** domicilios de usuario para perfil híbrido y envíos.
-**Referencia SQL:** `user_id` → `tb_users.id`.
-
-| Campo | Tipo BSON | Obligatorio | Descripción | Ejemplo sint?tico |
-|---|---|---:|---|---|
-| `_id` | ObjectId | S? | Identificador Mongo | `ObjectId("...")` |
-| `user_id` | int/long | S? | ID usuario SQL | `1001` |
-| `recipient_name` | string | S? | Nombre destinatario | `Usuario Demo` |
-| `phone` | string | No | Tel?fono | `7640000000` |
-| `address_line1` | string | S? | Calle y número | `Calle 1 #10` |
-| `address_line2` | string | No | Complemento | `Col. Centro` |
-| `city` | string | S? | Ciudad | `Xicotepec` |
-| `state` | string | S? | Estado | `Puebla` |
-| `postal_code` | string | S? | CP | `73080` |
-| `country` | string | S? | Pa?s | `MX` |
-| `is_default` | bool | No | Dirección predeterminada | `true` |
-| `status` | bool | S? | Activa/baja lógica | `true` |
-| `created_at` | date | S? | Creación | ISODate |
-| `last_update` | date | S? | última actualización | ISODate |
-
-**Índices:** por `user_id`, `status`, `is_default` (según script 02).  
-**Validación:** JSON Schema via `collMod` (script 01) compatible con datos hist?ricos U2.
-
-## col_products_reviews
-**Propósito:** reseñas y calificaciones de productos.
-**Referencias SQL:** `user_id` → `tb_users.id`, `product_id` → `tb_products.id`.
-
-| Campo | Tipo BSON | Obligatorio | Descripción | Ejemplo |
-|---|---|---:|---|---|
-| `_id` | ObjectId | S? | Identificador | ObjectId |
-| `product_id` | int/long | S? | Producto SQL | `101` |
-| `product_sku` | string | No | SKU de referencia | `SKU-101` |
-| `user_id` | int/long | S? | Autor SQL | `1002` |
-| `seller_user_id` | int/long | No | Vendedor relacionado | `2001` |
-| `rating` | int | S? | Calificación 1-5 | `5` |
-| `title` | string | No | Título | `Buen producto` |
-| `comment` | string | S? | Comentario | `Cumple lo esperado` |
-| `verified_purchase` | bool | No | Compra verificada | `true` |
-| `status` | bool/string | S? | Activa/moderada (según esquema vigente) | `true` |
-| `created_at` | date | S? | Creación | ISODate |
-| `last_update` | date | S? | Actualización | ISODate |
-
-**Índices:** `product_id+status`, `user_id`, `created_at`.
-
-## col_shipment_tracking
-**Propósito:** seguimiento de envío por pedido.
-**Referencias SQL:** `order_id` → `tb_orders.id` (U3); `seller_user_id` → vendedor SQL.
-
-| Campo | Tipo BSON | Obligatorio | Descripción | Ejemplo |
-|---|---|---:|---|---|
-| `_id` | ObjectId | S? | Identificador | ObjectId |
-| `order_id` | int/long | S? | Pedido SQL U3 | `5001` |
-| `seller_user_id` | int/long | No | Vendedor | `2001` |
-| `order_status` | string | No | Estado negocio (TitleCase: Pending/Accepted/...) | `Accepted` |
-| `status` | string | S? | Estado tracking (min?sculas: pending/in_transit/...) | `in_transit` |
-| `carrier` | string | No | Paqueter?a | `Estafeta` |
-| `tracking_number` | string | No | Guía | `TRK123` |
-| `events` | array<object> | No | Historial de eventos | `[{status,location,at,sequence_no}]` |
-| `events[].status` | string | S? | Estado del evento | `in_transit` |
-| `events[].location` | string | No | Ubicación | `Puebla` |
-| `events[].at` | date | S? | Fecha evento | ISODate |
-| `events[].sequence_no` | int | No | Orden | `1` |
-| `created_at` | date | S? | Creación | ISODate |
-| `last_update` | date | S? | Actualización | ISODate |
-
-**Regla crítica:** no mezclar `seller_order_id` (U2) con `order_id` (U3).
+Catálogo de `db_test_u3` obtenido tras la migración. `additionalProperties: false` restringe los campos al contrato compilado.
 
 ## col_logs
-**Propósito:** auditoría NoSQL/API/GraphQL.
-**Referencia lógica:** `actor_id` ? `tb_users.id`, `request_id` ? `tb_logs.request_id`.
 
-| Campo | Tipo BSON | Obligatorio | Descripción | Ejemplo |
-|---|---|---:|---|---|
-| `_id` | ObjectId | S? | Identificador | ObjectId |
-| `timestamp`/`created_at` | date | S? | Fecha evento | ISODate |
-| `actor_id` | int/string/null | No | Actor autenticado/sistema | `1` |
-| `actor_role` | string | No | Rol | `admin` |
-| `action`/`event` | string | S? | Operación | `CREATE` |
-| `engine` | string | No | `api`/`graphql`/`mongodb` | `api` |
-| `resource`/`collection` | string | No | Recurso afectado | `col_products_reviews` |
-| `record_id`/`document_id` | string/int | No | ID afectado | `5001` |
-| `method` | string | No | HTTP method | `POST` |
-| `endpoint` | string | No | Ruta | `/api/v1/orders` |
-| `outcome` | string | No | SUCCESS/ERROR/DENIED/PENDING | `SUCCESS` |
-| `http_status` | int | No | Código HTTP | `201` |
-| `request_id` | string | No | Correlación | `uuid` |
-| `message` | string | No | Mensaje seguro | `Pedido creado` |
-| `metadata` | object | No | Datos no sensibles | `{...}` |
+Nivel `strict`. Acción `error`.
 
-**Restricción:** no guardar contraseñas, JWT, secretos ni payloads sensibles.
+```json
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "_id",
+      "timestamp",
+      "source",
+      "operation",
+      "authenticated_user",
+      "role",
+      "collection",
+      "description",
+      "operation_status"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "timestamp": {
+        "bsonType": "date"
+      },
+      "source": {
+        "enum": [
+          "etl",
+          "api",
+          "graphql",
+          "simulation",
+          "isolated_test"
+        ]
+      },
+      "operation": {
+        "enum": [
+          "Create",
+          "Read",
+          "Update",
+          "Delete"
+        ]
+      },
+      "authenticated_user": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "role": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "source_ip": {
+        "bsonType": [
+          "string",
+          "null"
+        ]
+      },
+      "collection": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "document_id": {
+        "bsonType": [
+          "string",
+          "null"
+        ]
+      },
+      "description": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "operation_status": {
+        "enum": [
+          "pending",
+          "success",
+          "denied",
+          "error"
+        ]
+      },
+      "previous_data": {
+        "bsonType": [
+          "object",
+          "null"
+        ]
+      },
+      "new_data": {
+        "bsonType": [
+          "object",
+          "null"
+        ]
+      },
+      "request_id": {
+        "bsonType": [
+          "string",
+          "null"
+        ]
+      },
+      "job_id": {
+        "bsonType": [
+          "string",
+          "null"
+        ]
+      },
+      "actor_id": {
+        "bsonType": [
+          "int",
+          "null"
+        ]
+      },
+      "actor_role": {
+        "bsonType": [
+          "string",
+          "null"
+        ]
+      },
+      "engine": {
+        "bsonType": [
+          "string",
+          "null"
+        ]
+      },
+      "resource": {
+        "bsonType": [
+          "string",
+          "null"
+        ]
+      },
+      "record_id": {
+        "bsonType": [
+          "string",
+          "null"
+        ]
+      },
+      "method": {
+        "bsonType": [
+          "string",
+          "null"
+        ]
+      },
+      "endpoint": {
+        "bsonType": [
+          "string",
+          "null"
+        ]
+      },
+      "outcome": {
+        "bsonType": [
+          "string",
+          "null"
+        ]
+      },
+      "http_status": {
+        "bsonType": [
+          "int",
+          "null"
+        ]
+      },
+      "duration_ms": {
+        "bsonType": [
+          "int",
+          "long",
+          "double",
+          "null"
+        ]
+      }
+    }
+  }
+}
+```
 
-## Vistas MongoDB conservadas (U2)
-- `vw_logs_denied`
-- `vw_public_reviews`
-- `vw_seller_reviews`
-- `vw_shipments_in_transit`
-- `vw_user_addresses`
+## col_products_reviews
+
+Nivel `strict`. Acción `error`.
+
+```json
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "_id",
+      "demo",
+      "creation_date",
+      "last_update",
+      "review_id",
+      "user_id",
+      "product_id",
+      "product_sku",
+      "rating",
+      "comment",
+      "verified_purchase",
+      "status"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "demo": {
+        "bsonType": "bool"
+      },
+      "creation_date": {
+        "bsonType": "date"
+      },
+      "last_update": {
+        "bsonType": "date"
+      },
+      "etl_hash": {
+        "bsonType": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "source": {
+        "enum": [
+          "etl",
+          "api",
+          "graphql",
+          "simulation",
+          "isolated_test"
+        ]
+      },
+      "review_id": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "user_id": {
+        "bsonType": "int",
+        "minimum": 1
+      },
+      "product_id": {
+        "bsonType": "int",
+        "minimum": 1
+      },
+      "product_sku": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "seller_user_id": {
+        "bsonType": [
+          "int",
+          "null"
+        ]
+      },
+      "rating": {
+        "bsonType": "int",
+        "minimum": 1,
+        "maximum": 5
+      },
+      "comment": {
+        "bsonType": "string",
+        "maxLength": 1000
+      },
+      "verified_purchase": {
+        "bsonType": "bool"
+      },
+      "revision": {
+        "bsonType": "int",
+        "minimum": 1
+      },
+      "status": {
+        "bsonType": "bool"
+      }
+    }
+  }
+}
+```
+
+## col_shipment_tracking
+
+Nivel `strict`. Acción `error`.
+
+```json
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "_id",
+      "demo",
+      "creation_date",
+      "last_update",
+      "shipment_id",
+      "seller_user_id",
+      "tracking_number",
+      "carrier",
+      "order_status",
+      "status",
+      "events"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "demo": {
+        "bsonType": "bool"
+      },
+      "creation_date": {
+        "bsonType": "date"
+      },
+      "last_update": {
+        "bsonType": "date"
+      },
+      "etl_hash": {
+        "bsonType": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "source": {
+        "enum": [
+          "etl",
+          "api",
+          "graphql",
+          "simulation",
+          "isolated_test"
+        ]
+      },
+      "shipment_id": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "order_id": {
+        "bsonType": "int",
+        "minimum": 1
+      },
+      "seller_order_id": {
+        "bsonType": "int",
+        "minimum": 1
+      },
+      "seller_user_id": {
+        "bsonType": [
+          "int",
+          "null"
+        ]
+      },
+      "tracking_number": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "carrier": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "package_no": {
+        "bsonType": "int",
+        "minimum": 1
+      },
+      "simulation_only": {
+        "bsonType": "bool"
+      },
+      "order_status": {
+        "enum": [
+          "Pending",
+          "Accepted",
+          "Preparing",
+          "Sent",
+          "Delivered",
+          "Canceled",
+          "Returned"
+        ]
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "preparing",
+          "in_transit",
+          "delivered",
+          "canceled",
+          "returned"
+        ]
+      },
+      "estimated_delivery": {
+        "bsonType": [
+          "date",
+          "null"
+        ]
+      },
+      "events": {
+        "bsonType": "array",
+        "items": {
+          "bsonType": "object",
+          "required": [
+            "sequence_no",
+            "occurred_at",
+            "status"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "sequence_no": {
+              "bsonType": "int",
+              "minimum": 1
+            },
+            "occurred_at": {
+              "bsonType": "date"
+            },
+            "status": {
+              "enum": [
+                "pending",
+                "preparing",
+                "in_transit",
+                "delivered",
+                "canceled",
+                "returned"
+              ]
+            },
+            "description": {
+              "bsonType": "string",
+              "maxLength": 300
+            }
+          }
+        }
+      }
+    },
+    "anyOf": [
+      {
+        "required": [
+          "order_id",
+          "source"
+        ],
+        "properties": {
+          "source": {
+            "enum": [
+              "api",
+              "graphql",
+              "simulation",
+              "isolated_test"
+            ]
+          }
+        }
+      },
+      {
+        "required": [
+          "seller_order_id"
+        ],
+        "properties": {
+          "source": {
+            "enum": [
+              "etl"
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
+```
+
+## col_users_adress
+
+Nivel `strict`. Acción `error`.
+
+```json
+{
+  "$jsonSchema": {
+    "bsonType": "object",
+    "required": [
+      "_id",
+      "demo",
+      "creation_date",
+      "last_update",
+      "user_id",
+      "address_id",
+      "street",
+      "exterior_number",
+      "neighborhood",
+      "city",
+      "state",
+      "postal_code",
+      "country",
+      "status"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "_id": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "demo": {
+        "bsonType": "bool"
+      },
+      "creation_date": {
+        "bsonType": "date"
+      },
+      "last_update": {
+        "bsonType": "date"
+      },
+      "etl_hash": {
+        "bsonType": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      },
+      "source": {
+        "enum": [
+          "etl",
+          "api",
+          "graphql",
+          "simulation",
+          "isolated_test"
+        ]
+      },
+      "user_id": {
+        "bsonType": "int",
+        "minimum": 1
+      },
+      "address_id": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "street": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "exterior_number": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "interior_number": {
+        "bsonType": [
+          "string",
+          "null"
+        ]
+      },
+      "neighborhood": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "city": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "state": {
+        "bsonType": "string",
+        "minLength": 1
+      },
+      "postal_code": {
+        "bsonType": "string",
+        "pattern": "^[0-9]{5}$"
+      },
+      "country": {
+        "enum": [
+          "MX"
+        ]
+      },
+      "status": {
+        "bsonType": "bool"
+      }
+    }
+  }
+}
+```
+
+## Vistas instaladas
+
+### vw_shipments_in_transit
+
+Colección de origen `col_shipment_tracking`.
+
+```json
+[
+  {
+    "$match": {
+      "status": "in_transit"
+    }
+  },
+  {
+    "$project": {
+      "shipment_id": 1,
+      "status": 1,
+      "carrier": 1,
+      "estimated_delivery": 1
+    }
+  }
+]
+```
+
+### vw_logs_denied
+
+Colección de origen `col_logs`.
+
+```json
+[
+  {
+    "$match": {
+      "operation_status": "denied"
+    }
+  },
+  {
+    "$project": {
+      "timestamp": 1,
+      "operation": 1,
+      "source": 1,
+      "role": 1,
+      "collection": 1
+    }
+  }
+]
+```
+
+### vw_public_reviews
+
+Colección de origen `col_products_reviews`.
+
+```json
+[
+  {
+    "$match": {
+      "status": true
+    }
+  },
+  {
+    "$project": {
+      "product_id": 1,
+      "rating": 1,
+      "creation_date": 1
+    }
+  }
+]
+```
+
+### vw_user_addresses
+
+Colección de origen `col_users_adress`.
+
+```json
+[
+  {
+    "$match": {
+      "status": true
+    }
+  },
+  {
+    "$project": {
+      "_id": 0,
+      "country": 1,
+      "status": 1
+    }
+  }
+]
+```
+
+### vw_seller_reviews
+
+Colección de origen `col_products_reviews`.
+
+```json
+[
+  {
+    "$match": {
+      "status": true,
+      "seller_user_id": {
+        "$type": "int"
+      }
+    }
+  },
+  {
+    "$group": {
+      "_id": {
+        "seller_user_id": "$seller_user_id",
+        "product_id": "$product_id"
+      },
+      "total_reviews": {
+        "$sum": 1
+      },
+      "average_rating": {
+        "$avg": "$rating"
+      }
+    }
+  }
+]
+```

@@ -1,5 +1,35 @@
 # Estado de Implementación — API Híbrida E-Commerce (Unidad 3)
 
+## Cierre de Unidad 3 · ejecución del 7–8 de diciembre de 2026
+- Copia de trabajo confirmada en `API/` de la rama `Manual_VPS_API_Hibrida`. La guía PDF no apareció en Descargas, Documentos ni en los archivos visibles del proyecto. Se usaron el catálogo existente y los requisitos aportados por el equipo.
+- `Backups/Base_Final.sql` se recuperó de la revisión local `2c2003d`. Los 40 373 106 bytes tienen SHA-256 `6698d3c19346d3e117e17aae81978afbdf2da2c1d1da786ff5a1dd9132ceb73d`. Sigue ignorado y fuera del índice. El objeto persiste en el historial Git.
+- Se regeneraron esquema, datos, combinado y manifiesto. El conteo preliminar de 231 425 filas queda como antecedente. La conversión corregida produjo 231 447 filas y 22 partidas originales.
+- PostgreSQL 16 local y el contenedor aislado del VPS comprobaron 25 conteos históricos antes de la siembra, 39 FK, cero huérfanos, secuencias y subtotales calculados. En el VPS se verificaron 28 tablas y 31 vistas y se restauró nuevamente el dump nativo con los mismos conteos. Evidencia privada en `~/ecommerce-u3-stage-20261208/validacion-definitiva-2jiXDA`.
+- La comparación histórica halló cuatro pedidos con subtotal y unidades coincidentes, el pedido 2 sin partidas y el pedido 4 con discrepancias de subtotal y unidades. Los seis cumplen total = subtotal registrado + envío. Las dos partidas canceladas y la devuelta respetan el pedido y la cantidad original. Se conservaron los valores de origen.
+- Se verificaron los dos respaldos de U2 con `sha256sum -c SHA256SUMS.txt`. PostgreSQL permanente U3 aplicó las seis migraciones estructurales mediante el runner y cargó los datos históricos una sola vez. Tras sembrar ocho cuentas y reiniciar exclusivamente U3 quedaron 24 partidas (22 originales y dos de prueba).
+- MongoDB restauró en `db_test_u3` 475 documentos y conservó cinco vistas. La comparación histórica halló 4/10 coincidencias numéricas de usuario en domicilios y reseñas, 0/10 coincidencias de ID y SKU y 10/10 seguimientos con `seller_order_id` de U2. Las consultas U3 filtran escrituras con origen U3 y se conserva el histórico en su colección.
+
+- Los tres contenedores U3 están saludables. REST escucha en 3002, GraphQL en 4001 y PostgreSQL en 55432, vinculados a `127.0.0.1`. Nginx publica exclusivamente U3 en `api240537.148-113-247-81.sslip.io`. HTTPS se comprobó desde un cliente externo y el certificado expira el 8 de marzo de 2027.
+- La ejecución final de 50 casos HTTP genera 96 solicitudes verificadas sin fallos. A eso se suman 3 comprobaciones de VPS. La prueba aislada de caída MongoDB verificó 202, persistencia SQL y reconciliación idempotente. Una instancia GraphQL aislada conservó la lectura pública y denegó consultas autenticadas al perder PostgreSQL.
+- SQL y MongoDB rechazaron escrituras inválidas. pgAdmin alcanzó PostgreSQL U3 con una cuenta limitada y Mongo Express sirvió la colección U3 por su ruta administrativa restringida. Un reinicio de U3 preservó 22 partidas históricas y mantuvo la fecha de inicio de los cinco contenedores U2.
+- La última restauración y el respaldo histórico permanecen en `~/ecommerce-u3-stage-20261208/validacion-definitiva-2jiXDA`. El respaldo operativo U3 queda en `~/backups/ecommerce-u3-it24sivd` con checksums verificados. El proyecto activo está en `~/ecommerce-u3-stage-20261208/codigo-u3-completo`.
+- REST actualizó dependencias y el análisis de producción quedó con dos avisos moderados de una cadena transitiva. Se comprobó que las imágenes ejecutan como `node` y las aplicaciones reciben variables de conexión propias. Archify superó validación de HTML y navegador para arquitectura y modelo relacional.
+- **Bloqueo de entrega privada.** GitHub reporta que `origin` es público. No se modificó la visibilidad ni se publicó nada. Hace falta decisión del propietario para el cambio a privado y, por separado, para retirar del historial el respaldo con datos personales.
+- El volumen de contingencia de auditoría conserva las escrituras JSONL del servicio REST. Queda pendiente la reproducción integral de esos ficheros. Los SVG previos temáticos se conservan como material de apoyo junto con los nuevos diagramas verificados.
+
+Comandos reproducibles desde `API/`.
+
+```text
+python scripts/migracion/convert_mysql_dump.py --keep-full
+python -m unittest discover -s tests -p test_convert_mysql_dump.py -v
+npm test
+psql -X -v ON_ERROR_STOP=1 -d ecommerce_u3 -f scripts/verificacion/verify_pg_history.sql
+```
+
+---
+
+## Historial de seguimiento previo
+
 > Documento vivo de control de avance para la Unidad 3 de **Optativa I: Bases de Datos en la Nube** (UTXJ · Grupo 7A-IDGDS · Rama `Manual_VPS_API_Hibrida`).
 > **Regla de seguridad:** este archivo no almacena contraseñas, secretos JWT, tokens, llaves privadas ni cadenas de conexión reales.
 

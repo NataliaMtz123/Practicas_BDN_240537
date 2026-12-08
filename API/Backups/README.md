@@ -10,7 +10,7 @@
 |---|---|---|---|
 | `Base_Final.sql` | Respaldo oficial original MySQL 8.0.44 (`db_test`) sin modificar | `40,373,106` bytes (local) | **No** (contiene datos personales y MD5 heredados; excluido en `.gitignore`) |
 | `Base_Final_PostgreSQL.schema.sql` | DDL completo para PostgreSQL 16 (19 ENUMs, 28 tablas, 12 funciones, 49 triggers, 31 vistas, 4 procedimientos) | `41 KB` aprox. | **Sí** (sin datos personales ni contraseñas) |
-| `Base_Final_PostgreSQL.data.sql` | Datos convertidos (`231,425` registros originales) con `session_replication_role = replica` controlado y `CALL sp_reset_identities()` | `> 40 MB` (local) | **No** (excluido por `*.data.sql`) |
+| `Base_Final_PostgreSQL.data.sql` | Datos convertidos (`231,447` registros originales) con `session_replication_role = replica` controlado y ajuste de secuencias mediante `setval` | `> 40 MB` (local) | **No** (excluido por `*.data.sql`) |
 | `Base_Final_PostgreSQL.sql` | Respaldo unificado (`schema.sql` + `data.sql`) | Local | **No** (excluido en `.gitignore`) |
 | `Base_Final_PostgreSQL.manifest.json` | Conteos por tabla, hash normalizado y totales verificados | `~1 KB` | **Sí** |
 
@@ -31,7 +31,7 @@ Se comprobó la integridad criptográfica SHA-256 diferenciando explícitamente 
 
 ## 3. Conteo de registros originales vs. extensiones U3
 
-El respaldo `Base_Final.sql` aporta **25 tablas de negocio** y **231,425 registros originales** (cero filas en `tbd_order_items` originalmente). Las **3 tablas técnicas** de Unidad 3 (`tb_u3_schema_migrations`, `tb_u3_hybrid_operations`, `tb_u3_simulation_jobs`) inician en `0` filas y **no sustituyen** a las 25 tablas originales.
+El respaldo `Base_Final.sql` aporta **25 tablas de negocio** y **231,447 registros originales** (22 partidas hist?ricas recuperadas del INSERT con columnas expl?citas). Las **3 tablas técnicas** de Unidad 3 (`tb_u3_schema_migrations`, `tb_u3_hybrid_operations`, `tb_u3_simulation_jobs`) inician en `0` filas y **no sustituyen** a las 25 tablas originales.
 
 Los detalles tabla por tabla y el procedimiento reproducible de restauración en PostgreSQL 16 se encuentran en [Adaptacion_Base_Final.md](../docs/modelo-relacional/Adaptacion_Base_Final.md) y [`scripts/migracion/`](../scripts/migracion/).
 

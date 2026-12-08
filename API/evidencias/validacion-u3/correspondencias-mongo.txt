@@ -1,0 +1,5 @@
+Domicilios con ID de usuario existente: 4 / 10
+Resenas con ID de usuario existente: 4 / 10
+Resenas con ID y SKU de producto coincidentes: 0 / 10
+Seguimientos con order_id U3 existente: 0 / 10
+Seguimientos con seller_order_id historico: 10 / 10

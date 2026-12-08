@@ -1,3 +1,76 @@
+# Ejecución académica de Unidad III
+
+8 de diciembre de 2026 UTC. **53 casos ejecutados**. Los 50 casos HTTP contienen 96 solicitudes con el resultado esperado y tres casos adicionales se validaron en el VPS.
+
+Los casos de negocio emplearon identidades académicas independientes y registros de prueba. La [bitácora HTTP](../../evidencias/validacion-u3/casos-academicos-ampliado.json) contiene actor, método, ruta, fecha, HTTP esperado y real e identificador de solicitud. Los flujos que crean o modifican datos incorporan consultas posteriores para comprobar persistencia.
+
+| ID | Caso | HTTP observado o método | Resultado |
+|---|---|---|---|
+| AU-01 | Login válido de las seis identidades autenticadas | 200 | Verificado |
+| AU-02 | Login con contraseña inválida | 401 | Verificado |
+| AU-03 | Acceso sin JWT, vencido o adulterado | 401 | Verificado |
+| AU-04 | Visitante consulta catálogo público | 200 | Verificado |
+| AU-05 | common/buyer intenta modificar roles | 403 | Verificado |
+| AU-06 | seller intenta editar producto de otro seller | 404 | Verificado |
+| AU-07 | support consulta y falla al escribir | 200 / 403 | Verificado |
+| AU-08 | admin y superadmin en operación administrativa | 200 | Verificado |
+| SQL-01 | Crear usuario autorizado | 200 / 201 | Verificado |
+| SQL-02 | Registrar email duplicado | 409 | Verificado |
+| SQL-03 | Consultar usuarios con filtros y paginación | 200 | Verificado |
+| SQL-04 | Actualizar perfil propio | 200 / 422 | Verificado |
+| SQL-05 | Baja lógica de usuario autorizado | 200 | Verificado |
+| SQL-06 | Crear producto con vendedor y categoría válidos | 200 / 201 | Verificado |
+| SQL-07 | Consultar productos como visitante | 200 | Verificado |
+| SQL-08 | Actualizar precio/existencia propia | 200 | Verificado |
+| SQL-09 | Producto con precio o referencia inválida | 422 | Verificado |
+| SQL-10 | Desactivar producto autorizado | 200 | Verificado |
+| NS-01 | Crear domicilio de usuario válido | 201 | Verificado |
+| NS-02 | Consultar domicilios propios | 200 / 403 | Verificado |
+| NS-03 | Actualizar domicilio propio | 200 | Verificado |
+| NS-04 | Desactivar domicilio | 200 | Verificado |
+| NS-05 | Crear reseña autorizada | 201 | Verificado |
+| NS-06 | Consultar reseñas de producto | 200 | Verificado |
+| NS-07 | Editar reseña propia | 200 | Verificado |
+| NS-08 | Desactivar reseña autorizada | 200 / 404 | Verificado |
+| NS-09 | Crear seguimiento de pedido válido | 200 / 201 / 202 / 409 | Verificado |
+| NS-10 | Consultar seguimiento autorizado | 200 / 403 | Verificado |
+| NS-11 | Registrar evento o actualizar estado | 200 | Verificado |
+| NS-12 | Baja de seguimiento o restricción justificada | 403 | Verificado |
+| INT-01 | Perfil SQL + domicilios NoSQL | 200 | Verificado |
+| INT-02 | Producto SQL + reseñas NoSQL | 200 | Verificado |
+| INT-03 | Pedido + seguimiento híbrido | 200 / 201 | Verificado |
+| INT-04 | Documento con ID SQL inexistente | 404 | Verificado |
+| INT-05 | Fallo controlado y recuperación | 200 / 202 | Verificado |
+| GQL-01 | Query con filtro, vista o paginación | 200 | Verificado |
+| GQL-02 | Mutation autorizada y denegada | 200 | Verificado |
+| SIM-01 | Simular usuarios, productos y catálogos | 200 | Verificado |
+| SIM-02 | Simular pedidos y detalles | 200 | Verificado |
+| SIM-03 | Simular las tres colecciones | 200 | Verificado |
+| SIM-04 | Simulación coordinada | 200 | Verificado |
+| SIM-05 | Cantidad inválida o rol no autorizado | 403 / 422 | Verificado |
+| LOG-01 | Consultar bitácora SQL por actor y fecha | 200 | Verificado |
+| LOG-02 | Consultar bitácora NoSQL por operación y rol | 200 | Verificado |
+| LOG-03 | Verificar READ, CREATE, UPDATE y DELETE | 200 | Verificado |
+| LOG-04 | Buscar login fallido y acceso denegado | 200 | Verificado |
+| LOG-05 | Correlacionar escritura híbrida | 200 | Verificado |
+| LOG-06 | Error/fallo parcial y bitácoras restringidas | 200 / 403 | Verificado |
+| VAL-01 | JSON inválido o campos no permitidos | 400 / 422 | Verificado |
+| VAL-02 | ID inexistente y paginación inválida | 404 / 422 | Verificado |
+| VPS-01 | Swagger desde red externa con HTTPS | [Cliente HTTPS externo](../../evidencias/validacion-u3/https-cliente-externo.json) | Verificado |
+| VPS-02 | Reiniciar/recrear sin borrar volúmenes | [Reinicio y continuidad U2](../../evidencias/validacion-u3/vps-u3-verificado.txt) | Verificado |
+| VPS-03 | Health, GraphQL y administradores web | [Herramientas administrativas](../../evidencias/validacion-u3/vps-administracion.txt) | Verificado |
+
+## Comprobaciones complementarias
+
+- AU-03 [incluye expiración y revocación del JWT](../../evidencias/validacion-u3/auth-vida-token.txt).
+- GQL-01 [consulta la vista pública](../../evidencias/validacion-u3/graphql-vista.txt) y GQL-02 se complementa con [el fallo SQL aislado](../../evidencias/validacion-u3/graphql-pg-aislado.txt).
+- LOG-03 [comprobó los cuatro verbos en PostgreSQL y estados antes/después de cambios MongoDB](../../evidencias/validacion-u3/auditoria-cuatro-operaciones.txt).
+- INT-05 [activó una instancia REST aislada con dependencia MongoDB degradada](../../evidencias/validacion-u3/aislamiento-readiness.json).
+
+## Catálogo previo de precondiciones y casos adicionales
+
+Los estados de la sección siguiente pertenecen al documento preliminar. La tabla de ejecución de esta página refleja los resultados comprobados.
+
 # Matriz de casos de prueba (53 PDF + adicionales)
 
 

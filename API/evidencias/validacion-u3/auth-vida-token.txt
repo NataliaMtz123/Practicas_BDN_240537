@@ -1,0 +1,3 @@
+JWT vencido firmado 401 req-9ab5dcc4-beb6-4b12-90ba-4933a13c184f
+Logout 200 req-21117503-fa15-4605-99b5-e52cd19b6e16
+JWT revocado por token_version 401 req-e6a10a17-ea2f-4c71-ab23-0b0acd3d550d

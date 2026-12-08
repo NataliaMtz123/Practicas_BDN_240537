@@ -1,18 +1,20 @@
-# Matriz de referencias SQL ? NoSQL
+# Matriz de referencias SQL–NoSQL
 
-| Colecci?n | Campo Mongo | Entidad SQL | Regla de integridad | Dónde se valida |
-|---|---|---|---|---|
-| `col_users_adress` | `user_id` | `tb_users.id` | Usuario debe existir y estar activo para operaciones propias | `api/src/services/addresses.service.js`, `api/src/repositories/*` |
-| `col_products_reviews` | `user_id` | `tb_users.id` | Autor debe existir | `reviews.service.js` / validadores |
-| `col_products_reviews` | `product_id` | `tb_products.id` | Producto debe existir | `reviews.service.js` |
-| `col_products_reviews` | `seller_user_id` (si aplica) | `tb_users.id` / proveedor | Vendedor relacionado válido | `reviews.service.js` / esquema |
-| `col_shipment_tracking` | `order_id` | `tb_orders.id` | Pedido SQL debe existir; no cruzar con `seller_order_id` hist?rico | `tracking.service.js`, GraphQL `schema.js` |
-| `col_shipment_tracking` | `seller_user_id` | `tb_users.id` / seller | Vendedor asociado al pedido/operación | `tracking.service.js` |
-| `col_logs` | `actor_id` | `tb_users.id` (l?gico) | Actor autenticado o sistema; no secretos | `audit.service.js`, GraphQL `audit.js` |
-| `col_logs` | `request_id` | `tb_logs.request_id` (correlación) | Mismo ID de solicitud en SQL/NoSQL | middleware/request-id + auditoría |
-| `tb_u3_hybrid_operations` | `mongo_document_id` | `_id` Mongo l?gico | Outbox/reconciliación idempotente | `hybrid.repository.js`, `orders.service.js` |
+| Colección o tabla | Campo | Referencia | Comprobación |
+|---|---|---|---|
+| `col_users_adress` | `user_id` | `tb_users.id` | REST valida existencia y estado activo. REST y GraphQL verifican el acceso al domicilio |
+| `col_products_reviews` | `product_id`, `product_sku` | `tb_products.id`, `tb_products.sku` | El servicio consulta el catálogo antes de crear una reseña |
+| `col_products_reviews` | `user_id`, `seller_user_id` | `tb_users.id` | Autor activo y vendedor relacionado con el producto |
+| `col_products_reviews` | `verified_purchase` | `tb_orders`, `tbd_order_items` | Se determina con los pedidos vinculados y su estado |
+| `col_shipment_tracking` | `order_id` | `tb_orders.id` | Los servicios comprueban el pedido y aplican control de propiedad |
+| `col_shipment_tracking` | `seller_user_id` | `tbd_order_items.provider_id` | El vendedor se valida contra las partidas del pedido |
+| `col_shipment_tracking` | `seller_order_id` | Identificador de pedidos de vendedor en U2 | Conservado para consulta histórica en la copia documental |
+| `tb_orders` | `tracking_document_id` | `col_shipment_tracking._id` | El vínculo se completa al sincronizar con MongoDB |
+| `tb_u3_hybrid_operations` | `record_id`, `payload.order_id` | `tb_orders.id` | El outbox registra persistencia SQL y estado documental, incluida la reconciliación |
+| `col_logs` | `request_id` | `tb_logs.request_id` | La consulta de auditoría recupera los eventos correlacionados |
 
-## Diferencias críticas controladas
-- `seller_order_id` (hist?rico U2) **no** equivale a `order_id` (U3 `tb_orders`). GraphQL/REST usan `order_id` para U3.
-- `order_status` (TitleCase) y `status` (min?sculas) tienen dominios distintos en tracking.
-- No se eliminan colecciones/vistas U2; se usa `collMod`/scripts compatibles.
+## Diferencias observadas en la restauración
+
+En la copia MongoDB, cuatro de diez domicilios y cuatro de diez reseñas tenían un ID que existe como usuario SQL. Ninguna reseña coincidió por ID y SKU. Los diez seguimientos históricos contienen `seller_order_id` y carecen de `order_id` válido de U3. La evidencia de estos conteos se conserva en [correspondencias-mongo.txt](../../evidencias/validacion-u3/correspondencias-mongo.txt).
+
+Las consultas de negocio filtran el campo `source` para vincular documentos creados y validados por U3. Los esquemas de seguimiento conservan el identificador histórico para los documentos de U2 y exigen `order_id` para escrituras de U3. Los documentos anteriores se consultan con herramientas administrativas autorizadas.

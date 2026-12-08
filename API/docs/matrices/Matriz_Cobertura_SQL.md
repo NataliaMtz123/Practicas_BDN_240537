@@ -17,7 +17,7 @@ Cubre las 25 tablas originales de `Base_Final.sql` más 3 tablas técnicas U3 (s
 | 11 | `tbd_products_users_providers` | Original Base_Final | 100 | /api/v1/products (seller/provider) | CRUD/consulta según ruta y rol | Implementado localmente |
 | 12 | `tbd_users_wishlist_products` | Original Base_Final | 5 | /api/v1/wishlist | CRUD/consulta según ruta y rol | Implementado localmente |
 | 13 | `tbd_cart_items` | Original Base_Final | 22 | /api/v1/carts/{userId}/items | CRUD/consulta según ruta y rol | Implementado localmente |
-| 14 | `tbd_order_items` | Original Base_Final | 0 | /api/v1/orders, /orders/{id}/items, checkout | CRUD/consulta según ruta y rol | Implementado localmente |
+| 14 | `tbd_order_items` | Original Base_Final | 22 | /api/v1/orders, /orders/{id}/items, checkout | CRUD/consulta según ruta y rol | Implementado localmente |
 | 15 | `tbd_address_components` | Original Base_Final | 47 | /api/v1/users/{id}/addresses (componentes) | CRUD/consulta según ruta y rol | Implementado localmente |
 | 16 | `tb_shipments` | Original Base_Final | 5 | /api/v1/shipments, /orders/{id}/shipments | CRUD/consulta según ruta y rol | Implementado localmente |
 | 17 | `tb_order_cancellations` | Original Base_Final | 2 | /api/v1/cancellations | CRUD/consulta según ruta y rol | Implementado localmente |
@@ -33,4 +33,4 @@ Cubre las 25 tablas originales de `Base_Final.sql` más 3 tablas técnicas U3 (s
 | 27 | `tb_u3_hybrid_operations` | Técnica U3 (no sustituye original) | 0 | /api/v1/hybrid/operations, /orders, /checkout, reconciliación | CRUD/consulta según ruta y rol | Implementado localmente |
 | 28 | `tb_u3_simulation_jobs` | Técnica U3 (no sustituye original) | 0 | /api/v1/simulation/*, /simulation/jobs | CRUD/consulta según ruta y rol | Implementado localmente |
 
-**Total original:** 231,425 registros. **Total tablas:** 25 originales + 3 técnicas = 28.
+**Total original:** 231,447 registros. **Total tablas:** 25 originales + 3 técnicas = 28.

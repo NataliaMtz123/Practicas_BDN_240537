@@ -1,0 +1,1 @@
+{"status":"degraded","checks":{"postgresql":{"status":"up","database":"ecommerce_u3"},"mongodb":{"status":"degraded","error":"MongoDB no conectado; las rutas SQL siguen disponibles"}},"timestamp":"2026-12-08T06:05:30.484Z"}

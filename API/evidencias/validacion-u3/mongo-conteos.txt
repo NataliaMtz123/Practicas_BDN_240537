@@ -1,0 +1,5 @@
+col_users_adress 10
+col_products_reviews 10
+col_shipment_tracking 10
+col_logs 445
+["vw_shipments_in_transit","vw_logs_denied","vw_public_reviews","vw_user_addresses","vw_seller_reviews"]

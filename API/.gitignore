@@ -29,3 +29,4 @@ Thumbs.db
 __pycache__/
 *.pyc
 docs/archify/review-*/
+docs/archify/*.delivery.json

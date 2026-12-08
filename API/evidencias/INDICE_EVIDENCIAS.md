@@ -1,32 +1,22 @@
-# Índice de evidencias ? Unidad 3
+# Evidencias de Unidad III
 
+Registros obtenidos en las ejecuciones del 7–8 de diciembre de 2026. El equipo conservó los respaldos y las credenciales en el VPS con acceso restringido.
 
-**Integrantes del equipo (7A-IDGDS):** Yazmin Ariana Esquivel Márquez (240235), Cristopher Joseph Escamilla Vargas (240687), Jorge Olaf García Quiroga (240508), Uriel Leonardo González Hernández (240463), Ingrid Natalia Martínez Carrasco (240537), Yhostin Manuel Ramírez González (240071).
+| Evidencia | Qué comprueba |
+|---|---|
+| [Conteos](validacion-u3/conteos.txt) y [manifiesto](../Backups/Base_Final_PostgreSQL.manifest.json) | 25 conteos históricos, 231 447 filas y 22 partidas recuperadas |
+| [FK y secuencias](validacion-u3/integridad.txt), [restauración](validacion-u3/restauracion.txt) y [sumas del respaldo](validacion-u3/SHA256SUMS.txt) | 39 FK sin huérfanos, subtotales calculados y segunda carga desde el dump nativo. El archivo de sumas corresponde al directorio privado del VPS |
+| [Rechazos PostgreSQL](validacion-u3/restricciones-activas.txt) | Aplicación real de FK, CHECK y UNIQUE |
+| [Coherencia histórica](validacion-u3/coherencia-historica.json) | Importes y cantidades de seis pedidos y consistencia de cancelaciones y devoluciones |
+| [Restauración MongoDB](validacion-u3/mongo-conteos.txt), [referencias históricas](validacion-u3/correspondencias-mongo.txt) y [rechazos activos](validacion-u3/mongo-restricciones-activas.txt) | 475 documentos, cinco vistas y comprobación de tipos, esquema e índices. Los identificadores de U2 quedan preservados |
+| [Permisos](validacion-u3/privilegios-runtime.txt) y [JWT](validacion-u3/auth-vida-token.txt) | Contenedores con usuario de aplicación, credenciales acotadas y rechazo de tokens expirados o revocados |
+| [96 solicitudes](validacion-u3/casos-academicos-ampliado.json) y [matriz de ejecución](../docs/matrices/Matriz_Casos_Prueba.md) | 50 casos HTTP con resultados por acción, estado, identidad académica y correlación. Incluye CRUD, integración, GraphQL, simulación y auditoría |
+| [Pruebas locales](validacion-u3/pruebas-locales.json) | 144 resultados de contrato, comportamiento y artefactos, en una ejecución separada de la suite HTTP |
+| [Falla MongoDB](validacion-u3/aislamiento-readiness.json), [reconciliación](validacion-u3/reconciliacion-lotes-previos.txt) y [falla SQL en GraphQL](validacion-u3/graphql-pg-aislado.txt) | Dependencias degradadas en contenedores de prueba aislados y recuperación de las escrituras coordinadas |
+| [Vista GraphQL](validacion-u3/graphql-vista.txt) y [auditoría CRUD](validacion-u3/auditoria-cuatro-operaciones.txt) | Lectura autorizada de una vista real y correlación de eventos SQL y MongoDB |
+| [HTTPS externo](validacion-u3/https-cliente-externo.json) y [captura Swagger](validacion-u3/swagger-https.png) | DNS, certificado, aplicación pública y contrato OpenAPI servidos desde Nginx |
+| [Persistencia y disponibilidad](validacion-u3/vps-u3-verificado.txt), [administración](validacion-u3/vps-administracion.txt) y [respaldo operativo](validacion-u3/respaldo-u3-checksums.txt) | Reinicio U3 sin cambios en los arranques U2, acceso administrativo y sumas verificadas |
+| [Diagramas](../docs/archify/README.md) | HTML, SVG, PNG del ERD y resultados de validación con navegador |
+| [Informe PDF](../Reporte_Unidad3_Equipo.pdf) y [estado de implementación](../ESTADO_IMPLEMENTACION.md) | Entrega académica, estado de Git y limitaciones de la guía y del repositorio privado |
 
-Las evidencias reales deben almacenarse en la carpeta correspondiente. Las 36 imagenes de `referencias/ejemplo-api/` son **solo referencia visual**, no evidencia del proyecto.
-
-## Carpetas
-
-| Carpeta | Contenido esperado | Estado |
-|---|---|---|
-| `01_arquitectura_vps/` | Inventario VPS, docker ps/network/volume, diagrama arquitectura | Pendiente |
-| `02_modelado_archify/` | Exportaciones Archify, modelo relacional, diccionarios/schemas | Parcial local |
-| `03_autenticacion_roles/` | Login, JWT, 401/403, RBAC por rol | Pendiente runtime |
-| `04_crud_sql/` | CRUD PostgreSQL (usuarios, productos, pedidos, etc.) | Pendiente runtime |
-| `05_crud_nosql/` | CRUD MongoDB (addresses, reviews, tracking, logs) | Pendiente runtime |
-| `06_integracion_hibrida/` | Perfil/detalle híbrido, 202, reconciliación | Pendiente runtime |
-| `07_graphql/` | Queries/mutations GraphQL autorizadas/denegadas | Pendiente runtime |
-| `08_simulacion_masiva/` | Jobs, conteos, parámetros, duración | Pendiente runtime |
-| `09_auditoria/` | tb_logs/col_logs, request_id, denied/login fail | Pendiente runtime |
-| `10_swagger/` | Swagger UI, OpenAPI, Authorize, respuestas | Parcial local |
-| `11_despliegue/` | compose up, health, restart sin borrar vol?menes | Pendiente VPS |
-| `12_pruebas/` | Resultados de pruebas, capturas de ejecución | Local disponible |
-| `13_control_versiones/` | git status/log/branch/remotes/commits | Parcial local |
-
-## Evidencia local ya disponible
-- `tests/.artifacts/unit-results.json` (144/144 aprobadas, 0 fallidas, 3561 ms, 2026-12-07).
-- `docs/openapi.json` (contrato exportado).
-- `Backups/Base_Final_PostgreSQL.manifest.json` y artefactos SQL.
-
-## Convención de nombres
-`EV-<FASE>-<CASO>-<descripcion-corta>.<ext>` ejemplo: `EV-C-AU01-login-superadmin.png`.
+Las imágenes de `referencias/ejemplo-api/` se conservan como referencia visual del equipo.

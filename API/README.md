@@ -75,7 +75,7 @@
 
 Nuestro equipo construyó una **API híbrida E-Commerce** que integra datos relacionales y documentales para gestionar identidades, catálogo, pedidos, pagos, envíos, cancelaciones, devoluciones, reembolsos, reseñas, domicilios y seguimiento. La solución conserva la infraestructura de la Unidad 2 (PostgreSQL, MongoDB, pgAdmin, Mongo Express y GraphQL) y agrega servicios propios de la Unidad 3: API REST, migraciones reproducibles, auditoría correlacionada, simulación masiva y documentación técnica.
 
-La base oficial es `Backups/Base_Final.sql` (MySQL 8.0.44, 25 tablas, 231,425 registros originales). Se adapta a PostgreSQL 16 en una base dedicada `ecommerce_u3` sin modificar el respaldo original ni la base `ecommerce` de la Unidad 2. MongoDB conserva la base `db_test` y las colecciones/vistas de la Unidad 2.
+La base oficial es `Backups/Base_Final.sql` (MySQL 8.0.44, 25 tablas, 231,447 registros originales). Se adapta a PostgreSQL 16 en una base dedicada `ecommerce_u3` sin modificar el respaldo original ni la base `ecommerce` de la Unidad 2. MongoDB conserva `db_test` en la Unidad 2 y utiliza una copia independiente para la Unidad 3.
 
 ## 2. Planteamiento y justificación
 
@@ -87,7 +87,7 @@ Implementar, documentar y dejar verificable una API híbrida segura que cubra la
 
 ## 4. Objetivos específicos
 
-- **Adaptar** `Base_Final.sql` a PostgreSQL 16 preservando las 25 tablas originales, 231,425 registros, restricciones, Índices, vistas, triggers y procedimientos.
+- **Adaptar** `Base_Final.sql` a PostgreSQL 16 preservando las 25 tablas originales, 231,447 registros, restricciones, Índices, vistas, triggers y procedimientos.
 - **Implementar** una API REST modular en Node.js/Express con validación Zod, Sequelize y Mongoose/MongoDB.
 - **Aplicar** autenticación JWT HS256, 7 roles y control de propiedad sobre recursos.
 - **Exponer** CRUD SQL y NoSQL, vistas/consultas especializadas e integración híbrida con manejo de fallos parciales.
@@ -153,7 +153,7 @@ Artefactos: [Arquitectura Archify JSON](docs/archify/arquitectura-u3.json) — [
 
 - **25 tablas originales** preservadas del E-Commerce (usuarios, personas, catálogo, pedidos, pagos, envíos, cancelaciones, devoluciones, reembolsos, logs, etc.).
 - **3 tablas técnicas U3:** `tb_u3_schema_migrations`, `tb_u3_hybrid_operations`, `tb_u3_simulation_jobs`.
-- **231,425 registros originales** reportados en manifiesto de conversión; validación real en PG16 pendiente de ejecución en entorno con motor.
+- **231,447 registros originales** verificados tabla por tabla tras importar y restaurar el respaldo nativo en PostgreSQL 16.
 
 Documentación: [Adaptación Base_Final](docs/modelo-relacional/Adaptacion_Base_Final.md) · [Equivalencia SQL](docs/modelo-relacional/Equivalencia_Objetos_SQL.md) · [Backups README](Backups/README.md) · [Diccionario SQL](docs/diccionarios/Diccionario_SQL.md).
 
@@ -177,7 +177,7 @@ Documentación: [Schemas NoSQL](docs/schemas/Schemas_NoSQL.md) · [Diccionario N
 - **Perfil híbrido:** `GET /api/v1/users/{id}/profile` combina usuario SQL + domicilios Mongo.
 - **Detalle producto:** `GET /api/v1/products/{id}/detail` combina producto/categoría SQL + reseñas Mongo.
 - **Detalle pedido:** `GET /api/v1/orders/{id}/detail` combina pedido SQL + tracking Mongo.
-- **Escritura híbrida:** `POST /api/v1/orders` usa transacción SQL + outbox (`tb_u3_hybrid_operations`) + `Idempotency-Key`. Si falla MongoDB responde 202/PENDING y se reconcilia con `POST /api/v1/hybrid/operations/{requestId}/reconcile`.
+- **Escritura híbrida:** `POST /api/v1/orders` usa transacción SQL + outbox (`tb_u3_hybrid_operations`) + `Idempotency-Key`. Si falla MongoDB responde 202/PENDING y se reconcilia con `POST /api/v1/hybrid/operations/{id}/reconcile`.
 
 ## 11. Roles y privilegios
 
@@ -199,14 +199,14 @@ Detalle: [Matriz de roles y permisos](docs/matrices/Matriz_Roles_Permisos.md).
 
 ![Flujo JWT](assets/diagramas/flujo-jwt.svg)
 
-- Login: `POST /api/v1/auth/login` (bcrypt; migración controlada de hash legacy).
+- Login: `POST /api/v1/auth/login` (bcrypt en producción; transición de MD5 deshabilitada).
 - Claims: `sub`, `role`, `token_version`, `iat`, `exp`, `iss`, `aud`.
 - Errores seguros: 401/403/423 según caso; sin revelar secretos.
 - Control de propiedad en recursos de usuario/orden/producto.
 
 ## 13. Catálogo de endpoints REST
 
-Base local: `http://localhost:3000/api/v1` (VPS/HTTPS: pendiente de verificación real).
+Base en Compose: `http://127.0.0.1:3002/api/v1`. Base pública: `https://api240537.148-113-247-81.sslip.io/api/v1`.
 
 | Dominio | Endpoints (ejemplos) | Acceso |
 |---|---|---|
@@ -276,74 +276,50 @@ API/
 ├── tests/                        # unitarias/contrato/runtime/casos
 ```
 
+
 ## 19. Instalación y configuración
 
-```bash
-# desde API/
-npm install
-cp .env.example .env
-# Completar secretos/credenciales locales (no commitear .env)
-```
+Desde `API/`, instala Node.js 22, npm y Python 3.11 o posterior. Usa Docker Compose, PostgreSQL 16 y MongoDB 7 para la ejecución con motores.
 
-Requisitos: Node.js 20+, npm. Para ejecución real completa: Docker/Compose + PostgreSQL 16 + MongoDB 7 (o stack U3). 
+- Ubuntu: `bash scripts/instalacion/install_local.sh`.
+- Windows PowerShell: `& ./scripts/instalacion/install_local.ps1`.
+- Completa `.env` desde `.env.example` con secretos aleatorios e independientes. Usa credenciales de aplicación para REST y GraphQL. Documenta la administración de la base en un canal privado.
 
-## 20. Ejecución local y migraciones
+## 20. Conversión y verificación local
 
-```bash
-# Migraciones SQL (requiere PostgreSQL accesible)
-npm run db:migrate
-npm run db:migrate:status
+Coloca una copia autorizada del respaldo original en `Backups/Base_Final.sql` y comprueba su SHA-256. Se conserva fuera del índice Git, al igual que los dos SQL con datos generados.
 
-# Validadores/Índices/vistas Mongo (requiere Mongo accesible)
-npm run mongo:schema
-
-# API REST
-npm run api:dev
-
-# GraphQL
-npm run graphql:dev
-```
-
-## 21. Despliegue con Docker Compose
-
-Usar `docker-compose.u3.yml` en la red `natalia-nosql_nosql_net` (infra U2 existente). **No ejecutar `docker compose down -v`.**
-
-```bash
-# Ejemplo (VPS/host autorizado)
-docker compose -f docker-compose.u3.yml --env-file .env up -d --build
-docker compose -f docker-compose.u3.yml --profile tools run --rm u3-migrate
-docker compose -f docker-compose.u3.yml --profile tools run --rm u3-mongo-schema
-```
-
-Scripts de apoyo: [`scripts/despliegue/`](scripts/despliegue/), [`scripts/respaldos/`](scripts/respaldos/), [`scripts/verificacion/`](scripts/verificacion/).
-
-## 22. URLs y servicios
-
-| Servicio | URL local (referencia) | Estado |
-|---|---|---|
-| API REST | `http://localhost:3000` | Código listo; ejecución real depende de entorno |
-| Swagger UI | `http://localhost:3000/docs` | Contrato local disponible |
-| OpenAPI JSON | `http://localhost:3000/openapi.json` | Disponible en repo (`docs/openapi.json`) |
-| GraphQL | `http://localhost:4000/graphql` | Código listo; ejecución real depende de entorno |
-| Swagger/HTTPS VPS | `https://<dominio>/docs` | **Pendiente de despliegue/verificación real** |
-
-No se publican URLs remotas como verificadas porque no hubo ejecución remota en esta sesión.
-
-## 23. Pruebas y verificación
-
-| Métrica | Valor |
-|---|---|
-| Pruebas automatizadas (reporte usuario) | **144 aprobadas / 0 fallidas / 144 total** |
-| Evidencia | `tests/.artifacts/unit-results.json` (2026-12-07) |
-| Duración reportada | 3561 ms |
-| OpenAPI | 71 rutas / 52 schemas |
-
-Ejecución local de referencia:
-```bash
+```text
+python scripts/migracion/convert_mysql_dump.py --keep-full
+python -m unittest discover -s tests -p test_convert_mysql_dump.py -v
 npm test
 ```
 
-Estado de casos académicos PDF (53): ver [Matriz de casos de prueba](docs/matrices/Matriz_Casos_Prueba.md). Las 144 pruebas locales no sustituyen la verificación integral en motores reales/VPS.
+Si faltan los archivos privados, los controles históricos fallan y se deben ejecutar después de recuperar la copia. En PowerShell, `npm.cmd test` permite ejecutar las pruebas cuando la política de ejecución deshabilita `npm.ps1`.
+
+## 21. Despliegue con Docker Compose
+
+El proyecto comparte la red `natalia-nosql_nosql_net`. El puerto del host para PostgreSQL, REST y GraphQL es 55432, 3002 y 4001, respectivamente. Todos escuchan en loopback. Comprueba primero los respaldos de U2, los nombres de servicio y la existencia del volumen U3.
+
+En un volumen nuevo, ejecuta solo PostgreSQL, aplica las seis migraciones mediante el runner e importa el SQL de datos verificado una sola vez. Comprueba conteos, FK y secuencias mediante [verify_pg_history.sql](scripts/verificacion/verify_pg_history.sql). Aplica [los privilegios SQL](sql/roles/010_db_roles.sql) y crea logins separados para REST y GraphQL. Si el volumen ya existe, inspecciona antes de repetir cualquier carga.
+
+Restaura el archivo MongoDB en el espacio de nombres dedicado `db_test_u3` con `mongorestore` y aplica los scripts `01` a `04` y luego `00` con una cuenta administrativa temporal. Las cuentas permanentes y los flujos SQL–NoSQL operan sobre ese espacio U3. Consulta la [matriz de referencias](docs/matrices/Matriz_Referencias_SQL_NoSQL.md).
+
+Tras preparar las dos bases, inicia las aplicaciones con `bash scripts/despliegue/deploy_u3.sh` o `& ./scripts/despliegue/deploy_u3.ps1`. Si `/ready` falla, revisa primero los DNS internos y las credenciales específicas del servicio. El [virtual host](scripts/despliegue/nginx-u3.conf) se instala después de emitir el certificado con el webroot ACME. Usa `nginx -t` antes de recargar Nginx.
+
+## 22. URLs verificadas
+
+| Servicio | URL |
+|---|---|
+| Catálogo REST | [Productos](https://api240537.148-113-247-81.sslip.io/api/v1/products?limit=1) |
+| Swagger UI | [Documentación](https://api240537.148-113-247-81.sslip.io/docs) |
+| OpenAPI 3.0.3 | [Contrato](https://api240537.148-113-247-81.sslip.io/openapi.json) |
+| GraphQL | [Endpoint](https://api240537.148-113-247-81.sslip.io/graphql) |
+| Disponibilidad | [Health](https://api240537.148-113-247-81.sslip.io/health) y [Ready](https://api240537.148-113-247-81.sslip.io/ready) |
+
+## 23. Pruebas y verificación
+
+Consulta la [matriz de los casos académicos](docs/matrices/Matriz_Casos_Prueba.md), la [matriz de cumplimiento](docs/matrices/Matriz_Cumplimiento_U3.md) y [los registros de ejecución](evidencias/validacion-u3/). Los resultados unitarios y los resultados HTTP contra motores reales se registran por separado.
 
 ## 24. Evidencias
 
@@ -351,29 +327,12 @@ Estado de casos académicos PDF (53): ver [Matriz de casos de prueba](docs/matri
 - Guía de capturas pendientes: [evidencias/GUIA_CAPTURAS_PENDIENTES.md](evidencias/GUIA_CAPTURAS_PENDIENTES.md)
 - Carpetas 01–13 preparadas para arquitectura, modelado, auth, CRUD SQL/NoSQL, híbrido, GraphQL, simulación, auditoría, Swagger, despliegue, pruebas y control de versiones.
 
-## 25. Control de versiones
+## 25. Control de versiones y entrega
 
-- Rama: `Manual_VPS_API_Hibrida`
-- No se realiz? merge/push.
-- No se us? `git add .` global.
-- Regla de seguridad: no commitear `.env`, secretos, JWT, contraseñas, hashes ni respaldos sensibles.
-- `Backups/Base_Final.sql` es local/sensible y ya está en `.gitignore`; además aparece rastreado históricamente por Git y requiere retiro seguro del Índice (`git rm --cached`) con autorización/entorno adecuado, sin borrar el archivo local.
+La rama local es `Manual_VPS_API_Hibrida`. `Backups/Base_Final.sql` permanece ignorado y fuera del índice. Una revisión histórica todavía contiene ese respaldo. Las credenciales de pruebas, los secretos y los respaldos con datos se conservan en ubicaciones privadas.
 
-## 26. Estado actual
-
-| Componente | Estado |
-|---|---|
-| Migraciones/artefactos SQL | Implementado localmente; restauración real en PG16 pendiente |
-| API REST + OpenAPI/Swagger | Implementado; contrato disponible |
-| JWT/RBAC/roles | Implementado; pruebas runtime pendientes |
-| CRUD SQL/NoSQL + híbrido | Implementado; pruebas con motores reales pendientes |
-| GraphQL seguro | Implementado; prueba real/VPS pendiente |
-| Simulación/auditoría | Implementado; ejecución real pendiente |
-| Archify arquitectura | Exportada (HTML + recibos) |
-| Archify ERD final | Candidato JSON creado; exportación final pendiente de ajuste de layout |
-| Reporte PDF | Generado localmente; requiere actualización con evidencias remotas finales |
-| Despliegue VPS/HTTPS | Pendiente (requiere autorización y acceso) |
-
-## 27. Conclusiones
-
-Nuestro equipo dej? una base técnica y documental sólida para la Unidad 3: migraciones PostgreSQL derivadas de `Base_Final.sql`, API REST modular, GraphQL conservado con controles de seguridad, auditoría correlacionada, simulación masiva, contrato OpenAPI y documentación técnica. La validación integral final depende de ejecutar pruebas reales con PostgreSQL/MongoDB y del despliegue autorizado en VPS con evidencia HTTPS.
+- [Reporte académico PDF](Reporte_Unidad3_Equipo.pdf)
+- [Fuente editable del reporte](docs/reporte/Reporte_Unidad3_Equipo.html)
+- [Seguimiento reproducible](ESTADO_IMPLEMENTACION.md)
+- [Diccionario SQL](docs/diccionarios/Diccionario_SQL.md) y [Diccionario MongoDB](docs/diccionarios/Diccionario_NoSQL.md)
+- [Archify](docs/archify/README.md)

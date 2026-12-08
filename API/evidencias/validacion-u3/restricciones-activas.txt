@@ -1,0 +1,6 @@
+BEGIN
+NOTICE:  FK activa: update huerfano rechazado
+NOTICE:  CHECK activo: cantidad invalida rechazada
+NOTICE:  UNIQUE activo: SKU duplicado rechazado
+DO
+ROLLBACK

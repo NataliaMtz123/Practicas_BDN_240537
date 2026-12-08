@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "type": "erd",
+  "quality": "standard",
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "html_sha256": "2b2a7076c0e3cc782010377db627f7c2d656ee5d296bdb72608e20785287725b"
+}

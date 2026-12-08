@@ -1,0 +1,33 @@
+{
+  "orders": {
+    "orders": 6,
+    "matching_line_count": 0,
+    "matching_unit_count": 4,
+    "matching_subtotal": 4,
+    "matching_total": 6
+  },
+  "postSales": [
+    {
+      "transaction_type": "cancelaciones",
+      "lines": 2,
+      "inconsistent": 0
+    },
+    {
+      "transaction_type": "devoluciones",
+      "lines": 1,
+      "inconsistent": 0
+    }
+  ],
+  "detail": {
+    "without_items": [
+      2
+    ],
+    "subtotal_diff": [
+      4
+    ],
+    "unit_diff": [
+      4
+    ],
+    "both_match": 4
+  }
+}
