@@ -1,6 +1,5 @@
 "use strict";
 
-const fs = require("node:fs/promises");
 const path = require("node:path");
 const { randomUUID } = require("node:crypto");
 const { query } = require("../db/postgres");
@@ -8,6 +7,7 @@ const config = require("../config/env");
 const { getDb, isMongoReady } = require("../db/mongo");
 const { normalizeIp } = require("../utils/http");
 const { elapsedMs } = require("../middlewares/request-context");
+const { appendDurable } = require("./fallback");
 
 const FALLBACK_DIR = path.resolve(__dirname, "../../logs");
 const SQL_FALLBACK = path.join(FALLBACK_DIR, "audit-sql-fallback.jsonl");
@@ -52,16 +52,16 @@ function operationFor(req, override) {
 
 async function writeFallback(file, payload) {
   try {
-    await fs.mkdir(FALLBACK_DIR, { recursive: true });
-    await fs.appendFile(file, JSON.stringify(payload) + "\n", "utf8");
+    await appendDurable(FALLBACK_DIR, file, payload);
   } catch (error) {
-    console.error("Fallback de auditoría no disponible:", error.message);
+    console.error("Fallback de auditor?a no disponible:", error.code || "WRITE_FAILED");
   }
 }
 
 async function recordSqlEvent(event) {
   if (!config.audit.enabled) return;
   const payload = {
+    event_id: event.eventId || randomUUID(),
     table_name: event.resource || "api",
     operation: event.operation || "READ",
     db_users: "api",
@@ -87,17 +87,17 @@ async function recordSqlEvent(event) {
   try {
     await query(
       `INSERT INTO tb_logs (
-         table_name, operation, db_users, description, operation_status,
+         event_id, table_name, operation, db_users, description, operation_status,
          request_id, job_id, actor_id, actor_role, occurred_at, ip, engine,
          resource, record_id, method, endpoint, before_state, after_state,
          outcome, http_status, source, duration_ms
        ) VALUES (
-         :table_name, :operation, :db_users, :description, :operation_status,
+         CAST(:event_id AS uuid), :table_name, :operation, :db_users, :description, :operation_status,
          :request_id, :job_id, :actor_id, :actor_role, now(), :ip, :engine,
          :resource, :record_id, :method, :endpoint,
          CAST(:before_state AS jsonb), CAST(:after_state AS jsonb),
          :outcome, :http_status, :source, :duration_ms
-       )`,
+       ) ON CONFLICT (event_id) DO NOTHING`,
       {
         ...payload,
         operation_status: payload.outcome === "SUCCESS",
@@ -114,7 +114,7 @@ async function recordSqlEvent(event) {
 async function recordMongoEvent(event) {
   if (!config.audit.enabled) return;
   const doc = {
-    _id: randomUUID(),
+    _id: event.eventId || randomUUID(),
     timestamp: new Date(),
     source: "api",
     operation: event.operation || "Read",

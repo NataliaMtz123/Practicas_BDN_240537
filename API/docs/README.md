@@ -13,6 +13,8 @@ Este directorio concentra la documentación técnica de la Unidad 3. El resumen 
 | [`../ESTADO_IMPLEMENTACION.md`](../ESTADO_IMPLEMENTACION.md) | Avance vivo, bloqueos y pr?ximas acciones |
 | [`../Reporte_Unidad3_Equipo.pdf`](../Reporte_Unidad3_Equipo.pdf) | Reporte técnico académico (7 capítulos) |
 | [`openapi.json`](openapi.json) | Contrato OpenAPI 3.0.3 exportado (71 rutas, 52 schemas) |
+| [Gu?a oficial UTXJ (17 p?ginas)](referencias/Guia_Practica_Unidad_3_API_Hibrida_ECommerce_UTXJ.pdf) | Fuente primaria de fases A?J y criterios t?cnicos; sin ponderaci?n |
+| [?ndice de la gu?a](referencias/README.md) | P?gina y secci?n de cada fase; SHA-256 del PDF |
 
 ## Modelado y datos
 

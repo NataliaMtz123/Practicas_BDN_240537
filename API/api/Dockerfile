@@ -13,6 +13,7 @@ ENV NODE_ENV=production PORT=3000
 COPY --from=deps /app/node_modules ./node_modules
 COPY api/package*.json ./
 COPY api/src ./src
+COPY api/scripts ./scripts
 RUN mkdir -p logs && chown -R node:node /app
 USER node
 EXPOSE 3000

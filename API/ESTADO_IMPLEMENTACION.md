@@ -194,3 +194,18 @@ psql -X -v ON_ERROR_STOP=1 -d ecommerce_u3 -f scripts/verificacion/verify_pg_his
 - Pendiente cr?tico: exportar ERD Archify (`docs/archify/modelo-relacional-u3.json`) y completar exportaciones/recibos faltantes.
 - Riesgo sensible vigente: `API/Backups/Base_Final.sql` aparece rastreado por Git (`git ls-files` lo reporta); `.gitignore` ya lo excluye pero falta retiro seguro del ?ndice (`git rm --cached`) con autorizaci?n, sin borrar local ni reescribir historial.
 - No se ejecutaron pruebas reales de motores/VPS en esta sesi?n. Se mantiene evidencia local reportada por usuario: `npm test` 144/144 pass (`tests/.artifacts/unit-results.json`).
+
+
+## Continuaci?n de cierre ? gu?a oficial encontrada (2026-12-08T06:07-06:00)
+
+- **Fase 1 ? COMPLETADO Y VERIFICADO:** ra?z Git `C:/Users/natas/Documents/API Hibrida/Practicas_BDN_240537`, rama `Manual_VPS_API_Hibrida`, commits `a2716ad` y `23d2e36` presentes, ?rbol limpio al inicio y dos commits locales ahead of origin. No se hizo push, merge ni reescritura.
+- **Fase 2 ? COMPLETADO Y VERIFICADO:** localizada y le?da la gu?a oficial completa (17 p?ginas) desde Descargas; copia portable en `docs/referencias/Guia_Practica_Unidad_3_API_Hibrida_ECommerce_UTXJ.pdf`; SHA-256 `31540014a48764e845d0e4dee7494566e1b0f203ca7ebbd34292106c1e9097d9`. La gu?a establece que no es r?brica y que los nueve criterios de p. 17 no tienen puntaje.
+- Se reemplaz? la matriz de cumplimiento para citar fases/secciones y p?ginas A?J y reflejar l?mites reales de evidencias previas. La fuente y su ?ndice de secciones quedaron incorporados al proyecto.
+- Evidencia previa inspeccionada: conteos de referencias Mongo (no contiene inventario por documento), coherencia hist?rica de pedidos y cuatro operaciones auditadas. El replay duradero de JSONL sigue sin evidencia y permanece PENDIENTE.
+- No se volvi? a conectar al VPS; la clave temporal fue retirada en el cierre previo. El siguiente paso remoto requiere autenticaci?n SSH interactiva y confirmaci?n de huella antes del ingreso. No se tocaron servicios remotos.
+- Pendientes de seguridad del repositorio siguen BLOQUEADOS: origin fue reportado p?blico y el dump sensible contin?a en el historial; no publicar ni reescribir historial.
+- Dependencia temporal `pypdf` se instal? bajo `.u3-pdf-reader` para leer el PDF; quitar esa carpeta y el texto de extracci?n temporal antes de preparar commit.
+- **Siguiente paso concreto:** inspeccionar scripts de auditor?a y relaciones, obtener credencial SSH interactivamente para validaciones remotas, generar el cruce documental de 30 documentos sin revelar PII y completar las fases independientes restantes.
+
+- **Verificaci?n local despu?s de incorporar la gu?a ? COMPLETADO Y VERIFICADO (2026-12-08T06:16-06:00):** `npm.cmd test` finaliz? con 144 aprobadas, 0 fallidas; `python -m unittest discover -s tests -p test_convert_mysql_dump.py -v` finaliz? con 3 aprobadas. Estos resultados son locales y no sustituyen los 53 casos contra VPS/Swagger.
+- El ?ndice `docs/README.md` ahora enlaza la gu?a, y la nota del HTML del reporte ya no afirma que la gu?a faltaba. El PDF existente **no fue sustituido**: Chrome y Edge headless fallaron en este entorno por el proceso gr?fico/GPU restringido y no se valid? un PDF regenerado. Se requiere exportar el HTML corregido y verificar sus p?ginas antes de entrega.
