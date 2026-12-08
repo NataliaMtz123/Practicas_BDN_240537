@@ -106,22 +106,23 @@ function createSchema({ db, sql, audit, version = "1.0.0" }) {
   const reviews = db.collection("col_products_reviews");
   const addresses = db.collection("col_users_adress");
   const shipments = db.collection("col_shipment_tracking");
-  const active = { status: true };
+  const u3Documents = { source: { $in: ["api", "graphql", "simulation", "isolated_test"] } };
+  const active = { ...u3Documents, status: true };
 
   async function findReview(id) {
-    const document = await reviews.findOne({ $or: [{ _id: String(id) }, { review_id: String(id) }] });
+    const document = await reviews.findOne({ ...u3Documents, $or: [{ _id: String(id) }, { review_id: String(id) }] });
     if (!document) throw fail.notFound("Reseña no encontrada");
     return document;
   }
 
   async function findAddress(id) {
-    const document = await addresses.findOne({ $or: [{ _id: String(id) }, { address_id: String(id) }] });
+    const document = await addresses.findOne({ ...u3Documents, $or: [{ _id: String(id) }, { address_id: String(id) }] });
     if (!document) throw fail.notFound("Domicilio no encontrado");
     return document;
   }
 
   async function findShipment(id) {
-    const document = await shipments.findOne({ $or: [{ _id: String(id) }, { shipment_id: String(id) }] });
+    const document = await shipments.findOne({ ...u3Documents, $or: [{ _id: String(id) }, { shipment_id: String(id) }] });
     if (!document) throw fail.notFound("Seguimiento no encontrado");
     return document;
   }
@@ -169,6 +170,15 @@ function createSchema({ db, sql, audit, version = "1.0.0" }) {
       average_rating: { type: GraphQLFloat },
       total_reviews: { type: GraphQLInt },
       histogram: { type: GraphQLString, resolve: (value) => JSON.stringify(value.histogram || {}) }
+    }
+  });
+
+  const PublicReviewRatingType = new GraphQLObjectType({
+    name: "PublicReviewRating",
+    fields: {
+      product_id: { type: GraphQLInt },
+      rating: { type: GraphQLInt },
+      created_at: { type: GraphQLString, resolve: (value) => iso(value.creation_date) }
     }
   });
 
@@ -391,6 +401,27 @@ function createSchema({ db, sql, audit, version = "1.0.0" }) {
           });
         }
       },
+      publicReviewRatings: {
+        description: "Calificaciones de Unidad 3 consultadas en la vista pública de reseñas.",
+        type: new GraphQLList(PublicReviewRatingType),
+        args: {
+          productId: { type: new GraphQLNonNull(GraphQLInt) },
+          limit: { type: GraphQLInt, defaultValue: 20 }
+        },
+        resolve: async (_, { productId, limit }, context) => {
+          const id = positive(productId, "productId");
+          const max = limitValue(limit);
+          return audit.read(context, "vw_public_reviews", "Calificaciones de la vista pública", () =>
+            reviews.aggregate([
+              { $match: { ...active, product_id: id } },
+              { $sort: { creation_date: -1, _id: 1 } },
+              { $limit: max },
+              { $lookup: { from: "vw_public_reviews", localField: "_id", foreignField: "_id", as: "public_rating" } },
+              { $unwind: "$public_rating" },
+              { $replaceWith: "$public_rating" }
+            ], { maxTimeMS: 5000 }).toArray());
+        }
+      },
       reviewSummary: {
         description: "Promedio e histograma de reseñas activas de un producto.",
         type: ReviewSummaryType,
@@ -400,7 +431,7 @@ function createSchema({ db, sql, audit, version = "1.0.0" }) {
           await bestEffortActor(context);
           return audit.read(context, "col_products_reviews", `Resumen de reseñas del producto ${id}`, async () => {
             const rows = await reviews.aggregate([
-              { $match: { product_id: id, status: true } },
+              { $match: { ...active, product_id: id } },
               { $group: { _id: "$rating", count: { $sum: 1 } } }
             ], { maxTimeMS: 5000 }).toArray();
             const histogram = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
@@ -430,7 +461,7 @@ function createSchema({ db, sql, audit, version = "1.0.0" }) {
           async (actor) => {
             assertAddressReader(actor, positive(userId, "userId"));
             return audit.read(context, "col_users_adress", `Domicilios del usuario ${userId}`, () =>
-              addresses.find({ user_id: userId, status: true }, { projection: ADDRESS_PROJECTION })
+              addresses.find({ ...active, user_id: userId }, { projection: ADDRESS_PROJECTION })
                 .sort({ _id: 1 }).maxTimeMS(5000).toArray());
           }
         )
@@ -464,7 +495,7 @@ function createSchema({ db, sql, audit, version = "1.0.0" }) {
           async (actor) => {
             assertTrackingReader(actor);
             const max = limitValue(limit);
-            const filter = {};
+            const filter = { ...u3Documents };
             if (actor.role === "seller") filter.seller_user_id = actor.id;
             else if (sellerUserId) filter.seller_user_id = positive(sellerUserId, "sellerUserId");
             return audit.read(context, "col_shipment_tracking", "Consulta de seguimientos", () =>
@@ -491,7 +522,7 @@ function createSchema({ db, sql, audit, version = "1.0.0" }) {
               if (!buyer && !seller) throw fail.forbidden("El pedido pertenece a otro usuario");
             }
             const documents = await audit.read(context, "col_shipment_tracking", `Seguimientos del pedido ${id}`, () =>
-              shipments.find({ order_id: id }, { projection: TRACKING_PROJECTION })
+              shipments.find({ ...u3Documents, order_id: id }, { projection: TRACKING_PROJECTION })
                 .sort({ _id: 1 }).maxTimeMS(5000).toArray());
             return { order_id: id, total_shipments: documents.length, tracking: documents };
           }
@@ -504,6 +535,7 @@ function createSchema({ db, sql, audit, version = "1.0.0" }) {
           await bestEffortActor(context);
           return audit.read(context, "col_shipment_tracking", "Resumen de seguimientos por estado", async () => {
             const rows = await shipments.aggregate([
+              { $match: u3Documents },
               { $group: { _id: "$status", total: { $sum: 1 } } },
               { $sort: { _id: 1 } }
             ], { maxTimeMS: 5000 }).toArray();
@@ -544,7 +576,7 @@ function createSchema({ db, sql, audit, version = "1.0.0" }) {
           const product = await sql.product(productId);
           if (!product) throw fail.notFound("El producto no existe en el catálogo");
           if (!product.status) throw fail.badInput("El producto está inactivo");
-          const duplicate = await reviews.findOne({ product_id: productId, user_id: userId, status: true });
+          const duplicate = await reviews.findOne({ ...u3Documents, product_id: productId, user_id: userId, status: true });
           if (duplicate) throw fail.conflict("Ya existe una reseña activa de este usuario para el producto");
           const providerId = await sql.productProvider(productId);
           if (providerId && Number(providerId) === Number(userId)) {
@@ -563,6 +595,7 @@ function createSchema({ db, sql, audit, version = "1.0.0" }) {
             comment,
             verified_purchase: Boolean(verified),
             status: true,
+            source: "graphql",
             demo: false,
             creation_date: now,
             last_update: now
@@ -678,6 +711,7 @@ function createSchema({ db, sql, audit, version = "1.0.0" }) {
             postal_code: postalCode,
             country: "MX",
             status: true,
+            source: "graphql",
             demo: false,
             creation_date: now,
             last_update: now
@@ -796,7 +830,7 @@ function createSchema({ db, sql, audit, version = "1.0.0" }) {
           }
           if (input.packageNo !== undefined) {
             positive(input.packageNo, "packageNo");
-            const duplicate = await shipments.findOne({ order_id: orderId, package_no: input.packageNo });
+            const duplicate = await shipments.findOne({ ...u3Documents, order_id: orderId, package_no: input.packageNo });
             if (duplicate) throw fail.conflict("Ese número de paquete ya está registrado para el pedido");
           }
           const eventStatus = ORDER_STATUS_TO_EVENT[order.fulfillment_status] || "pending";
@@ -806,7 +840,6 @@ function createSchema({ db, sql, audit, version = "1.0.0" }) {
             _id: id,
             shipment_id: id,
             order_id: orderId,
-            seller_order_id: orderId,
             seller_user_id: sellerUserId,
             tracking_number: bounded(input.trackingNumber, "trackingNumber", 150),
             carrier: bounded(input.carrier, "carrier", 100),
@@ -821,6 +854,7 @@ function createSchema({ db, sql, audit, version = "1.0.0" }) {
               status: eventStatus,
               description: "Seguimiento creado desde GraphQL"
             }],
+            source: "graphql",
             demo: false,
             creation_date: now,
             last_update: now

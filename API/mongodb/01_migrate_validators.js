@@ -3,11 +3,11 @@
 // ----------------------------------------------------------------------------
 // NO elimina colecciones ni documentos. Usa collMod para ampliar los JSON
 // Schema de la Unidad 2 y permitir las escrituras de la API híbrida.
-// Ejecutar con mongosh contra db_test, después de respaldar la base.
+// Ejecutar con mongosh en la copia db_test_u3, después de verificar el respaldo.
 //
 //   mongosh "$MONGO_URI" --file API/mongodb/01_migrate_validators.js
 // ============================================================================
-const target = db.getSiblingDB(process.env.MONGO_DB || "db_test");
+const target = db.getSiblingDB(process.env.MONGO_DB || "db_test_u3");
 const id = { bsonType: "int", minimum: 1 };
 const nullableId = { bsonType: ["int", "null"] };
 const text = { bsonType: "string", minLength: 1 };
@@ -125,7 +125,7 @@ const requiredByCollection = {
     "product_sku", "rating", "comment", "verified_purchase", "status"
   ],
   col_shipment_tracking: [
-    "_id", "demo", "creation_date", "last_update", "shipment_id", "seller_order_id",
+    "_id", "demo", "creation_date", "last_update", "shipment_id",
     "seller_user_id", "tracking_number", "carrier", "order_status", "status", "events"
   ],
   col_logs: [
@@ -157,6 +157,18 @@ for (const [name, properties] of Object.entries(schemas)) {
       properties
     }
   };
+  if (name === "col_shipment_tracking") {
+    validator.$jsonSchema.anyOf = [
+      {
+        required: ["order_id", "source"],
+        properties: { source: { enum: ["api", "graphql", "simulation", "isolated_test"] } }
+      },
+      {
+        required: ["seller_order_id"],
+        properties: { source: { enum: ["etl"] } }
+      }
+    ];
+  }
   target.runCommand({
     collMod: name,
     validator,

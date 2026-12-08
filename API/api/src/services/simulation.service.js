@@ -4,7 +4,7 @@ const { randomUUID } = require("node:crypto");
 const bcrypt = require("bcryptjs");
 const config = require("../config/env");
 const { query, withContext } = require("../db/postgres");
-const { getDb, isMongoReady } = require("../db/mongo");
+const { getDb, isMongoReady, u3Documents } = require("../db/mongo");
 const { errors } = require("../utils/errors");
 const { pageParams, paged } = require("../utils/http");
 const { assertSuperadmin, assertOperations } = require("./access");
@@ -309,7 +309,7 @@ async function simulateOrders(count, random, run, context) {
                (key, user_id, total_products, total_cost, status_string, subtotal, shipping_cost,
                 fulfillment_status, idempotency_key, request_id, hybrid_status)
              VALUES (:key, :buyerId, 0, 0, 'Registered', 0, :shipping, 'Pending', :idempotency, :requestId, 'PENDING')
-             ON CONFLICT (idempotency_key) DO NOTHING
+             ON CONFLICT (idempotency_key) WHERE idempotency_key IS NOT NULL DO NOTHING
              RETURNING id`,
             {
               key,
@@ -381,6 +381,7 @@ async function simulateAddresses(count, random, run, context) {
       postal_code: String(intBetween(random, 10000, 99999)),
       country: "MX",
       status: true,
+      source: "simulation",
       demo: true,
       creation_date: now,
       last_update: now
@@ -421,6 +422,7 @@ async function simulateReviews(count, random, run, context) {
       comment: `Reseña sintética ${i} generada con semilla reproducible.`,
       verified_purchase: random() < 0.6,
       status: random() < 0.95,
+      source: "simulation",
       demo: true,
       creation_date: now,
       last_update: now
@@ -464,7 +466,6 @@ async function simulateTracking(count, random, run, context) {
       _id: randomUUID(),
       shipment_id: `SIM-SHIP-${run}-${i}`,
       order_id: Number(order.id),
-      seller_order_id: Number(order.id),
       seller_user_id: order.seller_id ?? null,
       tracking_number: `SIM-TRK-${run}-${i}`,
       carrier: pick(random, CARRIERS),
@@ -474,6 +475,7 @@ async function simulateTracking(count, random, run, context) {
       status,
       estimated_delivery: new Date(now.getTime() + 5 * 86400000),
       events,
+      source: "simulation",
       demo: true,
       creation_date: now,
       last_update: now
@@ -638,19 +640,19 @@ async function statistics(actor) {
     for (const name of ["col_users_adress", "col_products_reviews", "col_shipment_tracking", "col_logs"]) {
       nosql.collections[name] = await db.collection(name).countDocuments();
     }
-    const userIds = await db.collection("col_users_adress").distinct("user_id");
-    const reviewUserIds = await db.collection("col_products_reviews").distinct("user_id");
-    const productIds = await db.collection("col_products_reviews").distinct("product_id");
-    const orderIds = await db.collection("col_shipment_tracking").distinct("order_id");
+    const userIds = await db.collection("col_users_adress").distinct("user_id", u3Documents);
+    const reviewUserIds = await db.collection("col_products_reviews").distinct("user_id", u3Documents);
+    const productIds = await db.collection("col_products_reviews").distinct("product_id", u3Documents);
+    const orderIds = await db.collection("col_shipment_tracking").distinct("order_id", u3Documents);
     const allUserIds = [...new Set([...userIds, ...reviewUserIds])].filter(Boolean);
     const validUsers = allUserIds.length
-      ? await query("SELECT id FROM tb_users WHERE id = ANY(:ids::int[])", { ids: allUserIds })
+      ? await query("SELECT id FROM tb_users WHERE id IN (:ids)", { ids: allUserIds })
       : [];
     const validProducts = productIds.length
-      ? await query("SELECT id FROM tb_products WHERE id = ANY(:ids::int[])", { ids: productIds })
+      ? await query("SELECT id FROM tb_products WHERE id IN (:ids)", { ids: productIds })
       : [];
     const validOrders = orderIds.length
-      ? await query("SELECT id FROM tb_orders WHERE id = ANY(:ids::int[])", { ids: orderIds })
+      ? await query("SELECT id FROM tb_orders WHERE id IN (:ids)", { ids: orderIds })
       : [];
     const validUserSet = new Set(validUsers.map((row) => Number(row.id)));
     const validProductSet = new Set(validProducts.map((row) => Number(row.id)));

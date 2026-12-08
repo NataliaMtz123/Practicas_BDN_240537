@@ -1,7 +1,7 @@
 "use strict";
 
 const { randomUUID } = require("node:crypto");
-const { getDb, isMongoReady } = require("../../db/mongo");
+const { getDb, isMongoReady, u3Documents } = require("../../db/mongo");
 const { errors } = require("../../utils/errors");
 const { pageParams, paged } = require("../../utils/http");
 const { isElevated, isOperations } = require("../access");
@@ -69,7 +69,7 @@ async function list(orderId, queryParams, actor) {
   assertMongo();
   const { page, limit } = pageParams(queryParams, 100);
   const offset = (page - 1) * limit;
-  const filter = { order_id: Number(orderId) };
+  const filter = { ...u3Documents, order_id: Number(orderId) };
   if (queryParams.status) filter.status = queryParams.status;
   const col = collection();
   const [rows, total] = await Promise.all([
@@ -83,7 +83,7 @@ async function getById(orderId, id, actor) {
   const order = await loadOrder(orderId);
   await ordersService.assertOrderAccess(actor, order);
   assertMongo();
-  const doc = await collection().findOne({ order_id: Number(orderId), $or: [{ _id: id }, { shipment_id: id }] });
+  const doc = await collection().findOne({ ...u3Documents, order_id: Number(orderId), $or: [{ _id: id }, { shipment_id: id }] });
   if (!doc) throw errors.notFound("Seguimiento no encontrado");
   return doc;
 }
@@ -93,7 +93,7 @@ async function create(orderId, data, actor, context) {
   await assertWrite(actor, order);
   assertMongo();
 
-  const existing = await collection().findOne({ order_id: Number(orderId), status: { $ne: "canceled" } });
+  const existing = await collection().findOne({ ...u3Documents, order_id: Number(orderId), status: { $ne: "canceled" } });
   if (existing) throw errors.conflict("El pedido ya tiene un seguimiento activo", { tracking_document_id: existing._id });
 
   const items = await ordersService.itemsOf(orderId);
@@ -109,7 +109,6 @@ async function create(orderId, data, actor, context) {
     _id: randomUUID(),
     shipment_id: data.shipment_id || `SHIP-${orderId}-${randomUUID().slice(0, 8)}`,
     order_id: Number(orderId),
-    seller_order_id: orderId,
     seller_user_id: sellerUserId,
     tracking_number: data.tracking_number,
     carrier: data.carrier,
@@ -119,6 +118,7 @@ async function create(orderId, data, actor, context) {
     status: data.status || "pending",
     estimated_delivery: data.estimated_delivery || null,
     events: validateEvents(events),
+    source: "api",
     demo: false,
     creation_date: now,
     last_update: now
@@ -142,7 +142,7 @@ async function update(orderId, id, data, actor, context) {
   const order = await loadOrder(orderId);
   await assertWrite(actor, order);
   assertMongo();
-  const current = await collection().findOne({ order_id: Number(orderId), $or: [{ _id: id }, { shipment_id: id }] });
+  const current = await collection().findOne({ ...u3Documents, order_id: Number(orderId), $or: [{ _id: id }, { shipment_id: id }] });
   if (!current) throw errors.notFound("Seguimiento no encontrado");
 
   const changes = { last_update: new Date() };
@@ -197,7 +197,7 @@ async function remove(orderId, id, actor, context) {
   if (!isElevated(actor)) throw errors.forbidden("Solo administración puede eliminar un seguimiento");
   const order = await loadOrder(orderId);
   assertMongo();
-  const current = await collection().findOne({ order_id: Number(orderId), $or: [{ _id: id }, { shipment_id: id }] });
+  const current = await collection().findOne({ ...u3Documents, order_id: Number(orderId), $or: [{ _id: id }, { shipment_id: id }] });
   if (!current) throw errors.notFound("Seguimiento no encontrado");
   await collection().deleteOne({ _id: current._id });
   await audit.recordMongoEvent({
@@ -213,7 +213,7 @@ async function byOrder(orderId, actor, { limit = 20 } = {}) {
   await ordersService.assertOrderAccess(actor, order);
   if (!isMongoReady()) return { data: [], unavailable: true };
   const rows = await collection()
-    .find({ order_id: Number(orderId) })
+    .find({ ...u3Documents, order_id: Number(orderId) })
     .sort({ creation_date: -1 })
     .limit(limit)
     .toArray();

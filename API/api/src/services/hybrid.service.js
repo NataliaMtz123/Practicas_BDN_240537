@@ -14,8 +14,8 @@ const trackingService = require("./mongo/tracking.service");
 // Referencias huérfanas: si un documento NoSQL apunta a un pedido o usuario
 // que ya no existe en PostgreSQL, la lectura híbrida lo reporta como no
 // disponible en lugar de romper la respuesta completa.
-function mongoFailure(error) {
-  return { unavailable: true, error: error.message };
+function mongoFailure() {
+  return { unavailable: true, error: "No se pudo consultar MongoDB" };
 }
 
 async function profile(userId, actor) {
@@ -144,7 +144,7 @@ async function reconcile(id, actor, context) {
         WHERE id = :id`,
       { id }
     );
-    return { id, status: "SYNCED", document_id: result.documentó._id, created: result.created };
+    return { id, status: "SYNCED", document_id: result.document._id, created: result.created };
   } catch (error) {
     await query(
       `UPDATE tb_u3_hybrid_operations
@@ -152,7 +152,7 @@ async function reconcile(id, actor, context) {
         WHERE id = :id`,
       { id, error: String(error.message).slice(0, 1000) }
     );
-    throw errors.unavailable(`No se pudo reconciliar la operación: ${error.message}`);
+    throw errors.unavailable("No se pudo reconciliar la operación");
   }
 }
 

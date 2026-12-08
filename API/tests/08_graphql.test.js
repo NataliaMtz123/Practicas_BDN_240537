@@ -64,7 +64,7 @@ function fakeCollection(documents = []) {
     state,
     find: (filter) => chain(documents.filter((document) => matches(document, filter))),
     findOne: async (filter) => documents.find((document) => matches(document, filter)) || null,
-    countDocuments: async () => documents.length,
+    countDocuments: async (filter) => documents.filter((document) => matches(document, filter)).length,
     aggregate: () => ({ toArray: async () => [] }),
     insertOne: async (document) => { state.inserted.push(document); documents.push(document); return { insertedId: document._id }; },
     updateOne: async (filter, update) => {
@@ -82,8 +82,11 @@ function fakeCollection(documents = []) {
 
 function matches(document, filter) {
   if (!filter || typeof filter !== "object") return true;
-  if (Array.isArray(filter.$or)) return filter.$or.some((clause) => matches(document, clause));
-  return Object.entries(filter).every(([key, value]) => document[key] === value);
+  return Object.entries(filter).every(([key, value]) => {
+    if (key === "$or") return value.some((clause) => matches(document, clause));
+    if (Array.isArray(value?.$in)) return value.$in.includes(document[key]);
+    return document[key] === value;
+  });
 }
 
 function fakeDb({ reviews = [], addresses = [], shipments = [] } = {}) {
@@ -259,7 +262,7 @@ module.exports = {
     "GQL-02 un vendedor no actualiza el seguimiento de otro vendedor": async () => {
       const shipments = [{
         _id: "ship-1", shipment_id: "ship-1", order_id: 1, seller_user_id: 11,
-        carrier: "Paquetería", tracking_number: "TRK-1", status: "pending",
+        carrier: "Paquetería", tracking_number: "TRK-1", status: "pending", source: "api",
         events: [{ sequence_no: 1, status: "pending" }]
       }];
       const { db } = build({ db: fakeDb({ shipments }) });
@@ -274,7 +277,7 @@ module.exports = {
     "GQL-02 appendTrackingEvent valida el estado antes de escribir": async () => {
       const shipments = [{
         _id: "ship-2", shipment_id: "ship-2", order_id: 1, seller_user_id: 10,
-        carrier: "Paquetería", tracking_number: "TRK-2", status: "pending",
+        carrier: "Paquetería", tracking_number: "TRK-2", status: "pending", source: "api",
         events: [{ sequence_no: 1, status: "pending" }]
       }];
       const db = fakeDb({ shipments });
@@ -311,8 +314,9 @@ module.exports = {
     "GQL-01 reviewsPaginated calcula páginas sobre las reseñas activas": async () => {
       const reviews = Array.from({ length: 3 }, (_, index) => ({
         _id: `r-${index}`, review_id: `R-${index}`, product_id: 1, user_id: 20 + index,
-        rating: 5, comment: "ok", status: true, creation_date: new Date("2026-01-01T00:00:00Z")
+        rating: 5, comment: "ok", status: true, source: "api", creation_date: new Date("2026-01-01T00:00:00Z")
       }));
+      reviews.push({ _id: "legacy", product_id: 1, status: true });
       const { schema } = build({ db: fakeDb({ reviews }) });
       const result = await run(schema, `{ reviewsPaginated(page: 1, limit: 2) {
         total page limit totalPages hasNextPage hasPreviousPage items { id rating }
@@ -387,7 +391,7 @@ module.exports = {
       const db = fakeDb({
         addresses: [{ _id: "a1", address_id: "a1", user_id: 20, street: "X", status: true }],
         shipments: [{ _id: "s1", shipment_id: "s1", order_id: 99, seller_order_id: 1, seller_user_id: 10, status: "pending" }],
-        reviews: [{ _id: "r1", review_id: "r1", product_id: 1, user_id: 20, rating: 5, comment: "ok", status: true }]
+        reviews: [{ _id: "r1", review_id: "r1", product_id: 1, user_id: 20, rating: 5, comment: "ok", status: true, source: "api" }]
       });
       const audit = fakeAudit();
       const { schema } = build({ db, audit, sql: fakeSql({ available: () => false }) });

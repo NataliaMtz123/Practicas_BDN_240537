@@ -119,9 +119,9 @@ async function create(data, actor, context) {
   }
 }
 
-async function update(id, data, actor, context) {
+async function update(id, data, actor, context, { ownProfile = false } = {}) {
   const current = await getById(id, actor);
-  assertMayManage(actor, current.role, data.role || current.role);
+  if (!ownProfile) assertMayManage(actor, current.role, data.role || current.role);
   if (data.role && !ADMIN_ROLES.includes(actor.role)) throw errors.forbidden("Solo un administrador cambia roles");
 
   const userSets = [];
@@ -223,4 +223,9 @@ async function stats(id) {
   return rows[0];
 }
 
-module.exports = { list, getById, create, update, deactivate, stats, assertMayManage };
+function updateOwnProfile(actor, data, context) {
+  const { nickname, given_names, family_names, phone, country_code } = data;
+  return update(actor.id, { nickname, given_names, family_names, phone, country_code }, actor, context, { ownProfile: true });
+}
+
+module.exports = { list, getById, create, update, updateOwnProfile, deactivate, stats, assertMayManage };

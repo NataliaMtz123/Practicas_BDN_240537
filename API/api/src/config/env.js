@@ -45,6 +45,7 @@ const config = Object.freeze({
     audience: process.env.JWT_AUDIENCE || "ecommerce-u3-api"
   },
   bcryptRounds: integer("BCRYPT_ROUNDS", 12),
+  allowLegacyPasswordLogin: nodeEnv !== "production" && process.env.ALLOW_LEGACY_PASSWORD_LOGIN === "true",
   trustProxy: process.env.TRUST_PROXY || "1",
   corsOrigin: process.env.CORS_ORIGIN || "*",
   rateLimit: {

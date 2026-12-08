@@ -11,7 +11,8 @@ const password = z.string()
   .regex(/[a-z]/, "Debe incluir minúscula")
   .regex(/[A-Z]/, "Debe incluir mayúscula")
   .regex(/[0-9]/, "Debe incluir número")
-  .regex(/[^A-Za-z0-9]/, "Debe incluir símbolo");
+  .regex(/[^A-Za-z0-9]/, "Debe incluir símbolo")
+  .refine((value) => Buffer.byteLength(value, "utf8") <= 72, "La contraseña no puede exceder 72 bytes");
 const role = z.enum(Object.values(ROLES));
 const authenticatedRole = z.enum(Object.values(ROLES).filter((r) => r !== ROLES.NOT_REGISTERED));
 const id = z.coerce.number().int().positive();
@@ -54,6 +55,10 @@ const userUpdateSchema = z.object({
 const changePasswordSchema = z.object({
   current_password: z.string().min(1).max(200),
   new_password: password
+}).strict();
+
+const ownProfileSchema = userUpdateSchema.pick({
+  nickname: true, given_names: true, family_names: true, phone: true, country_code: true
 }).strict();
 
 const productCreateSchema = z.object({
@@ -347,6 +352,7 @@ module.exports = {
   registerSchema,
   userAdminCreateSchema,
   userUpdateSchema,
+  ownProfileSchema,
   changePasswordSchema,
   productCreateSchema,
   productUpdateSchema,

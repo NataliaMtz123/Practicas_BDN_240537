@@ -181,7 +181,11 @@ module.exports = {
 
     "el JSON exportado en docs/openapi.json coincide con el módulo": () => {
       const exported = readJson("docs/openapi.json");
-      assert.deepEqual(exported, JSON.parse(JSON.stringify(openapi)));
+      const expected = JSON.parse(JSON.stringify(openapi));
+      assert.equal(expected.servers[0].description, exported.servers[0].description);
+      assert.equal(new URL(exported.servers[0].url).protocol, "https:");
+      expected.servers[0].url = exported.servers[0].url;
+      assert.deepEqual(exported, expected);
       assert.equal(Object.keys(exported.paths).length, 71);
       assert.equal(Object.keys(exported.components.schemas).length, 52);
     },

@@ -29,7 +29,9 @@ GRANT CONNECT ON DATABASE ecommerce_u3 TO u3_api_rw, u3_api_ro, u3_auditor, u3_g
 GRANT USAGE ON SCHEMA public TO u3_api_rw, u3_api_ro, u3_auditor, u3_graphql;
 
 -- Lectura general para los servicios.
-GRANT SELECT ON ALL TABLES IN SCHEMA public TO u3_api_ro, u3_auditor, u3_graphql;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO u3_api_ro;
+REVOKE SELECT ON ALL TABLES IN SCHEMA public FROM u3_auditor, u3_graphql;
+GRANT SELECT ON public.tb_logs TO u3_auditor;
 
 -- Escritura de negocio para la API.
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO u3_api_rw;
@@ -37,19 +39,28 @@ GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO u3_api_rw;
 
 -- La auditoría es de solo lectura desde la API: no se permite alterarla.
 REVOKE INSERT, UPDATE, DELETE ON tb_logs FROM u3_api_rw;
-REVOKE UPDATE, DELETE ON tb_u3_schema_migrations FROM u3_api_rw;
+REVOKE INSERT, UPDATE, DELETE ON tb_u3_schema_migrations FROM u3_api_rw;
+GRANT INSERT (
+  table_name, operation, db_users, description, operation_status, request_id,
+  job_id, actor_id, actor_role, occurred_at, ip, engine, resource, record_id,
+  method, endpoint, before_state, after_state, outcome, http_status, source, duration_ms
+) ON public.tb_logs TO u3_api_rw;
+ALTER FUNCTION public.u3_fn_audit() SECURITY DEFINER;
+ALTER FUNCTION public.u3_fn_audit() SET search_path TO pg_catalog, public, pg_temp;
+REVOKE EXECUTE ON FUNCTION public.u3_fn_audit() FROM PUBLIC;
 
 -- GraphQL conserva lectura y escritura limitada a las colecciones NoSQL; el
 -- acceso SQL se restringe a validación de referencias.
-GRANT SELECT ON tb_users, tb_products, tb_orders, tb_shipments TO u3_graphql;
+GRANT SELECT (id, email, nickname, role, status, token_version) ON public.tb_users TO u3_graphql;
+GRANT SELECT (id, sku, name, status) ON public.tb_products TO u3_graphql;
+GRANT SELECT (id, user_id, status, status_string, fulfillment_status) ON public.tb_orders TO u3_graphql;
+GRANT SELECT (buyer_order_id, product_id, provider_id) ON public.tbd_order_items TO u3_graphql;
+GRANT SELECT (user_id, product_id, status, type_ownership) ON public.tbd_products_users_providers TO u3_graphql;
 
 -- Objetos creados en el futuro heredan los privilegios de lectura/escritura.
-ALTER DEFAULT PRIVILEGES IN SCHEMA public
-  GRANT SELECT ON TABLES TO u3_api_ro, u3_auditor;
-ALTER DEFAULT PRIVILEGES IN SCHEMA public
-  GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO u3_api_rw;
-ALTER DEFAULT PRIVILEGES IN SCHEMA public
-  GRANT USAGE, SELECT ON SEQUENCES TO u3_api_rw;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE SELECT ON TABLES FROM u3_auditor;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE SELECT, INSERT, UPDATE, DELETE ON TABLES FROM u3_api_rw;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public REVOKE USAGE, SELECT ON SEQUENCES FROM u3_api_rw;
 
 COMMENT ON ROLE u3_api_rw IS
   'Cuenta técnica de la API REST: CRUD de negocio, sin modificar tb_logs.';

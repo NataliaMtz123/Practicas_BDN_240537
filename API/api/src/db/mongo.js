@@ -6,6 +6,8 @@ const config = require("../config/env");
 mongoose.set("strictQuery", true);
 mongoose.set("bufferCommands", false);
 
+const u3Documents = Object.freeze({ source: { $in: ["api", "graphql", "simulation", "isolated_test"] } });
+
 let lastError = null;
 
 async function connectMongo() {
@@ -15,7 +17,9 @@ async function connectMongo() {
       dbName: config.mongoDb,
       serverSelectionTimeoutMS: 5000,
       connectTimeoutMS: 5000,
-      maxPoolSize: 10
+      maxPoolSize: 10,
+      autoCreate: !config.isProduction,
+      autoIndex: !config.isProduction
     });
     lastError = null;
     return mongoose.connection;
@@ -54,6 +58,7 @@ module.exports = {
   connectMongo,
   isMongoReady,
   getDb,
+  u3Documents,
   testMongo,
   closeMongo,
   getLastError: () => lastError

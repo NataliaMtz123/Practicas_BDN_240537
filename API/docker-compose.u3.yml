@@ -6,8 +6,7 @@
 #   - agrega un PostgreSQL dedicado y los servicios REST/GraphQL de la U3.
 #
 # Uso previsto (desde API/):
-#   docker compose -f docker-compose.u3.yml --env-file .env up -d --build
-#   docker compose -f docker-compose.u3.yml --profile tools run --rm u3-migrate
+# Iniciar con scripts/despliegue/deploy_u3.sh tras preparar ambas bases.
 #
 # Nunca ejecutar `docker compose down -v`: eliminaría volúmenes de la Unidad 2.
 # ============================================================================
@@ -40,17 +39,23 @@ services:
       context: .
       dockerfile: api/Dockerfile
     restart: unless-stopped
-    env_file:
-      - .env
     environment:
       NODE_ENV: production
       PORT: "3000"
+      API_PUBLIC_URL: ${API_PUBLIC_URL:-http://127.0.0.1:3002}
+      API_BASE_PATH: ${API_BASE_PATH:-/api/v1}
       DATABASE_URL: postgres://${U3_DB_USER:-u3_api}:${U3_DB_PASSWORD:?Defina U3_DB_PASSWORD}@u3-postgres:5432/${U3_POSTGRES_DB:-ecommerce_u3}
       MONGO_URI: ${MONGO_URI:?Defina MONGO_URI}
-      MONGO_DB: ${MONGO_DB:-db_test}
+      MONGO_DB: ${MONGO_DB:-db_test_u3}
       JWT_SECRET: ${JWT_SECRET:?Defina JWT_SECRET}
       JWT_ISSUER: ${JWT_ISSUER:-ecommerce-u3-utxj}
       JWT_AUDIENCE: ${JWT_AUDIENCE:-ecommerce-u3-api}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-8h}
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+      AUDIT_ENABLED: ${AUDIT_ENABLED:-true}
+    volumes:
+      - u3_audit_fallback:/app/logs
     depends_on:
       u3-postgres:
         condition: service_healthy
@@ -59,7 +64,7 @@ services:
     ports:
       - "127.0.0.1:3002:3000"
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 30s
       timeout: 5s
       retries: 5
@@ -70,14 +75,12 @@ services:
       context: .
       dockerfile: graphql/Dockerfile
     restart: unless-stopped
-    env_file:
-      - .env
     environment:
       NODE_ENV: production
       GRAPHQL_PORT: "4000"
       GRAPHQL_MONGO_URI: ${GRAPHQL_MONGO_URI:?Defina GRAPHQL_MONGO_URI}
-      MONGO_DB: ${MONGO_DB:-db_test}
-      DATABASE_URL: postgres://${U3_DB_USER:-u3_api}:${U3_DB_PASSWORD:?Defina U3_DB_PASSWORD}@u3-postgres:5432/${U3_POSTGRES_DB:-ecommerce_u3}
+      MONGO_DB: ${MONGO_DB:-db_test_u3}
+      DATABASE_URL: postgres://${U3_GRAPHQL_DB_USER:-u3_graphql_login}:${U3_GRAPHQL_DB_PASSWORD:?Defina U3_GRAPHQL_DB_PASSWORD}@u3-postgres:5432/${U3_POSTGRES_DB:-ecommerce_u3}
       GRAPHQL_JWT_SECRET: ${JWT_SECRET:?Defina JWT_SECRET}
       GRAPHQL_JWT_ISSUER: ${JWT_ISSUER:-ecommerce-u3-utxj}
       GRAPHQL_JWT_AUDIENCE: ${JWT_AUDIENCE:-ecommerce-u3-api}
@@ -100,9 +103,10 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.migrations
-    env_file:
-      - .env
     environment:
+      NODE_ENV: production
+      SEED_DEMO_PASSWORD: ${SEED_DEMO_PASSWORD:-}
+      ALLOW_DEMO_SEED: ${ALLOW_DEMO_SEED:-false}
       DATABASE_URL: postgres://${U3_POSTGRES_ADMIN_USER:-postgres}:${U3_POSTGRES_ADMIN_PASSWORD:?Defina U3_POSTGRES_ADMIN_PASSWORD}@u3-postgres:5432/${U3_POSTGRES_DB:-ecommerce_u3}
     depends_on:
       u3-postgres:
@@ -115,8 +119,8 @@ services:
     profiles: ["tools"]
     image: mongo:7.0
     environment:
-      MONGO_DB: ${MONGO_DB:-db_test}
-      U3_MONGO_ADMIN_URI: ${U3_MONGO_ADMIN_URI:?Defina U3_MONGO_ADMIN_URI}
+      MONGO_DB: ${MONGO_DB:-db_test_u3}
+      U3_MONGO_ADMIN_URI: ${U3_MONGO_ADMIN_URI:-}
     volumes:
       - ./mongodb:/scripts:ro
     networks:
@@ -125,6 +129,7 @@ services:
       - sh
       - -c
       - |
+        test -n "$$U3_MONGO_ADMIN_URI" &&
         mongosh "$$U3_MONGO_ADMIN_URI" --file /scripts/01_migrate_validators.js &&
         mongosh "$$U3_MONGO_ADMIN_URI" --file /scripts/02_indexes.js &&
         mongosh "$$U3_MONGO_ADMIN_URI" --file /scripts/03_views.js &&
@@ -133,6 +138,7 @@ services:
 volumes:
   u3_postgres_data:
     name: ecommerce-u3_postgres_data
+  u3_audit_fallback:
 
 networks:
   nosql_net:

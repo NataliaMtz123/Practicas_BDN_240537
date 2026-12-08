@@ -118,7 +118,7 @@ module.exports = {
       assert.match(text, /provider_id/);
       assert.match(text, /unit_price/);
       assert.match(text, /UPDATE tb_products SET current_stock = current_stock - :quantity/);
-      assert.match(text, /ON CONFLICT \(idempotency_key\) DO NOTHING/);
+      assert.match(text, /ON CONFLICT \(idempotency_key\) WHERE idempotency_key IS NOT NULL DO NOTHING/);
       assert.match(text, /sim-order:/);
     },
 

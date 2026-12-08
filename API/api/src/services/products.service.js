@@ -21,7 +21,7 @@ async function categoriesOf(productId) {
 
 async function providersOf(productId) {
   return query(
-    `SELECT pup.user_id, u.nickname, u.email, pup.type_ownership, pup.status, pup.avalaible_date
+    `SELECT pup.user_id, u.nickname, pup.type_ownership, pup.status, pup.avalaible_date
        FROM tbd_products_users_providers pup
        JOIN tb_users u ON u.id = pup.user_id
       WHERE pup.product_id = :productId
@@ -78,7 +78,7 @@ async function create(data, actor, context) {
     async (transaction) => {
       if (categoryIds.length) {
         const found = await query(
-          "SELECT id FROM tbc_categories WHERE id = ANY(:ids::int[]) AND status = true",
+          "SELECT id FROM tbc_categories WHERE id IN (:ids) AND status = true",
           { ids: categoryIds },
           transaction
         );
@@ -96,7 +96,7 @@ async function create(data, actor, context) {
           description: data.description ?? null,
           price: data.current_price,
           stock: data.current_stock,
-          status: data.status
+          status: data.status ?? null
         },
         transaction
       );
@@ -158,7 +158,7 @@ async function update(id, data, actor, context) {
         const categoryIds = [...new Set(data.category_ids)];
         if (categoryIds.length) {
           const found = await query(
-            "SELECT id FROM tbc_categories WHERE id = ANY(:ids::int[]) AND status = true",
+            "SELECT id FROM tbc_categories WHERE id IN (:ids) AND status = true",
             { ids: categoryIds },
             transaction
           );

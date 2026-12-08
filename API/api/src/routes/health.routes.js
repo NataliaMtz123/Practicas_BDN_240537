@@ -28,19 +28,19 @@ router.get("/ready", asyncHandler(async (req, res) => {
     checks.postgresql = { status: "up", database: info.database };
   } catch (error) {
     ready = false;
-    checks.postgresql = { status: "down", error: error.message };
+    checks.postgresql = { status: "down", error: "PostgreSQL no disponible" };
   }
   if (isMongoReady()) {
     try {
       const info = await testMongo();
       checks.mongodb = { status: "up", database: info.database };
     } catch (error) {
-      checks.mongodb = { status: "degraded", error: error.message };
+      checks.mongodb = { status: "degraded", error: "MongoDB no disponible" };
     }
   } else {
     checks.mongodb = { status: "degraded", error: "MongoDB no conectado; las rutas SQL siguen disponibles" };
   }
-  res.status(ready ? 200 : 503).json({
+  res.status(ready && checks.mongodb.status === "up" ? 200 : 503).json({
     status: ready ? (checks.mongodb.status === "up" ? "ready" : "degraded") : "not_ready",
     checks,
     timestamp: new Date().toISOString()

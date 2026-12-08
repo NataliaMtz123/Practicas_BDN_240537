@@ -1,7 +1,7 @@
 {
   "source": "Base_Final.sql",
-  "source_sha256": "4c868b81a057639c81f34170dbd13b7a51debda51603014edb78ada2801bbdf7",
-  "source_bytes": 39989536,
+  "source_sha256": "6698d3c19346d3e117e17aae81978afbdf2da2c1d1da786ff5a1dd9132ceb73d",
+  "source_bytes": 40373106,
   "converted_at": "generado por convert_mysql_dump.py",
   "tables": {
     "tb_users": 10233,
@@ -18,7 +18,7 @@
     "tb_orders": 6,
     "tb_carts": 5,
     "tbd_cart_items": 22,
-    "tbd_order_items": 0,
+    "tbd_order_items": 22,
     "tb_shipments": 5,
     "tb_order_cancellations": 2,
     "tbd_cancellation_items": 2,
@@ -30,5 +30,5 @@
     "tbd_user_payment_methods": 5,
     "tb_logs": 159886
   },
-  "total_rows": 231425
+  "total_rows": 231447
 }

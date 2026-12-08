@@ -57,7 +57,7 @@ const handler = createHandler({
       authorization: raw.headers.authorization,
       claims,
       authError: error,
-      requestId: String(raw.headers["x-request-id"] || randomUUID()).slice(0, 80),
+      requestId: raw.requestId,
       sourceIp: sourceIp(raw),
       pg: pgPool
     };
@@ -163,7 +163,12 @@ app.get("/health", async (req, res) => {
   });
 });
 
-app.all("/graphql", (req, res, next) => handler(req, res, next));
+app.all("/graphql", (req, res, next) => {
+  const supplied = req.get("x-request-id");
+  req.requestId = supplied && /^[A-Za-z0-9_.-]{1,80}$/.test(supplied) ? supplied : randomUUID();
+  res.set("x-request-id", req.requestId);
+  return handler(req, res, next);
+});
 
 app.use((req, res) => res.status(404).json({ error: "Ruta no encontrada" }));
 

@@ -3,7 +3,7 @@
 // Conserva los índices de la Unidad 2 y agrega los necesarios para el modelo
 // híbrido y la auditoría correlacionada.
 // ============================================================================
-const target = db.getSiblingDB(process.env.MONGO_DB || "db_test");
+const target = db.getSiblingDB(process.env.MONGO_DB || "db_test_u3");
 
 const required = ["col_users_adress", "col_products_reviews", "col_shipment_tracking", "col_logs"];
 for (const name of required) {
@@ -43,7 +43,15 @@ const indexes = {
 };
 
 for (const [name, definitions] of Object.entries(indexes)) {
+  const existing = target[name].getIndexes();
   for (const [keys, options] of definitions) {
+    const equivalent = existing.some((index) =>
+      EJSON.stringify(index.key) === EJSON.stringify(keys) &&
+      Boolean(index.unique) === Boolean(options.unique) &&
+      !index.sparse && !index.partialFilterExpression && !index.collation &&
+      index.expireAfterSeconds == null && !index.hidden
+    );
+    if (equivalent) continue;
     target[name].createIndex(keys, options);
   }
   print(`[índices] ${name}: ${definitions.length} definiciones verificadas`);

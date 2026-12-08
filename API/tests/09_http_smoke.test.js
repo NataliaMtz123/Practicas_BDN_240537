@@ -252,7 +252,7 @@ module.exports = {
 
     "regresión: auditoría clasifica 401/403 como DENIED, 4xx/5xx como ERROR y no duplica eventos": () => {
       assert.equal(classifyHttpOutcome(200), "SUCCESS");
-      assert.equal(classifyHttpOutcome(202), "SUCCESS");
+      assert.equal(classifyHttpOutcome(202), "PENDING");
       assert.equal(classifyHttpOutcome(401), "DENIED");
       assert.equal(classifyHttpOutcome(403), "DENIED");
       assert.equal(classifyHttpOutcome(404), "ERROR");

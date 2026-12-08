@@ -85,8 +85,8 @@ module.exports = {
     "00 crea cuentas MongoDB de mínimo privilegio sin imprimir contraseñas": () => {
       const text = readText("mongodb/00_roles.js");
       for (const user of ["u3_api", "u3_graphql", "u3_auditor"]) assert.ok(text.includes(user), user);
-      assert.match(text, /role:\s*"readWrite"/);
-      assert.match(text, /role:\s*"read"/);
+      assert.match(text, /privilege\("col_logs", \["find", "insert"\]\)/);
+      assert.match(text, /privilege\("vw_logs_denied", \["find"\]\)/);
       assert.match(text, /U3_API_MONGO_PASSWORD/);
       assert.match(text, /U3_GRAPHQL_MONGO_PASSWORD/);
       assert.match(text, /U3_AUDITOR_MONGO_PASSWORD/);

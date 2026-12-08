@@ -1,7 +1,7 @@
 -- ============================================================================
 -- Base_Final_PostgreSQL.schema.sql
 -- Esquema reproducible de la Unidad 3. No contiene datos.
--- Origen: Base_Final.sql sha256=4c868b81a057639c81f34170dbd13b7a51debda51603014edb78ada2801bbdf7
+-- Origen: Base_Final.sql sha256=6698d3c19346d3e117e17aae81978afbdf2da2c1d1da786ff5a1dd9132ceb73d
 -- ============================================================================
 
 -- ===== 001_types.sql =====

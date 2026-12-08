@@ -1,7 +1,7 @@
 "use strict";
 
 const { randomUUID } = require("node:crypto");
-const { getDb, isMongoReady } = require("../../db/mongo");
+const { getDb, isMongoReady, u3Documents } = require("../../db/mongo");
 const { errors } = require("../../utils/errors");
 const { pageParams, paged } = require("../../utils/http");
 const { assertSelfOrOperations, isElevated, isOperations } = require("../access");
@@ -18,7 +18,7 @@ function collection() {
 }
 
 function buildFilter(userId, queryParams) {
-  const filter = { user_id: Number(userId) };
+  const filter = { ...u3Documents, user_id: Number(userId) };
   if (queryParams.status !== undefined) {
     filter.status = String(queryParams.status) === "true" || queryParams.status === true;
   } else if (!queryParams.include_inactive) {
@@ -53,6 +53,7 @@ async function getById(userId, id, actor) {
   assertSelfOrOperations(actor, userId);
   assertMongo();
   const doc = await collection().findOne({
+    ...u3Documents,
     user_id: Number(userId),
     $or: [{ _id: id }, { address_id: id }]
   });
@@ -84,6 +85,7 @@ async function create(userId, data, actor, context) {
     postal_code: data.postal_code,
     country: "MX",
     status: data.status ?? true,
+    source: "api",
     demo: false,
     creation_date: now,
     last_update: now
@@ -153,7 +155,7 @@ async function listByUser(userId, actor, { limit = 20 } = {}) {
   assertSelfOrOperations(actor, userId);
   if (!isMongoReady()) return { data: [], unavailable: true };
   const rows = await collection()
-    .find({ user_id: Number(userId), status: true })
+    .find({ ...u3Documents, user_id: Number(userId), status: true })
     .sort({ creation_date: -1 })
     .limit(limit)
     .toArray();

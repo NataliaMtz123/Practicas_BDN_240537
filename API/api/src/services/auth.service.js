@@ -82,7 +82,7 @@ async function login(identifier, password, context = {}) {
   let migrated = false;
   if (user.password_hash) {
     valid = await bcrypt.compare(password, user.password_hash);
-  } else if (user.legacy_password_md5) {
+  } else if (config.allowLegacyPasswordLogin && user.legacy_password_md5) {
     const candidate = Buffer.from(md5(password), "hex");
     const legacy = Buffer.from(user.legacy_password_md5, "hex");
     valid = candidate.length === legacy.length && crypto.timingSafeEqual(candidate, legacy);
@@ -230,7 +230,7 @@ async function changePassword(actor, currentPassword, newPassword, context) {
 
   let valid = false;
   if (user.password_hash) valid = await bcrypt.compare(currentPassword, user.password_hash);
-  else if (user.legacy_password_md5) {
+  else if (config.allowLegacyPasswordLogin && user.legacy_password_md5) {
     const candidate = Buffer.from(md5(currentPassword), "hex");
     const legacy = Buffer.from(user.legacy_password_md5, "hex");
     valid = candidate.length === legacy.length && crypto.timingSafeEqual(candidate, legacy);

@@ -7,7 +7,7 @@ const { pageParams, paged, sortParams, dateRange, boolValue } = require("../util
 const { ORDER_TRANSITIONS } = require("../config/constants");
 const { isElevated, isOperations } = require("./access");
 const { Tracking } = require("../models/mongodb");
-const { isMongoReady } = require("../db/mongo");
+const { isMongoReady, u3Documents } = require("../db/mongo");
 const audit = require("../audit/service");
 const productsService = require("./products.service");
 
@@ -129,46 +129,67 @@ async function resolveProvider(productId, transaction) {
   return rows[0].user_id;
 }
 
-async function syncTracking(order, items, actor, context, { force = false } = {}) {
+async function syncTracking(order, items, actor, context) {
   if (!isMongoReady()) {
     throw Object.assign(new Error("MongoDB no disponible para seguimiento"), { code: "MONGO_UNAVAILABLE" });
   }
-  const existing = await Tracking.findOne({ order_id: order.id, status: { $ne: "canceled" } }).lean();
-  if (existing && !force) return { document: existing, created: false };
+  const trackingNumber = `TRK-${order.key}`;
+  let document = await Tracking.findOne({ ...u3Documents, order_id: order.id, status: { $ne: "canceled" } }).lean();
+  let created = false;
 
   const now = new Date();
-  const doc = await Tracking.create({
-    _id: randomUUID(),
-    shipment_id: `SHIP-${order.id}-${randomUUID().slice(0, 8)}`,
-    order_id: order.id,
-    seller_order_id: order.id,
-    seller_user_id: items[0]?.provider_id ?? null,
-    tracking_number: `TRK-${order.key}`,
-    carrier: "Por asignar",
-    package_no: 1,
-    simulation_only: false,
-    order_status: "Pending",
-    status: "pending",
-    estimated_delivery: new Date(now.getTime() + 5 * 24 * 3600 * 1000),
-    events: [{
-      sequence_no: 1,
-      occurred_at: now,
-      status: "pending",
-      description: "Pedido registrado; seguimiento inicializado"
-    }],
-    demo: false,
-    creation_date: now,
-    last_update: now
-  });
+  if (!document) {
+    try {
+      document = (await Tracking.create({
+        _id: randomUUID(),
+        shipment_id: `SHIP-${order.id}-${randomUUID().slice(0, 8)}`,
+        order_id: order.id,
+        seller_user_id: items[0]?.provider_id ?? null,
+        tracking_number: trackingNumber,
+        carrier: "Por asignar",
+        package_no: 1,
+        simulation_only: false,
+        order_status: "Pending",
+        status: "pending",
+        estimated_delivery: new Date(now.getTime() + 5 * 24 * 3600 * 1000),
+        events: [{
+          sequence_no: 1,
+          occurred_at: now,
+          status: "pending",
+          description: "Pedido registrado; seguimiento inicializado"
+        }],
+        source: "api",
+        demo: false,
+        creation_date: now,
+        last_update: now
+      })).toObject();
+      created = true;
+    } catch (error) {
+      if (error.code !== 11000) throw error;
+      document = await Tracking.findOne({ ...u3Documents, order_id: order.id, tracking_number: trackingNumber }).lean();
+      if (!document) throw error;
+    }
+  }
 
-  await query(
-    `UPDATE tb_orders
-        SET tracking_document_id = :documentId, hybrid_status = 'SYNCED', last_update = now()
-      WHERE id = :id`,
-    { id: order.id, documentId: doc._id }
+  await withContext(
+    { actorId: actor?.id, actorRole: actor?.role, requestId: context?.requestId, clientIp: context?.ip },
+    async (transaction) => {
+      await query(
+        `UPDATE tb_orders
+            SET tracking_document_id = :documentId, hybrid_status = 'SYNCED', last_update = now()
+          WHERE id = :id AND (hybrid_status <> 'SYNCED' OR tracking_document_id IS DISTINCT FROM :documentId)`,
+        { id: order.id, documentId: document._id }, transaction
+      );
+      await query(
+        `UPDATE tb_u3_hybrid_operations
+            SET status = 'SYNCED', nosql_state = 'COMMITTED', last_error = NULL, updated_at = now()
+          WHERE idempotency_key = :key AND status <> 'SYNCED'`,
+        { key: `order:${order.id}:tracking` }, transaction
+      );
+    }
   );
 
-  await audit.recordMongoEvent({
+  if (created) await audit.recordMongoEvent({
     requestId: context?.requestId,
     actorId: actor?.id,
     actorRole: actor?.role || "system",
@@ -176,13 +197,13 @@ async function syncTracking(order, items, actor, context, { force = false } = {}
     ip: context?.ip,
     operation: "Create",
     collection: "col_shipment_tracking",
-    recordId: doc._id,
+    recordId: document._id,
     description: `Seguimiento inicial del pedido ${order.id}`,
-    after: doc.toObject(),
+    after: document,
     jobId: context?.jobId
   });
 
-  return { document: doc.toObject(), created: true };
+  return { document, created };
 }
 
 async function markHybridPending(order, error, context) {
@@ -195,7 +216,8 @@ async function markHybridPending(order, error, context) {
        SET attempts = tb_u3_hybrid_operations.attempts + 1,
            last_error = EXCLUDED.last_error,
            status = 'PENDING',
-           updated_at = now()`,
+           updated_at = now()
+     WHERE tb_u3_hybrid_operations.status <> 'SYNCED'`,
     {
       requestId: context?.requestId || `job-${randomUUID()}`,
       key,
@@ -206,7 +228,7 @@ async function markHybridPending(order, error, context) {
   ).catch((dbError) => console.error("No se pudo registrar operación híbrida pendiente:", dbError.message));
 
   await query(
-    "UPDATE tb_orders SET hybrid_status = 'PENDING', last_update = now() WHERE id = :id",
+    "UPDATE tb_orders SET hybrid_status = 'PENDING', last_update = now() WHERE id = :id AND hybrid_status <> 'SYNCED'",
     { id: order.id }
   ).catch((dbError) => console.error("No se pudo marcar pedido PENDING:", dbError.message));
 
@@ -231,14 +253,17 @@ async function create(data, actor, context) {
     throw errors.forbidden("Solo compradores o administradores pueden crear pedidos");
   }
 
+  const buyerId = actor.role === "buyer" || actor.role === "common" ? actor.id : (data.user_id || actor.id);
   const idempotencyKey = data.idempotency_key || `auto:${actor.id}:${randomUUID()}`;
-  const previous = await findByIdempotency(idempotencyKey);
-  if (previous) {
+  const replay = async (previous) => {
+    if (Number(previous.user_id) !== Number(buyerId)) throw errors.conflict("Clave de idempotencia ocupada");
     const items = await itemsOf(previous.id);
     return { order: buildOrder(previous, items), replayed: true, hybrid: { pending: previous.hybrid_status === "PENDING" } };
-  }
+  };
+  const previous = await findByIdempotency(idempotencyKey);
+  if (previous) return replay(previous);
 
-  const buyerId = actor.role === "buyer" || actor.role === "common" ? actor.id : (data.user_id || actor.id);
+  let concurrentOrder;
   const orderId = await withContext(
     { actorId: actor.id, actorRole: actor.role, requestId: context.requestId, clientIp: context.ip },
     async (transaction) => {
@@ -282,11 +307,22 @@ async function create(data, actor, context) {
           buyerId,
           shipping: data.shipping_cost ?? 0,
           idempotencyKey,
-          requestId: context.requestId
+          requestId: context.requestId ?? null
         },
         transaction
       );
       const newId = inserted[0].id;
+      await query(
+        `INSERT INTO tb_u3_hybrid_operations
+           (request_id, idempotency_key, operation, resource, record_id, sql_state, nosql_state, status, payload)
+         VALUES (:requestId, :key, 'CREATE_TRACKING', 'col_shipment_tracking', :recordId, 'COMMITTED', 'PENDING',
+                 'PENDING', CAST(:payload AS jsonb))`,
+        {
+          requestId: context.requestId || `job-${randomUUID()}`, key: `order:${newId}:tracking`,
+          recordId: String(newId), payload: JSON.stringify({ order_id: newId, key })
+        },
+        transaction
+      );
 
       for (const line of lines) {
         await query(
@@ -322,10 +358,14 @@ async function create(data, actor, context) {
   ).catch(async (error) => {
     if (error.parent?.code === "23505" && /idempot/i.test(error.parent?.constraint || "")) {
       const existing = await findByIdempotency(idempotencyKey);
-      if (existing) return existing.id;
+      if (existing) {
+        concurrentOrder = existing;
+        return existing.id;
+      }
     }
     throw error;
   });
+  if (concurrentOrder) return replay(concurrentOrder);
 
   const order = await findOrder(orderId);
   const items = await itemsOf(orderId);
@@ -334,7 +374,7 @@ async function create(data, actor, context) {
     const result = await syncTracking(order, items, actor, { ...context, actorId: actor.id, actorRole: actor.role });
     hybrid = { pending: false, created: result.created };
   } catch (error) {
-    hybrid = { pending: true, error: error.message };
+    hybrid = { pending: true, error: "Seguimiento MongoDB pendiente de reconciliación" };
     await markHybridPending(order, error, { ...context, actorId: actor.id, actorRole: actor.role });
   }
 
@@ -342,6 +382,7 @@ async function create(data, actor, context) {
     operation: "CREATE",
     resource: "orders",
     recordId: orderId,
+    outcome: hybrid.pending ? "PENDING" : "SUCCESS",
     description: `Pedido ${order.key} creado con ${items.length} partidas${hybrid.pending ? " (NoSQL pendiente)" : ""}`,
     after: { id: orderId, key: order.key, total: order.total_cost, hybrid_status: hybrid.pending ? "PENDING" : "SYNCED" }
   });
@@ -517,7 +558,7 @@ async function updateStatus(id, data, actor, context) {
 
   if (["Sended", "Delivered", "Devolved", "Canceled"].includes(data.status) && isMongoReady()) {
     try {
-      const doc = await Tracking.findOne({ order_id: id, status: { $ne: "canceled" } });
+      const doc = await Tracking.findOne({ ...u3Documents, order_id: id, status: { $ne: "canceled" } });
       if (doc) {
         const statusMap = { Sended: "in_transit", Delivered: "delivered", Devolved: "returned", Canceled: "canceled" };
         const next = statusMap[data.status];
@@ -558,7 +599,7 @@ async function pendingTracking(id, actor, context) {
   if (!order) throw errors.notFound("Pedido no encontrado");
   if (!isElevated(actor) && actor.role !== "support") throw errors.forbidden();
   const items = await itemsOf(id);
-  const result = await syncTracking(order, items, actor, context, { force: false });
+  const result = await syncTracking(order, items, actor, context);
   return { order_id: id, document: result.document, created: result.created };
 }
 

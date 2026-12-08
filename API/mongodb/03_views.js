@@ -3,7 +3,7 @@
 // No se elimina ninguna vista. Si ya existe con otra definición, el script
 // falla para exigir una revisión manual en lugar de sobrescribirla.
 // ============================================================================
-const target = db.getSiblingDB(process.env.MONGO_DB || "db_test");
+const target = db.getSiblingDB(process.env.MONGO_DB || "db_test_u3");
 
 const views = {
   vw_logs_denied: ["col_logs", [

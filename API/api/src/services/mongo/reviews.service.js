@@ -1,7 +1,7 @@
 "use strict";
 
 const { randomUUID } = require("node:crypto");
-const { getDb, isMongoReady } = require("../../db/mongo");
+const { getDb, isMongoReady, u3Documents } = require("../../db/mongo");
 const { errors } = require("../../utils/errors");
 const { pageParams, paged } = require("../../utils/http");
 const { isElevated, isOperations } = require("../access");
@@ -18,7 +18,7 @@ function collection() {
 }
 
 function baseFilter(productId, queryParams, actor) {
-  const filter = { product_id: Number(productId) };
+  const filter = { ...u3Documents, product_id: Number(productId) };
   const elevated = isElevated(actor) || actor?.role === "support";
   if (queryParams.status !== undefined && elevated) {
     filter.status = String(queryParams.status) === "true" || queryParams.status === true;
@@ -60,6 +60,7 @@ async function list(productId, queryParams, actor) {
 async function getById(productId, id, actor, { includeInactive = false } = {}) {
   assertMongo();
   const filter = {
+    ...u3Documents,
     product_id: Number(productId),
     $or: [{ _id: id }, { review_id: id }]
   };
@@ -101,7 +102,7 @@ async function create(productId, data, actor, context) {
   const product = await productExists(productId);
   if (!product.status) throw errors.unprocessable("El producto está inactivo");
   assertMongo();
-  const duplicate = await collection().findOne({ product_id: Number(productId), user_id: Number(actor.id), status: true });
+  const duplicate = await collection().findOne({ ...u3Documents, product_id: Number(productId), user_id: Number(actor.id), status: true });
   if (duplicate) throw errors.conflict("Ya existe una reseña activa de este usuario para el producto");
 
   const sellerUserId = await providerFor(productId);
@@ -121,6 +122,7 @@ async function create(productId, data, actor, context) {
     comment: data.comment || "",
     verified_purchase: verified,
     status: data.status ?? true,
+    source: "api",
     demo: false,
     creation_date: now,
     last_update: now
@@ -187,7 +189,7 @@ async function remove(productId, id, actor, context) {
 async function summary(productId) {
   if (!isMongoReady()) return { count: 0, average: null, histogram: {}, unavailable: true };
   const rows = await collection().aggregate([
-    { $match: { product_id: Number(productId), status: true } },
+    { $match: { ...u3Documents, product_id: Number(productId), status: true } },
     {
       $group: {
         _id: "$rating",
@@ -213,7 +215,7 @@ async function summary(productId) {
 async function recent(productId, limit = 5) {
   if (!isMongoReady()) return [];
   return collection()
-    .find({ product_id: Number(productId), status: true })
+    .find({ ...u3Documents, product_id: Number(productId), status: true })
     .sort({ creation_date: -1 })
     .limit(limit)
     .toArray();
@@ -222,7 +224,7 @@ async function recent(productId, limit = 5) {
 async function byUser(userId, actor) {
   if (!isMongoReady()) return { count: 0, average: null, unavailable: true };
   const rows = await collection().aggregate([
-    { $match: { user_id: Number(userId), status: true } },
+    { $match: { ...u3Documents, user_id: Number(userId), status: true } },
     { $group: { _id: null, count: { $sum: 1 }, average: { $avg: "$rating" } } }
   ]).toArray();
   return rows[0] ? { count: rows[0].count, average: Number(rows[0].average.toFixed(2)) } : { count: 0, average: null };

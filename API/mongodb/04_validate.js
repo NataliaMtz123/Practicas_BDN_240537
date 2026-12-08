@@ -6,7 +6,7 @@
 //
 // Sale con código 1 si falta algún elemento obligatorio.
 // ============================================================================
-const target = db.getSiblingDB(process.env.MONGO_DB || "db_test");
+const target = db.getSiblingDB(process.env.MONGO_DB || "db_test_u3");
 const problems = [];
 const report = { database: target.getName(), collections: {}, views: {}, indexes: {}, generated_at: new Date().toISOString() };
 
@@ -62,17 +62,21 @@ for (const [name, source] of Object.entries(expectedViews)) {
 }
 
 const expectedIndexes = {
-  col_users_adress: ["uq_address_id", "ix_user_status"],
-  col_products_reviews: ["uq_review_id", "ix_product_status", "ix_seller_status"],
-  col_shipment_tracking: ["uq_shipment_id", "ix_order_id", "ix_seller_order_id"],
-  col_logs: ["ix_request_id", "ix_collection_ts"]
+  col_users_adress: [[{ address_id: 1 }, true], [{ user_id: 1, status: 1 }]],
+  col_products_reviews: [[{ review_id: 1 }, true], [{ product_id: 1, status: 1 }], [{ seller_user_id: 1, status: 1 }]],
+  col_shipment_tracking: [[{ shipment_id: 1 }, true], [{ tracking_number: 1 }, true], [{ order_id: 1 }], [{ seller_order_id: 1 }]],
+  col_logs: [[{ request_id: 1 }], [{ collection: 1, timestamp: -1 }]]
 };
-for (const [name, names] of Object.entries(expectedIndexes)) {
+for (const [name, definitions] of Object.entries(expectedIndexes)) {
   if (!target.getCollectionInfos({ name, type: "collection" }).length) continue;
-  const present = new Set(target[name].getIndexes().map((index) => index.name));
-  report.indexes[name] = target[name].getIndexes().map((index) => index.name);
-  for (const index of names) {
-    if (!present.has(index)) problems.push(`${name}: falta el índice ${index}`);
+  const present = target[name].getIndexes();
+  report.indexes[name] = present.map(({ name, key, unique }) => ({ name, key, unique: Boolean(unique) }));
+  for (const [keys, unique] of definitions) {
+    const encodedKeys = EJSON.stringify(keys);
+    if (!present.some((index) => EJSON.stringify(index.key) === encodedKeys &&
+      Boolean(index.unique) === Boolean(unique) && !index.sparse && !index.partialFilterExpression)) {
+      problems.push(`${name}: falta el índice ${encodedKeys}`);
+    }
   }
 }
 

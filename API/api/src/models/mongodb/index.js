@@ -4,6 +4,7 @@ const mongoose = require("mongoose");
 
 const baseBusiness = {
   demo: { type: Boolean, default: false },
+  source: { type: String, enum: ["etl", "api", "graphql", "simulation", "isolated_test"] },
   creation_date: { type: Date, default: Date.now },
   last_update: { type: Date, default: Date.now },
   etl_hash: { type: String }

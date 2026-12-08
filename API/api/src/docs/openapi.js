@@ -91,7 +91,19 @@ const paths = {
     })
   },
   "/api/v1/auth/me": {
-    get: op({ tag: "Autenticación", summary: "Perfil de la identidad autenticada", roles: "todos los roles autenticados", response: ref("MeResponse") })
+    get: op({ tag: "Autenticación", summary: "Perfil de la identidad autenticada", roles: "todos los roles autenticados", response: ref("MeResponse") }),
+    patch: op({
+      tag: "Autenticación", summary: "Actualizar el perfil propio", roles: "todos los roles autenticados",
+      body: {
+        type: "object", additionalProperties: false,
+        properties: {
+          nickname: { type: "string", minLength: 3, maxLength: 100, pattern: "^[A-Za-z0-9_.-]+$" },
+          given_names: { type: "string", maxLength: 150 }, family_names: { type: "string", maxLength: 150 },
+          phone: { type: "string", maxLength: 25 }, country_code: { type: "string", minLength: 2, maxLength: 2 }
+        }
+      },
+      response: ref("MeResponse")
+    })
   },
   "/api/v1/auth/password": {
     post: op({ tag: "Autenticación", summary: "Cambiar la contraseña propia", roles: "todos los roles autenticados", body: ref("ChangePasswordRequest") })

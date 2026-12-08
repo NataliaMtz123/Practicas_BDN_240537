@@ -40,9 +40,12 @@ ORDER = [
 ]
 
 SPECIAL_COLUMNS = {"password": "legacy_password_md5"}
-SKIP_COLUMNS = {"subtotal"}  # columna generada en tbd_order_items
-BOOL_TYPES = ("bit(1)", "tinyint(1)")
+GENERATED_COLUMNS = {"tbd_order_items": {"subtotal"}}
 ZERO_DATE = re.compile(r"^0000-00-00(?: 00:00:00)?$")
+SQL_COMMENT = r"/\*[\s\S]*?\*/|\#[^\n]*|--(?=\s|$)[^\n]*"
+TRIVIA = re.compile(rf"(?:\s+|{SQL_COMMENT})*")
+IDENTIFIER = re.compile(r"`(?:[^`]|\x60\x60)+`|[a-zA-Z_][a-zA-Z_0-9$]*")
+DELIMITER = re.compile(r"DELIMITER[ \t]+(\S+)[ \t]*(?:\r?\n|$)", re.I)
 
 
 def mysql_unescape(value: str) -> str:
@@ -69,44 +72,93 @@ class SqlParser:
         self.text = text
         self.n = len(text)
 
-    def parse_inserts(self):
-        """Genera (tabla, filas) para cada INSERT INTO ... VALUES."""
-        pattern = re.compile(r"INSERT INTO `([^`]+)` VALUES ")
+    def statements(self):
+        """Localiza sentencias completas, incluidos los bloques DELIMITER de mysqldump."""
+        delimiter = ";"
+        quoted = r"""'(?:[^'\\]|\\[\s\S]|'')*'|"(?:[^"\\]|\\[\s\S]|"")*"|`(?:[^`]|\x60\x60)*`"""
         pos = 0
-        while True:
-            match = pattern.search(self.text, pos)
-            if not match:
+        while pos < self.n:
+            start = self.skip_trivia(pos)
+            if start == self.n:
                 return
-            table = match.group(1)
-            i = match.end()
+            directive = DELIMITER.match(self.text, start)
+            if directive:
+                delimiter = directive[1]
+                pos = directive.end()
+                continue
+            tokens = re.compile(rf"(?P<end>{re.escape(delimiter)})|{SQL_COMMENT}|{quoted}|(?P<broken>['\"`]|/\*)")
+            for token in tokens.finditer(self.text, start):
+                if token.lastgroup == "broken":
+                    raise ValueError(f"Literal o comentario sin cierre en posición {token.start()}")
+                if token.lastgroup == "end":
+                    yield start, token.start()
+                    pos = token.end()
+                    break
+            else:
+                raise ValueError(f"Sentencia sin delimitador en posición {start}")
+
+    def skip_trivia(self, i):
+        return TRIVIA.match(self.text, i).end()
+
+    def identifier(self, i):
+        match = IDENTIFIER.match(self.text, self.skip_trivia(i))
+        if not match:
+            raise ValueError(f"Identificador inválido en posición {i}")
+        name = match[0]
+        return (name[1:-1].replace("``", "`") if name.startswith("`") else name), match.end()
+
+    def parse_inserts(self):
+        """Genera (tabla, columnas explícitas o None, filas) por lote."""
+        insert = re.compile(r"(?:INSERT|REPLACE)\b", re.I)
+        into = re.compile(r"INTO\b", re.I)
+        values = re.compile(r"VALUES\b", re.I)
+        for start, end in self.statements():
+            match = insert.match(self.text, start)
+            if not match:
+                continue
+            keyword = into.match(self.text, self.skip_trivia(match.end()))
+            if match[0].upper() != "INSERT" or not keyword:
+                raise ValueError(f"Inserción no compatible en posición {start}")
+            table, i = self.identifier(keyword.end())
+            i = self.skip_trivia(i)
+            columns = None
+            if self.text[i] == "(":
+                columns = []
+                while True:
+                    column, i = self.identifier(i + 1)
+                    columns.append(column)
+                    i = self.skip_trivia(i)
+                    if self.text[i] == ")":
+                        i += 1
+                        break
+                    if self.text[i] != ",":
+                        raise ValueError(f"Lista de columnas inválida en posición {i}")
+            keyword = values.match(self.text, self.skip_trivia(i))
+            if not keyword:
+                raise ValueError(f"Se esperaba VALUES en posición {i}")
+            i = keyword.end()
             rows = []
             while True:
-                while i < self.n and self.text[i] in " \r\n\t":
-                    i += 1
-                if i >= self.n or self.text[i] == ";":
-                    break
-                if self.text[i] != "(":
+                i = self.skip_trivia(i)
+                if i >= end or self.text[i] != "(":
                     raise ValueError(f"Se esperaba '(' en {table}, posición {i}")
                 row, i = self.parse_tuple(i + 1)
                 rows.append(row)
-                while i < self.n and self.text[i] in " \r\n\t":
-                    i += 1
-                if i < self.n and self.text[i] == ",":
-                    i += 1
-                    continue
-                break
-            yield table, rows
-            pos = i + 1
+                i = self.skip_trivia(i)
+                if i == end:
+                    break
+                if i > end or self.text[i] != ",":
+                    raise ValueError(f"Final de lote inválido en {table}, posición {i}")
+                i += 1
+            yield table, columns, rows
 
     def parse_tuple(self, i):
         values = []
         while True:
-            while i < self.n and self.text[i] in " \r\n\t":
-                i += 1
+            i = self.skip_trivia(i)
             value, i = self.parse_value(i)
             values.append(value)
-            while i < self.n and self.text[i] in " \r\n\t":
-                i += 1
+            i = self.skip_trivia(i)
             if i >= self.n:
                 raise ValueError("Fin inesperado dentro de tupla")
             if self.text[i] == ",":
@@ -114,14 +166,11 @@ class SqlParser:
                 continue
             if self.text[i] == ")":
                 return values, i + 1
-            raise ValueError(f"Separador inesperado {self.text[i]!r} en posición {i}")
+            raise ValueError(f"Separador inesperado en posición {i}")
 
     def parse_value(self, i):
         while i < self.n and self.text[i] in " \r\n\t":
             i += 1
-        if self.text.startswith("NULL", i):
-            return None, i + 4
-
         # Introducidores: _binary '...', _utf8mb4'...', b'...'
         for introducer in ("_binary", "_utf8mb4", "_utf8mb3", "_latin1"):
             if self.text.startswith(introducer, i):
@@ -153,15 +202,18 @@ class SqlParser:
                 i += 1
             raise ValueError("Cadena sin cierre")
 
-        start = i
-        while i < self.n and self.text[i] not in ",)":
-            i += 1
-        raw = self.text[start:i].strip()
-        if re.match(r"^-?\d+(?:\.\d+)?$", raw):
+        match = re.match(r"[^\s,);/#]+", self.text[i:i + 256])
+        if not match:
+            raise ValueError(f"Valor inválido en posición {i}")
+        raw = match[0]
+        i += len(raw)
+        if re.fullmatch(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[Ee][+-]?\d+)?", raw):
             return ("NUMBER", raw), i
         if raw.upper() == "NULL":
             return None, i
-        return ("RAW", raw), i
+        if re.fullmatch(r"0x[01]{2}|DEFAULT", raw, re.I):
+            return ("RAW", raw), i
+        raise ValueError(f"Valor no compatible en posición {i - len(raw)}")
 
 
 def read_source_columns(text: str):
@@ -183,11 +235,6 @@ def read_source_columns(text: str):
 def pg_identifier(name: str) -> str:
     n = name.lower()
     return SPECIAL_COLUMNS.get(n, n)
-
-
-def is_bool(ctype: str) -> bool:
-    return any(t in ctype for t in BOOL_TYPES)
-
 
 
 TARGET_BOOLEAN_COLUMNS = {
@@ -254,20 +301,22 @@ def sql_literal(value, bool_col: bool):
 def convert_rows(table, source_cols, rows):
     mapped = []
     source_names = []
-    for name, ctype in source_cols:
-        if table == "tbd_order_items" and name in SKIP_COLUMNS:
+    generated = GENERATED_COLUMNS.get(table, set())
+    for index, (name, _) in enumerate(source_cols):
+        pgname = pg_identifier(name)
+        if pgname in generated:
             continue
-        source_names.append((name, pg_identifier(name), pg_identifier(name) in TARGET_BOOLEAN_COLUMNS.get(table, set())))
-    existing = {p for _, p, _ in source_names}
-    creation_idx = next((i for i, (_, p, _) in enumerate(source_names) if p == "creation_date"), None)
+        source_names.append((index, pgname, pgname in TARGET_BOOLEAN_COLUMNS.get(table, set())))
 
     for values in rows:
         if len(values) != len(source_cols):
             raise ValueError(f"{table}: se esperaban {len(source_cols)} columnas, llegaron {len(values)}")
         row = {}
-        selected_values = [v for (name, _), v in zip(source_cols, values) if not (table == "tbd_order_items" and name in SKIP_COLUMNS)]
-        for (_, pgname, bool_col), value in zip(source_names, selected_values):
-            row[pgname] = sql_literal(value, bool_col)
+        for index, pgname, bool_col in source_names:
+            try:
+                row[pgname] = sql_literal(values[index], bool_col)
+            except ValueError as error:
+                raise ValueError(f"{table}.{pgname}: {error}") from None
         # Columnas NOT NULL con DEFAULT/ON UPDATE en MySQL que pueden venir NULL.
         for col in ("last_update", "avalaible_date"):
             if col in row and row[col] == "NULL":
@@ -279,40 +328,60 @@ def convert_rows(table, source_cols, rows):
     return columns, mapped
 
 
-def write_data(tables_rows, tables_cols):
+def read_batches(text, tables_cols):
+    batches = {}
+    for name, columns, rows in SqlParser(text).parse_inserts():
+        table = name.lower()
+        if table not in ORDER or table not in tables_cols:
+            raise ValueError(f"Tabla INSERT no reconocida: {table}")
+        source_cols = tables_cols[table]
+        if columns is not None:
+            by_name = {name.lower(): (name, ctype) for name, ctype in source_cols}
+            names = [name.lower() for name in columns]
+            if len(names) != len(set(names)) or set(names) - by_name.keys():
+                raise ValueError(f"{table}: lista de columnas duplicadas o desconocidas")
+            source_cols = [by_name[name] for name in names]
+        batches.setdefault(table, {}).setdefault(tuple(source_cols), []).extend(rows)
+    missing = set(ORDER) - batches.keys()
+    if missing:
+        raise ValueError("Tablas esperadas sin INSERT: " + ", ".join(sorted(missing)))
+    return batches
+
+
+def write_data(batches, tables_cols):
     out = []
     out.append("-- Datos convertidos desde Base_Final.sql (MySQL 8.0.44) a PostgreSQL 16.")
     out.append("-- ADVERTENCIA: contiene datos personales y hashes heredados. No versionar.")
     out.append("SET client_encoding = 'UTF8';")
     out.append("SET standard_conforming_strings = on;")
     out.append("-- Desactiva triggers/FK durante la carga; requiere un rol con permiso.")
-    out.append("SET session_replication_role = replica;")
+    out.append("BEGIN;")
+    out.append("SET LOCAL session_replication_role = replica;")
     out.append("")
     counts = {}
     for table in ORDER:
-        if table not in tables_rows:
-            counts[table] = 0
-            continue
-        columns, rows = convert_rows(table, tables_rows[table][0], tables_rows[table][1])
-        counts[table] = len(rows)
-        out.append(f"-- {table}: {len(rows)} filas")
-        for start in range(0, len(rows), 400):
-            chunk = rows[start:start + 400]
-            values = ",\n".join(
-                "(" + ", ".join(r.get(c, "NULL") for c in columns) + ")" for r in chunk
-            )
-            out.append(f"INSERT INTO {table} ({', '.join(columns)}) VALUES\n{values};")
+        counts[table] = sum(map(len, batches[table].values()))
+        out.append(f"-- {table}: {counts[table]} filas")
+        for source_cols, batch in batches[table].items():
+            columns, rows = convert_rows(table, source_cols, batch)
+            for start in range(0, len(rows), 400):
+                chunk = rows[start:start + 400]
+                values = ",\n".join(
+                    "(" + ", ".join(r[c] for c in columns) + ")" for r in chunk
+                )
+                out.append(f"INSERT INTO {table} ({', '.join(columns)}) VALUES\n{values};")
         out.append("")
     out.append("SET session_replication_role = origin;")
     out.append("")
     for table in ORDER:
-        cols = tables_rows.get(table, [None, []])[0]
+        cols = tables_cols[table]
         id_col = next((pg_identifier(n) for n, _ in (cols or []) if pg_identifier(n) in ("id", "person_id")), None)
         if id_col:
             out.append(
                 f"SELECT setval(pg_get_serial_sequence('{table}', '{id_col}'), "
                 f"COALESCE(max({id_col}), 1), max({id_col}) IS NOT NULL) FROM {table};"
             )
+    out.append("COMMIT;")
     out.append("ANALYZE;")
     out.append("")
     return "\n".join(out), counts
@@ -334,23 +403,16 @@ def main():
     parser.add_argument("--keep-full", action="store_true", help="genera también el archivo con datos")
     args = parser.parse_args()
 
-    text = args.source.read_text(encoding="utf-8", errors="replace")
-    source_hash = hashlib.sha256(text.encode("utf-8")).hexdigest()
-    print(f"Origen: {args.source} ({len(text)} bytes, sha256={source_hash})")
+    raw = args.source.read_bytes()
+    text = raw.decode("utf-8-sig")
+    source_hash = hashlib.sha256(raw).hexdigest()
+    print(f"Origen: {args.source.name} ({len(raw)} bytes, sha256={source_hash})")
 
     tables_rows = read_source_columns(text)
-    parsed = {}
-    for table, rows in SqlParser(text).parse_inserts():
-        parsed.setdefault(table, []).append(rows)
-    # Aplana lotes del mismo INSERT.
-    flat = {t: [row for batch in batches for row in batch] for t, batches in parsed.items()}
-    print(f"Tablas con INSERT: {len(flat)}; filas totales: {sum(len(v) for v in flat.values())}")
-
-    missing = [t for t in ORDER if t not in flat]
-    if missing:
-        print("Tablas sin INSERT en el respaldo: " + ", ".join(missing))
-
-    data_sql, counts = write_data({t: (tables_rows[t], flat[t]) for t in flat if t in tables_rows}, tables_rows)
+    try:
+        data_sql, counts = write_data(read_batches(text, tables_rows), tables_rows)
+    except ValueError as error:
+        parser.exit(1, f"Conversión detenida: {error}\n")
 
     schema = schema_sql()
     schema = (
@@ -361,15 +423,15 @@ def main():
         "-- ============================================================================\n\n"
         + schema
     )
-    OUT_SCHEMA.write_text(schema, encoding="utf-8")
-    OUT_DATA.write_text(data_sql, encoding="utf-8")
+    OUT_SCHEMA.write_text(schema, encoding="utf-8", newline="\n")
+    OUT_DATA.write_text(data_sql, encoding="utf-8", newline="\n")
     if args.keep_full:
-        OUT_FULL.write_text(schema + "\n\n" + data_sql, encoding="utf-8")
+        OUT_FULL.write_text(schema + "\n\n" + data_sql, encoding="utf-8", newline="\n")
 
     manifest = {
         "source": str(args.source.name),
         "source_sha256": source_hash,
-        "source_bytes": len(text),
+        "source_bytes": len(raw),
         "converted_at": "generado por convert_mysql_dump.py",
         "tables": counts,
         "total_rows": sum(counts.values()),

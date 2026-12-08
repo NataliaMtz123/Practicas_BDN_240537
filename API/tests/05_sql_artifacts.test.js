@@ -204,8 +204,9 @@ module.exports = {
         assert.match(text, new RegExp(`CREATE ROLE ${role} NOLOGIN`), `Falta ${role}`);
       }
       assert.match(text, /REVOKE INSERT, UPDATE, DELETE ON tb_logs FROM u3_api_rw/);
-      assert.match(text, /REVOKE UPDATE, DELETE ON tb_u3_schema_migrations FROM u3_api_rw/);
-      assert.match(text, /GRANT SELECT ON ALL TABLES IN SCHEMA public TO u3_api_ro, u3_auditor, u3_graphql/);
+      assert.match(text, /REVOKE INSERT, UPDATE, DELETE ON tb_u3_schema_migrations FROM u3_api_rw/);
+      assert.match(text, /REVOKE SELECT ON ALL TABLES IN SCHEMA public FROM u3_auditor, u3_graphql/);
+      assert.match(text, /GRANT SELECT \(id, email, nickname, role, status, token_version\) ON public\.tb_users TO u3_graphql/);
       assert.ok(!/password\s+'/i.test(text), "No debe contener contraseñas en claro");
     },
 
@@ -222,27 +223,26 @@ module.exports = {
       assert.match(text, /--validate/);
     },
 
-    "el manifiesto coincide con el respaldo normalizado y los 231,425 registros": () => {
+    "el manifiesto coincide con el respaldo original y los 231,447 registros": () => {
       const manifest = readJson("Backups/Base_Final_PostgreSQL.manifest.json");
-      const raw = fs.readFileSync(projectPath("Backups/Base_Final.sql"), "utf8");
-      const normalized = raw.replace(/\r\n/g, "\n");
-      const hash = crypto.createHash("sha256").update(normalized, "utf8").digest("hex");
+      const raw = fs.readFileSync(projectPath("Backups/Base_Final.sql"));
+      const hash = crypto.createHash("sha256").update(raw).digest("hex");
       assert.equal(manifest.source_sha256, hash, "El hash del respaldo no coincide");
-      assert.equal(manifest.source_bytes, normalized.length);
-      assert.equal(manifest.total_rows, 231425);
+      assert.equal(manifest.source_bytes, raw.length);
+      assert.equal(manifest.total_rows, 231447);
       assert.equal(Object.keys(manifest.tables).length, 25);
       const sum = Object.values(manifest.tables).reduce((total, value) => total + value, 0);
-      assert.equal(sum, 231425);
+      assert.equal(sum, 231447);
       assert.equal(manifest.tables.tb_users, 10233);
       assert.equal(manifest.tables.tb_products, 15046);
       assert.equal(manifest.tables.tb_logs, 159886);
-      assert.equal(manifest.tables.tbd_order_items, 0);
+      assert.equal(manifest.tables.tbd_order_items, 22);
     },
 
     "el esquema exportado contiene las 28 tablas, 31 vistas y funciones": () => {
       const text = readText("Backups/Base_Final_PostgreSQL.schema.sql");
       assert.match(text, /Base_Final_PostgreSQL\.schema\.sql/);
-      assert.match(text, /sha256=4c868b81a057639c81f34170dbd13b7a51debda51603014edb78ada2801bbdf7/);
+      assert.match(text, /sha256=6698d3c19346d3e117e17aae81978afbdf2da2c1d1da786ff5a1dd9132ceb73d/);
       assert.equal((text.match(/CREATE TABLE IF NOT EXISTS/g) || []).length, 28);
       assert.equal((text.match(/CREATE OR REPLACE VIEW/g) || []).length, 31);
       assert.equal((text.match(/CREATE OR REPLACE FUNCTION/g) || []).length, 12);

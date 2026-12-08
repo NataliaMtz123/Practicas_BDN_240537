@@ -20,7 +20,8 @@ const SENSITIVE = new Set([
 ]);
 
 function redact(value, depth = 0) {
-  if (value == null || depth > 6) return value;
+  if (value == null) return value;
+  if (depth > 6) return "***";
   if (Array.isArray(value)) return value.map((item) => redact(item, depth + 1));
   if (typeof value !== "object") return value;
   if (value instanceof Date) return value.toISOString();
@@ -91,7 +92,7 @@ async function recordSqlEvent(event) {
          resource, record_id, method, endpoint, before_state, after_state,
          outcome, http_status, source, duration_ms
        ) VALUES (
-         :table_name, :operation, :db_users, :description, true,
+         :table_name, :operation, :db_users, :description, :operation_status,
          :request_id, :job_id, :actor_id, :actor_role, now(), :ip, :engine,
          :resource, :record_id, :method, :endpoint,
          CAST(:before_state AS jsonb), CAST(:after_state AS jsonb),
@@ -99,13 +100,14 @@ async function recordSqlEvent(event) {
        )`,
       {
         ...payload,
+        operation_status: payload.outcome === "SUCCESS",
         before_state: payload.before_state == null ? null : JSON.stringify(payload.before_state),
         after_state: payload.after_state == null ? null : JSON.stringify(payload.after_state)
       }
     );
   } catch (error) {
     // Si PostgreSQL no está disponible, se conserva un registro durable local.
-    await writeFallback(SQL_FALLBACK, { ...payload, error: error.message, at: new Date().toISOString() });
+    await writeFallback(SQL_FALLBACK, { ...payload, error: "SQL_AUDIT_WRITE_FAILED", at: new Date().toISOString() });
   }
 }
 
@@ -143,7 +145,7 @@ async function recordMongoEvent(event) {
     if (!isMongoReady()) throw new Error("MongoDB no está disponible");
     await getDb().collection("col_logs").insertOne(doc);
   } catch (error) {
-    await writeFallback(MONGO_FALLBACK, { ...doc, error: error.message });
+    await writeFallback(MONGO_FALLBACK, { ...doc, error: "MONGO_AUDIT_WRITE_FAILED" });
   }
 }
 
@@ -173,6 +175,7 @@ async function recordRequestEvent({ req, operation, outcome = "SUCCESS", httpSta
 }
 
 function classifyHttpOutcome(statusCode) {
+  if (statusCode === 202) return "PENDING";
   if (statusCode >= 500) return "ERROR";
   if (statusCode === 401 || statusCode === 403) return "DENIED";
   if (statusCode >= 400) return "ERROR";

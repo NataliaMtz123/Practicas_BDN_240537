@@ -75,7 +75,7 @@ async function call(route, { method = "GET", token, body, timeout = 20000 } = {}
   const text = await response.text();
   let json = null;
   try { json = text ? JSON.parse(text) : null; } catch { json = null; }
-  return { status: response.status, headers: response.headers, text, json };
+  return { status: response.status, requestId: response.headers.get("x-request-id"), json };
 }
 
 function record(results, id, title, status, evidence) {
@@ -121,9 +121,11 @@ async function main() {
 
     const catalog = await call("/api/v1/products?limit=1");
     record(results, "AU-04", "Catálogo público sin JWT",
-      catalog.status === 200 && Array.isArray(catalog.json?.data) ? "passed" : "failed",
+      catalog.status === 200 && Array.isArray(catalog.json?.data) &&
+        !["password", "password_hash", "legacy_password_md5", "email"].some((key) => hasKey(catalog.json, key))
+        ? "passed" : "failed",
       {
-        status: catalog.status,
+        status: catalog.status, request_id: catalog.requestId,
         items: Array.isArray(catalog.json?.data) ? catalog.json.data.length : null,
         leaks_password: hasKey(catalog.json, "password")
       });
@@ -147,7 +149,7 @@ async function main() {
       record(results, "AU-01", "Login real y claims del JWT",
         login.status === 200 && claimsOk ? "passed" : "failed",
         {
-          status: login.status,
+          status: login.status, request_id: login.requestId,
           algorithm: claims?.header?.alg || null,
           claims: claims ? {
             sub: claims.payload.sub, role: claims.payload.role,
@@ -159,8 +161,8 @@ async function main() {
       if (token) {
         const me = await call("/api/v1/auth/me", { token });
         record(results, "AU-03", "JWT real aceptado en /auth/me",
-          me.status === 200 && String(me.json?.userá.id) === String(claims?.payload?.sub) ? "passed" : "failed",
-          { status: me.status, user_id: me.json?.userá.id ?? null });
+          me.status === 200 && String(me.json?.user?.id) === String(claims?.payload?.sub) ? "passed" : "failed",
+          { status: me.status, user_id: me.json?.user?.id ?? null, request_id: me.requestId });
 
         const role = claims?.payload?.role;
         const usersExpected = ["superadmin", "admin"].includes(role) ? 200 : 403;
