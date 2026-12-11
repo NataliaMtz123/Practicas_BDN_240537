@@ -1,0 +1,1831 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Modelo relacional E-Commerce U3 - completo",
+    "locale": "es",
+    "output": "docs/archify/modelo-relacional-fuente/00-modelo-completo.html",
+    "quality_profile": "standard",
+    "repository": {
+      "url": "https://github.com/NataliaMtz123/Practicas_BDN_240537.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "46465fffc27bfe13a0740cb701d53ba67636310a"
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 72,
+    "gapY": 46,
+    "rowH": 17
+  },
+  "entities": [
+    {
+      "id": "tb_users",
+      "label": "tb_users",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "email",
+          "type": "varchar(80) NOT NULL",
+          "key": "uk"
+        },
+        {
+          "name": "nickname",
+          "type": "varchar(100) NOT NULL",
+          "key": "uk"
+        },
+        {
+          "name": "legacy_password_md5",
+          "type": "varchar(64)"
+        },
+        {
+          "name": "password_hash",
+          "type": "varchar(255)"
+        },
+        {
+          "name": "password_algo",
+          "type": "varchar(20) NOT NULL DEFAULT 'bcrypt'"
+        },
+        {
+          "name": "role",
+          "type": "u3_business_role NOT NULL DEFAULT 'common'"
+        },
+        {
+          "name": "status",
+          "type": "boolean NOT NULL DEFAULT true"
+        },
+        {
+          "name": "token_version",
+          "type": "integer NOT NULL DEFAULT 0"
+        },
+        {
+          "name": "failed_login_attempts",
+          "type": "integer NOT NULL DEFAULT 0"
+        },
+        {
+          "name": "locked_until",
+          "type": "timestamptz"
+        },
+        {
+          "name": "last_login",
+          "type": "timestamptz"
+        },
+        {
+          "name": "role_changed_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "created_by",
+          "type": "integer"
+        },
+        {
+          "name": "updated_by",
+          "type": "integer"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 179,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tb_people",
+      "label": "tb_people",
+      "row": 0,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "person_id",
+          "type": "bigint DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "user_id",
+          "type": "integer NOT NULL",
+          "references": "tb_users.id",
+          "key": "fk"
+        },
+        {
+          "name": "title",
+          "type": "varchar(30)"
+        },
+        {
+          "name": "given_names",
+          "type": "varchar(150) NOT NULL"
+        },
+        {
+          "name": "family_names",
+          "type": "varchar(150)"
+        },
+        {
+          "name": "birth_date",
+          "type": "date"
+        },
+        {
+          "name": "gender_id",
+          "type": "u3_gender"
+        },
+        {
+          "name": "phone",
+          "type": "varchar(25)"
+        },
+        {
+          "name": "country_code",
+          "type": "char(2)"
+        },
+        {
+          "name": "status",
+          "type": "boolean NOT NULL DEFAULT true"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 218,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tbc_categories",
+      "label": "tbc_categories",
+      "row": 0,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "name",
+          "type": "varchar(120) NOT NULL",
+          "key": "uk"
+        },
+        {
+          "name": "description",
+          "type": "text"
+        },
+        {
+          "name": "sup_id_category",
+          "type": "integer",
+          "references": "tbc_categories.id",
+          "key": "fk"
+        },
+        {
+          "name": "status",
+          "type": "boolean NOT NULL DEFAULT true"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 239,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tb_products",
+      "label": "tb_products",
+      "row": 0,
+      "col": 3,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "sku",
+          "type": "varchar(50) NOT NULL",
+          "key": "uk"
+        },
+        {
+          "name": "name",
+          "type": "varchar(250) NOT NULL"
+        },
+        {
+          "name": "description",
+          "type": "text"
+        },
+        {
+          "name": "current_price",
+          "type": "numeric(10,2) NOT NULL DEFAULT 0.00"
+        },
+        {
+          "name": "current_stock",
+          "type": "integer NOT NULL DEFAULT 0"
+        },
+        {
+          "name": "status",
+          "type": "boolean NOT NULL DEFAULT true"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 256,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tbc_payment_methods_types",
+      "label": "tbc_payment_methods_types",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "code",
+          "type": "varchar(30) NOT NULL",
+          "key": "uk"
+        },
+        {
+          "name": "description",
+          "type": "text NOT NULL"
+        },
+        {
+          "name": "status",
+          "type": "boolean NOT NULL DEFAULT true"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 275,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tb_payment_methods",
+      "label": "tb_payment_methods",
+      "row": 1,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "name",
+          "type": "varchar(60) NOT NULL",
+          "key": "uk"
+        },
+        {
+          "name": "description",
+          "type": "varchar(255)"
+        },
+        {
+          "name": "status",
+          "type": "boolean NOT NULL DEFAULT true"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 288,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tb_user_addresses",
+      "label": "tb_user_addresses",
+      "row": 1,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "bigint DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "user_id",
+          "type": "integer NOT NULL",
+          "references": "tb_users.id",
+          "key": "fk"
+        },
+        {
+          "name": "address_label",
+          "type": "varchar(100) NOT NULL"
+        },
+        {
+          "name": "recipient_name",
+          "type": "varchar(150)"
+        },
+        {
+          "name": "recipient_phone",
+          "type": "varchar(25)"
+        },
+        {
+          "name": "delivery_instructions",
+          "type": "varchar(500)"
+        },
+        {
+          "name": "latitude",
+          "type": "numeric(10,7)"
+        },
+        {
+          "name": "longitude",
+          "type": "numeric(10,7)"
+        },
+        {
+          "name": "is_default",
+          "type": "boolean NOT NULL DEFAULT false"
+        },
+        {
+          "name": "status",
+          "type": "boolean NOT NULL DEFAULT true"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 301,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tb_orders",
+      "label": "tb_orders",
+      "row": 1,
+      "col": 3,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "key",
+          "type": "varchar(40) NOT NULL"
+        },
+        {
+          "name": "user_id",
+          "type": "integer NOT NULL",
+          "references": "tb_users.id",
+          "key": "fk"
+        },
+        {
+          "name": "total_products",
+          "type": "integer NOT NULL"
+        },
+        {
+          "name": "total_cost",
+          "type": "numeric(10,3) NOT NULL DEFAULT 0.000"
+        },
+        {
+          "name": "status_string",
+          "type": "u3_order_status NOT NULL DEFAULT 'Registered'"
+        },
+        {
+          "name": "status",
+          "type": "boolean NOT NULL DEFAULT true"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz"
+        },
+        {
+          "name": "subtotal",
+          "type": "numeric(12,2) NOT NULL DEFAULT 0.00"
+        },
+        {
+          "name": "shipping_cost",
+          "type": "numeric(12,2) NOT NULL DEFAULT 0.00"
+        },
+        {
+          "name": "fulfillment_status",
+          "type": "u3_fulfillment_status NOT NULL DEFAULT 'Pending'"
+        },
+        {
+          "name": "idempotency_key",
+          "type": "varchar(140)"
+        },
+        {
+          "name": "request_id",
+          "type": "varchar(80)"
+        },
+        {
+          "name": "hybrid_status",
+          "type": "u3_hybrid_status NOT NULL DEFAULT 'SYNCED'"
+        },
+        {
+          "name": "tracking_document_id",
+          "type": "varchar(100)"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 327,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tb_carts",
+      "label": "tb_carts",
+      "row": 2,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "user_id",
+          "type": "integer NOT NULL",
+          "references": "tb_users.id",
+          "key": [
+            "uk",
+            "fk"
+          ]
+        },
+        {
+          "name": "status",
+          "type": "boolean DEFAULT true"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 362,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tbd_products_categories",
+      "label": "tbd_products_categories",
+      "row": 2,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "category_id",
+          "type": "integer NOT NULL",
+          "references": "tbc_categories.id",
+          "key": [
+            "pk",
+            "fk"
+          ]
+        },
+        {
+          "name": "product_id",
+          "type": "integer NOT NULL",
+          "references": "tb_products.id",
+          "key": [
+            "pk",
+            "fk"
+          ]
+        },
+        {
+          "name": "status",
+          "type": "boolean NOT NULL DEFAULT true"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 375,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tbd_products_users_providers",
+      "label": "tbd_products_users_providers",
+      "row": 2,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "user_id",
+          "type": "integer NOT NULL",
+          "references": "tb_users.id",
+          "key": [
+            "pk",
+            "fk"
+          ]
+        },
+        {
+          "name": "product_id",
+          "type": "integer NOT NULL",
+          "references": "tb_products.id",
+          "key": [
+            "pk",
+            "fk"
+          ]
+        },
+        {
+          "name": "type_ownership",
+          "type": "u3_ownership_type"
+        },
+        {
+          "name": "status",
+          "type": "boolean NOT NULL DEFAULT true"
+        },
+        {
+          "name": "avalaible_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 390,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tbd_users_wishlist_products",
+      "label": "tbd_users_wishlist_products",
+      "row": 2,
+      "col": 3,
+      "attributes": [
+        {
+          "name": "user_id",
+          "type": "integer NOT NULL",
+          "references": "tb_users.id",
+          "key": [
+            "pk",
+            "fk"
+          ]
+        },
+        {
+          "name": "product_id",
+          "type": "integer NOT NULL",
+          "references": "tb_products.id",
+          "key": [
+            "pk",
+            "fk"
+          ]
+        },
+        {
+          "name": "status",
+          "type": "boolean NOT NULL DEFAULT true"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 407,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tbd_cart_items",
+      "label": "tbd_cart_items",
+      "row": 3,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "cart_id",
+          "type": "integer NOT NULL",
+          "references": "tb_carts.id",
+          "key": [
+            "pk",
+            "fk"
+          ]
+        },
+        {
+          "name": "provider_id",
+          "type": "integer NOT NULL",
+          "references": "tb_users.id",
+          "key": [
+            "pk",
+            "fk"
+          ]
+        },
+        {
+          "name": "product_id",
+          "type": "integer NOT NULL",
+          "references": "tb_products.id",
+          "key": [
+            "pk",
+            "fk"
+          ]
+        },
+        {
+          "name": "quantity",
+          "type": "integer NOT NULL DEFAULT 1"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 425,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tbd_order_items",
+      "label": "tbd_order_items",
+      "row": 3,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "buyer_order_id",
+          "type": "integer NOT NULL",
+          "references": "tb_orders.id",
+          "key": "fk"
+        },
+        {
+          "name": "product_id",
+          "type": "integer NOT NULL",
+          "references": "tb_products.id",
+          "key": "fk"
+        },
+        {
+          "name": "provider_id",
+          "type": "integer",
+          "references": "tb_users.id",
+          "key": "fk"
+        },
+        {
+          "name": "product_name",
+          "type": "varchar(255) NOT NULL"
+        },
+        {
+          "name": "quantity",
+          "type": "integer NOT NULL"
+        },
+        {
+          "name": "unit_price",
+          "type": "numeric(12,2) NOT NULL"
+        },
+        {
+          "name": "subtotal",
+          "type": "numeric(14,2) GENERATED"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 442,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tbd_address_components",
+      "label": "tbd_address_components",
+      "row": 3,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "bigint DEFAULT AS IDENTITY GENERATED",
+          "key": "uk"
+        },
+        {
+          "name": "address_id",
+          "type": "bigint NOT NULL",
+          "references": "tbd_address_components.address_id",
+          "key": [
+            "uk",
+            "fk",
+            "fk"
+          ]
+        },
+        {
+          "name": "value",
+          "type": "varchar(255) NOT NULL"
+        },
+        {
+          "name": "component_type",
+          "type": "varchar(50) NOT NULL"
+        },
+        {
+          "name": "status",
+          "type": "boolean NOT NULL DEFAULT true"
+        },
+        {
+          "name": "address_sup_id",
+          "type": "bigint",
+          "references": "tbd_address_components.id",
+          "key": "fk"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 465,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tb_shipments",
+      "label": "tb_shipments",
+      "row": 3,
+      "col": 3,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "buyer_order_id",
+          "type": "integer NOT NULL",
+          "references": "tb_orders.id",
+          "key": "fk"
+        },
+        {
+          "name": "address_id",
+          "type": "bigint",
+          "references": "tb_user_addresses.id",
+          "key": "fk"
+        },
+        {
+          "name": "recipient_name",
+          "type": "varchar(150)"
+        },
+        {
+          "name": "recipient_phone",
+          "type": "varchar(25)"
+        },
+        {
+          "name": "address_line_1",
+          "type": "varchar(255)"
+        },
+        {
+          "name": "address_line_2",
+          "type": "varchar(255)"
+        },
+        {
+          "name": "city",
+          "type": "varchar(120)"
+        },
+        {
+          "name": "state_region",
+          "type": "varchar(120)"
+        },
+        {
+          "name": "postal_code",
+          "type": "varchar(20)"
+        },
+        {
+          "name": "country_code",
+          "type": "char(2)"
+        },
+        {
+          "name": "carrier",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "service_level",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "tracking_number",
+          "type": "varchar(150)"
+        },
+        {
+          "name": "tracking_url",
+          "type": "varchar(500)"
+        },
+        {
+          "name": "shipment_status",
+          "type": "u3_shipment_status NOT NULL DEFAULT 'Pending'"
+        },
+        {
+          "name": "shipping_cost",
+          "type": "numeric(12,2) NOT NULL DEFAULT 0.00"
+        },
+        {
+          "name": "shipped_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "estimated_delivery_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "delivered_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 486,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tb_order_cancellations",
+      "label": "tb_order_cancellations",
+      "row": 4,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "order_id",
+          "type": "integer",
+          "references": "tb_orders.id",
+          "key": "fk"
+        },
+        {
+          "name": "buyer_order_id",
+          "type": "integer"
+        },
+        {
+          "name": "requested_by_user_id",
+          "type": "integer",
+          "references": "tb_users.id",
+          "key": "fk"
+        },
+        {
+          "name": "cancellation_scope",
+          "type": "u3_cancellation_scope NOT NULL DEFAULT 'WholeOrder'"
+        },
+        {
+          "name": "reason_code",
+          "type": "varchar(60)"
+        },
+        {
+          "name": "reason_detail",
+          "type": "varchar(1000)"
+        },
+        {
+          "name": "cancellation_status",
+          "type": "u3_cancellation_status NOT NULL DEFAULT 'Requested'"
+        },
+        {
+          "name": "requested_at",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "reviewed_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "completed_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "internal_notes",
+          "type": "varchar(1000)"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 519,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tbd_cancellation_items",
+      "label": "tbd_cancellation_items",
+      "row": 4,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "cancellation_id",
+          "type": "integer NOT NULL",
+          "references": "tb_order_cancellations.id",
+          "key": [
+            "uk",
+            "fk"
+          ]
+        },
+        {
+          "name": "order_item_id",
+          "type": "integer NOT NULL",
+          "references": "tbd_order_items.id",
+          "key": [
+            "uk",
+            "fk"
+          ]
+        },
+        {
+          "name": "quantity",
+          "type": "integer NOT NULL"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 544,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tb_returns",
+      "label": "tb_returns",
+      "row": 4,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "buyer_order_id",
+          "type": "integer NOT NULL",
+          "references": "tb_orders.id",
+          "key": "fk"
+        },
+        {
+          "name": "requested_by_user_id",
+          "type": "integer",
+          "references": "tb_users.id",
+          "key": "fk"
+        },
+        {
+          "name": "reason_code",
+          "type": "varchar(60)"
+        },
+        {
+          "name": "reason_detail",
+          "type": "varchar(1000)"
+        },
+        {
+          "name": "return_status",
+          "type": "u3_return_status NOT NULL DEFAULT 'Requested'"
+        },
+        {
+          "name": "return_carrier",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "return_tracking_number",
+          "type": "varchar(150)"
+        },
+        {
+          "name": "requested_at",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "authorized_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "received_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "closed_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "internal_notes",
+          "type": "varchar(1000)"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 559,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tbd_return_items",
+      "label": "tbd_return_items",
+      "row": 4,
+      "col": 3,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "return_id",
+          "type": "integer NOT NULL",
+          "references": "tb_returns.id",
+          "key": [
+            "uk",
+            "fk"
+          ]
+        },
+        {
+          "name": "order_item_id",
+          "type": "integer NOT NULL",
+          "references": "tbd_order_items.id",
+          "key": [
+            "uk",
+            "fk"
+          ]
+        },
+        {
+          "name": "quantity",
+          "type": "integer NOT NULL"
+        },
+        {
+          "name": "item_condition",
+          "type": "u3_item_condition"
+        },
+        {
+          "name": "disposition",
+          "type": "u3_disposition NOT NULL DEFAULT 'Pending'"
+        },
+        {
+          "name": "approved_refund_amount",
+          "type": "numeric(12,2) NOT NULL DEFAULT 0.00"
+        },
+        {
+          "name": "item_status",
+          "type": "u3_return_item_status NOT NULL DEFAULT 'Requested'"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 583,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tb_payments",
+      "label": "tb_payments",
+      "row": 5,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "order_id",
+          "type": "integer NOT NULL",
+          "references": "tb_orders.id",
+          "key": "fk"
+        },
+        {
+          "name": "payment_method_id",
+          "type": "integer NOT NULL",
+          "references": "tb_payment_methods.id",
+          "key": "fk"
+        },
+        {
+          "name": "amount",
+          "type": "numeric(10,2) NOT NULL"
+        },
+        {
+          "name": "currency",
+          "type": "char(3) NOT NULL DEFAULT 'MXN'"
+        },
+        {
+          "name": "payment_status",
+          "type": "u3_payment_status NOT NULL DEFAULT 'Pending'"
+        },
+        {
+          "name": "provider",
+          "type": "varchar(60)"
+        },
+        {
+          "name": "provider_reference",
+          "type": "varchar(150)"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "paid_date",
+          "type": "timestamptz"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 604,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tb_refunds",
+      "label": "tb_refunds",
+      "row": 5,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "uk"
+        },
+        {
+          "name": "payment_id",
+          "type": "integer NOT NULL",
+          "references": "tb_payments.id",
+          "key": [
+            "uk",
+            "fk"
+          ]
+        },
+        {
+          "name": "cancellation_id",
+          "type": "integer",
+          "references": "tb_order_cancellations.id",
+          "key": "fk"
+        },
+        {
+          "name": "return_id",
+          "type": "integer",
+          "references": "tb_returns.id",
+          "key": "fk"
+        },
+        {
+          "name": "reason",
+          "type": "u3_refund_reason NOT NULL"
+        },
+        {
+          "name": "amount",
+          "type": "numeric(10,2) NOT NULL"
+        },
+        {
+          "name": "currency",
+          "type": "char(3) NOT NULL DEFAULT 'MXN'"
+        },
+        {
+          "name": "refund_status",
+          "type": "u3_refund_status NOT NULL DEFAULT 'Pending'"
+        },
+        {
+          "name": "provider",
+          "type": "varchar(60)"
+        },
+        {
+          "name": "provider_reference",
+          "type": "varchar(150)"
+        },
+        {
+          "name": "requested_by_user_id",
+          "type": "integer",
+          "references": "tb_users.id",
+          "key": "fk"
+        },
+        {
+          "name": "reason_detail",
+          "type": "varchar(1000)"
+        },
+        {
+          "name": "requested_at",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "processed_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 627,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tb_payment_transaction",
+      "label": "tb_payment_transaction",
+      "row": 5,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "payment_id",
+          "type": "integer NOT NULL",
+          "references": "tb_refunds.payment_id",
+          "key": [
+            "fk",
+            "fk"
+          ]
+        },
+        {
+          "name": "refund_id",
+          "type": "integer",
+          "references": "tb_refunds.id",
+          "key": "fk"
+        },
+        {
+          "name": "transaction_type",
+          "type": "u3_transaction_type NOT NULL"
+        },
+        {
+          "name": "transaction_status",
+          "type": "u3_transaction_status NOT NULL DEFAULT 'Pending'"
+        },
+        {
+          "name": "amount",
+          "type": "numeric(10,2) NOT NULL"
+        },
+        {
+          "name": "currency",
+          "type": "char(3) NOT NULL DEFAULT 'MXN'"
+        },
+        {
+          "name": "provider",
+          "type": "varchar(60)"
+        },
+        {
+          "name": "provider_transaction_id",
+          "type": "varchar(150)"
+        },
+        {
+          "name": "idempotency_key",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "response_code",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "response_message",
+          "type": "varchar(500)"
+        },
+        {
+          "name": "request_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "response_date",
+          "type": "timestamptz"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 663,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tbd_user_payment_methods",
+      "label": "tbd_user_payment_methods",
+      "row": 5,
+      "col": 3,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "bigint DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "user_id",
+          "type": "integer NOT NULL",
+          "references": "tb_users.id",
+          "key": "fk"
+        },
+        {
+          "name": "payment_method_type_id",
+          "type": "integer NOT NULL",
+          "references": "tbc_payment_methods_types.id",
+          "key": "fk"
+        },
+        {
+          "name": "provider",
+          "type": "varchar(60) NOT NULL",
+          "key": "uk"
+        },
+        {
+          "name": "provider_method_ref",
+          "type": "varchar(255) NOT NULL",
+          "key": "uk"
+        },
+        {
+          "name": "label",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "last_four",
+          "type": "char(4)"
+        },
+        {
+          "name": "is_default",
+          "type": "boolean NOT NULL DEFAULT false"
+        },
+        {
+          "name": "status",
+          "type": "boolean NOT NULL DEFAULT true"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 699,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tb_logs",
+      "label": "tb_logs",
+      "row": 6,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "bigint DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "table_name",
+          "type": "varchar(100) NOT NULL DEFAULT ''"
+        },
+        {
+          "name": "operation",
+          "type": "varchar(30) NOT NULL"
+        },
+        {
+          "name": "db_users",
+          "type": "varchar(120) NOT NULL DEFAULT 'api'"
+        },
+        {
+          "name": "description",
+          "type": "text NOT NULL DEFAULT ''"
+        },
+        {
+          "name": "operation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "operation_status",
+          "type": "boolean NOT NULL DEFAULT true"
+        },
+        {
+          "name": "event_id",
+          "type": "uuid NOT NULL DEFAULT gen_random_uuid()",
+          "key": "uk"
+        },
+        {
+          "name": "request_id",
+          "type": "varchar(80)"
+        },
+        {
+          "name": "job_id",
+          "type": "uuid"
+        },
+        {
+          "name": "actor_id",
+          "type": "integer"
+        },
+        {
+          "name": "actor_role",
+          "type": "varchar(30)"
+        },
+        {
+          "name": "occurred_at",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "ip",
+          "type": "inet"
+        },
+        {
+          "name": "engine",
+          "type": "varchar(20)"
+        },
+        {
+          "name": "resource",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "record_id",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "method",
+          "type": "varchar(10)"
+        },
+        {
+          "name": "endpoint",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "before_state",
+          "type": "jsonb"
+        },
+        {
+          "name": "after_state",
+          "type": "jsonb"
+        },
+        {
+          "name": "outcome",
+          "type": "u3_audit_outcome NOT NULL DEFAULT 'SUCCESS'"
+        },
+        {
+          "name": "http_status",
+          "type": "smallint"
+        },
+        {
+          "name": "source",
+          "type": "varchar(30)"
+        },
+        {
+          "name": "duration_ms",
+          "type": "integer"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 723,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tb_u3_schema_migrations",
+      "label": "tb_u3_schema_migrations",
+      "row": 6,
+      "col": 1,
+      "attributes": [
+        {
+          "name": "version",
+          "type": "varchar(120)",
+          "key": "pk"
+        },
+        {
+          "name": "checksum",
+          "type": "varchar(64) NOT NULL"
+        },
+        {
+          "name": "applied_at",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 773,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tb_u3_hybrid_operations",
+      "label": "tb_u3_hybrid_operations",
+      "row": 6,
+      "col": 2,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid DEFAULT gen_random_uuid()",
+          "key": "pk"
+        },
+        {
+          "name": "request_id",
+          "type": "varchar(80) NOT NULL"
+        },
+        {
+          "name": "idempotency_key",
+          "type": "varchar(140) NOT NULL",
+          "key": "uk"
+        },
+        {
+          "name": "operation",
+          "type": "varchar(60) NOT NULL"
+        },
+        {
+          "name": "resource",
+          "type": "varchar(100) NOT NULL"
+        },
+        {
+          "name": "record_id",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "sql_state",
+          "type": "varchar(20) NOT NULL DEFAULT 'PENDING'"
+        },
+        {
+          "name": "nosql_state",
+          "type": "varchar(20) NOT NULL DEFAULT 'PENDING'"
+        },
+        {
+          "name": "status",
+          "type": "u3_hybrid_status NOT NULL DEFAULT 'PENDING'"
+        },
+        {
+          "name": "payload",
+          "type": "jsonb"
+        },
+        {
+          "name": "attempts",
+          "type": "integer NOT NULL DEFAULT 0"
+        },
+        {
+          "name": "last_error",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 780,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tb_u3_simulation_jobs",
+      "label": "tb_u3_simulation_jobs",
+      "row": 6,
+      "col": 3,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid DEFAULT gen_random_uuid()",
+          "key": "pk"
+        },
+        {
+          "name": "job_type",
+          "type": "varchar(40) NOT NULL"
+        },
+        {
+          "name": "parameters",
+          "type": "jsonb NOT NULL"
+        },
+        {
+          "name": "status",
+          "type": "varchar(20) NOT NULL DEFAULT 'PENDING'"
+        },
+        {
+          "name": "requested_by",
+          "type": "integer"
+        },
+        {
+          "name": "request_id",
+          "type": "varchar(80)"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "started_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "finished_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "counts",
+          "type": "jsonb"
+        },
+        {
+          "name": "errors",
+          "type": "jsonb"
+        },
+        {
+          "name": "duration_ms",
+          "type": "integer"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 802,
+          "label": "DDL"
+        }
+      ]
+    }
+  ],
+  "relationships": [],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Alcance del diagrama",
+      "items": [
+        "Todas las columnas y sus tipos provienen del DDL PostgreSQL versionado. Las columnas FK muestran la tabla y campo de destino.",
+        "La cardinalidad y el nombre de las 39 restricciones FK se consultan en el diccionario SQL y la matriz de relaciones; esta vista prioriza campos completos y legibles."
+      ]
+    }
+  ]
+}

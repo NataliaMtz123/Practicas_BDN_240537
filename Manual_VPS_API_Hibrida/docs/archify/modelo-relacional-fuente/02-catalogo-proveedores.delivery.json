@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "9b784ce3-0c2c-4a0d-9e9c-fda587dbf7b0",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\02-catalogo-proveedores.json",
+  "output": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\02-catalogo-proveedores.html",
+  "specification": {
+    "sha256": "bc8b30ce143384e9b38ecd1458d3ae6987292bb1c86f439d4478ba17d911e6f2",
+    "bytes": 6530
+  },
+  "artifact": {
+    "sha256": "afe3874131f62add803bea14bdb87881857fa4073fdaa4528a7273beda70da59",
+    "bytes": 954686
+  }
+}

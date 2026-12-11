@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "044f2d1c-af2f-4c85-a2dc-9749217694ef",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\09-tecnicas-u3.json",
+  "output": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\09-tecnicas-u3.html",
+  "specification": {
+    "sha256": "8432e13861fe864eb29d36942568938cdcaa0c9b4f1cac9c21c60f159329a501",
+    "bytes": 5091
+  },
+  "artifact": {
+    "sha256": "c07c99b9213d616fa65fc85e43368a5f1c3128a901b648db15ef0ee376908665",
+    "bytes": 948262
+  }
+}

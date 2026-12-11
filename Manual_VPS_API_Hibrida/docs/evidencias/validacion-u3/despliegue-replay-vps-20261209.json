@@ -1,0 +1,85 @@
+{
+  "evidence_type": "u3_audit_replay_deployment_and_readiness",
+  "observed_at_utc": "2026-12-09T05:47Z",
+  "host_fingerprint_verified": "SHA256:DkxhmR1yPPNb7n7uqfmm4tYzLGNX6Pr4G9Y4XJ3ytr8",
+  "scope": "Only U3 source files and the U3 REST container were changed. No U2 container was restarted.",
+  "source_transfer": {
+    "files": [
+      "api/Dockerfile",
+      "api/package.json",
+      "api/src/audit/service.js",
+      "api/src/audit/context.js",
+      "api/src/audit/fallback.js",
+      "api/scripts/replay_audit_fallback.js"
+    ],
+    "sha256_verified_before_copy": true,
+    "previous_u3_source_copy": "/home/ubuntu/backups/u3-audit-source-20261209T054004Z"
+  },
+  "database_backup": {
+    "directory": "/home/ubuntu/backups/ecommerce-u3-verified-myphxlXC",
+    "sha256sum_check": "PASS for PostgreSQL dump, MongoDB archive, and PostgreSQL catalog",
+    "postgres_dump_gzip_test": "PASS",
+    "mongo_archive_dry_run": {
+      "collections": {
+        "col_users_adress": 32,
+        "col_products_reviews": 23,
+        "col_shipment_tracking": 25,
+        "col_logs": 519
+      },
+      "documents": 599,
+      "views": [
+        "vw_shipments_in_transit",
+        "vw_logs_denied",
+        "vw_public_reviews",
+        "vw_user_addresses",
+        "vw_seller_reviews"
+      ]
+    },
+    "invalid_partial_backup": "/home/ubuntu/backups/ecommerce-u3-sp4ur3no (not used)"
+  },
+  "deployment": {
+    "service": "u3-api",
+    "action": "Built image and recreated only ecommerce-u3-u3-api-1 with --no-deps",
+    "rollback_image_tag": "ecommerce-u3-u3-api:rollback-20261209",
+    "api_container": "healthy",
+    "postgresql_container": "healthy and not restarted",
+    "graphql_container": "healthy and not restarted",
+    "ready_endpoint": {
+      "http_status": 200,
+      "postgresql": "up",
+      "mongodb": "up"
+    }
+  },
+  "live_replay": {
+    "command": "docker exec ecommerce-u3-u3-api-1 npm run audit:replay",
+    "status": "complete",
+    "postgres_available": true,
+    "mongodb_available": true,
+    "sql_files": 0,
+    "sql_events": 0,
+    "mongo_files": 0,
+    "mongo_events": 0,
+    "errors": [],
+    "interpretation": "Command ran successfully, but no pending fallback events existed; event recovery is not demonstrated."
+  },
+  "unit_2_continuity": {
+    "postgres_ready": true,
+    "mongodb_ping": 1,
+    "graphql_http": 200,
+    "mongo_express_http": 200,
+    "pgadmin_http": 302,
+    "containers_started": {
+      "natalia-nosql-postgres-1": "2026-12-03T11:40:34.784879018Z",
+      "natalia-nosql-mongodb-1": "2026-12-03T11:40:34.85845804Z",
+      "natalia-nosql-pgadmin-1": "2026-12-03T11:40:37.077059346Z",
+      "natalia-nosql-mongo-express-1": "2026-12-03T13:22:19.287967392Z",
+      "natalia-nosql-graphql-1": "2026-12-03T11:40:35.304443616Z"
+    }
+  },
+  "https_checks": {
+    "origin": "curl run from VPS",
+    "health": { "http_status": 200, "tls_verify_result": 0 },
+    "ready": { "http_status": 200, "tls_verify_result": 0 }
+  },
+  "secrets": "No credentials or tokens recorded."
+}

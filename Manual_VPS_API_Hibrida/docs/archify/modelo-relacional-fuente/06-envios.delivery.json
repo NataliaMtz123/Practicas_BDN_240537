@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "cd3b3591-a2c2-466f-ab6c-5444ab029ac7",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\06-envios.json",
+  "output": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\06-envios.html",
+  "specification": {
+    "sha256": "f2879539fd067f2a3aa357f0bafde5f43044cdae72399e81ba38257fdf24bb76",
+    "bytes": 4725
+  },
+  "artifact": {
+    "sha256": "41f23351a3880a664e01233ed4700037f0660bf8d98598c43539b9d3b1ebea22",
+    "bytes": 946448
+  }
+}

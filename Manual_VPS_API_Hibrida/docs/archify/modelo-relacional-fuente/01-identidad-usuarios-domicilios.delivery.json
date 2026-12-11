@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "a7a34227-0c46-485e-bb61-260fbad4fb81",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\01-identidad-usuarios-domicilios.json",
+  "output": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\01-identidad-usuarios-domicilios.html",
+  "specification": {
+    "sha256": "1c8eeb37ffcbd2b48c8399a8da86abde824917e2033a41637900a14b3f6d64d9",
+    "bytes": 7891
+  },
+  "artifact": {
+    "sha256": "ad44427b0965be2d762787aee2f718091d526f8b3272d6661f26346d26ec20b1",
+    "bytes": 961002
+  }
+}

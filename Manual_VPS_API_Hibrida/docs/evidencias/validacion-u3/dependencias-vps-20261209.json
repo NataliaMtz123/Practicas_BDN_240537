@@ -1,0 +1,48 @@
+{
+  "evidence_type": "npm_dependency_security_audit",
+  "audited_at": "2026-12-09",
+  "before": {
+    "mongoose": "8.24.12",
+    "mongodb_driver": "6.20.0",
+    "uuid": "8.3.2",
+    "npm_audit": {
+      "total": 4,
+      "critical": 2,
+      "high": 0,
+      "moderate": 2,
+      "low": 0
+    },
+    "advisories": [
+      "GHSA-qmhq-mh7j-xr7c",
+      "GHSA-77w5-j825-v4qm",
+      "GHSA-w5hq-g745-h8pq"
+    ]
+  },
+  "after": {
+    "mongoose": "9.13.3",
+    "mongodb_driver": "7.9.1",
+    "uuid": "11.1.1",
+    "node_minimum": "20.19.0",
+    "runtime_node": "v22.23.5",
+    "npm_audit": {
+      "total": 0,
+      "critical": 0,
+      "high": 0,
+      "moderate": 0,
+      "low": 0
+    },
+    "unit_tests": "149/149 passed",
+    "python_convert_tests": "3/3 passed",
+    "live_api_ready": "HTTP 200; PostgreSQL and MongoDB up",
+    "live_products_read": "HTTP 200; one item returned; one SUCCESS audit row persisted",
+    "tls_from_vps": "HTTPS /ready HTTP 200; tls_verify_result=0"
+  },
+  "compatibility": "Mongoose 9.13.3 and mongodb driver 7.9.1 declare Node >=20.19.0; deployed container runs Node 22.23.5. The locked project tests passed before redeploy; readiness and a real read-only products request passed after redeploy.",
+  "mitigation_note": "The application uses mongodb:// service URIs, not mongodb+srv://. The driver upgrade also includes the patched driver branch.",
+  "sources": [
+    "https://github.com/mongodb/node-mongodb-native/security/advisories/GHSA-qmhq-mh7j-xr7c",
+    "https://github.com/mongodb/node-mongodb-native/security/advisories/GHSA-77w5-j825-v4qm",
+    "https://github.com/uuidjs/uuid/security/advisories/GHSA-w5hq-g745-h8pq",
+    "https://github.com/Automattic/mongoose/releases"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "0fb2e675-d5a0-478e-b9db-c56eb1390063",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\05-pagos-transacciones.json",
+  "output": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\05-pagos-transacciones.html",
+  "specification": {
+    "sha256": "356fc6bc4e0e0ab380ce240d87bcca1e86a4c491bb784161d73ebfcadc8acb3d",
+    "bytes": 10333
+  },
+  "artifact": {
+    "sha256": "54becab8617f8e83d10d5ba1398ceb26496745ad567c170f0a244c36b0d8d7f9",
+    "bytes": 972563
+  }
+}

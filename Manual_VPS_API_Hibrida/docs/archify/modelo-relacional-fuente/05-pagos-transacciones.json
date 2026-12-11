@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Modelo relacional U3 - pagos transacciones",
+    "locale": "es",
+    "output": "docs/archify/modelo-relacional-fuente/05-pagos-transacciones.html",
+    "quality_profile": "standard",
+    "repository": {
+      "url": "https://github.com/NataliaMtz123/Practicas_BDN_240537.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "46465fffc27bfe13a0740cb701d53ba67636310a"
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 72,
+    "gapY": 46,
+    "rowH": 17
+  },
+  "entities": [
+    {
+      "id": "tbc_payment_methods_types",
+      "label": "tbc_payment_methods_types",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "code",
+          "type": "varchar(30) NOT NULL",
+          "key": "uk"
+        },
+        {
+          "name": "description",
+          "type": "text NOT NULL"
+        },
+        {
+          "name": "status",
+          "type": "boolean NOT NULL DEFAULT true"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 275,
+          "label": "DDL"
+        }
+      ],
+      "tag": "Entidad principal"
+    },
+    {
+      "id": "tb_payment_methods",
+      "label": "tb_payment_methods",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "name",
+          "type": "varchar(60) NOT NULL",
+          "key": "uk"
+        },
+        {
+          "name": "description",
+          "type": "varchar(255)"
+        },
+        {
+          "name": "status",
+          "type": "boolean NOT NULL DEFAULT true"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 288,
+          "label": "DDL"
+        }
+      ],
+      "tag": "Entidad principal"
+    },
+    {
+      "id": "tb_payments",
+      "label": "tb_payments",
+      "row": 2,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "order_id",
+          "type": "integer NOT NULL",
+          "references": "tb_orders.id",
+          "key": "fk"
+        },
+        {
+          "name": "payment_method_id",
+          "type": "integer NOT NULL",
+          "references": "tb_payment_methods.id",
+          "key": "fk"
+        },
+        {
+          "name": "amount",
+          "type": "numeric(10,2) NOT NULL"
+        },
+        {
+          "name": "currency",
+          "type": "char(3) NOT NULL DEFAULT 'MXN'"
+        },
+        {
+          "name": "payment_status",
+          "type": "u3_payment_status NOT NULL DEFAULT 'Pending'"
+        },
+        {
+          "name": "provider",
+          "type": "varchar(60)"
+        },
+        {
+          "name": "provider_reference",
+          "type": "varchar(150)"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "paid_date",
+          "type": "timestamptz"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 604,
+          "label": "DDL"
+        }
+      ],
+      "tag": "Entidad principal"
+    },
+    {
+      "id": "tb_payment_transaction",
+      "label": "tb_payment_transaction",
+      "row": 3,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "payment_id",
+          "type": "integer NOT NULL",
+          "references": "tb_refunds.payment_id",
+          "key": [
+            "fk",
+            "fk"
+          ]
+        },
+        {
+          "name": "refund_id",
+          "type": "integer",
+          "references": "tb_refunds.id",
+          "key": "fk"
+        },
+        {
+          "name": "transaction_type",
+          "type": "u3_transaction_type NOT NULL"
+        },
+        {
+          "name": "transaction_status",
+          "type": "u3_transaction_status NOT NULL DEFAULT 'Pending'"
+        },
+        {
+          "name": "amount",
+          "type": "numeric(10,2) NOT NULL"
+        },
+        {
+          "name": "currency",
+          "type": "char(3) NOT NULL DEFAULT 'MXN'"
+        },
+        {
+          "name": "provider",
+          "type": "varchar(60)"
+        },
+        {
+          "name": "provider_transaction_id",
+          "type": "varchar(150)"
+        },
+        {
+          "name": "idempotency_key",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "response_code",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "response_message",
+          "type": "varchar(500)"
+        },
+        {
+          "name": "request_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "response_date",
+          "type": "timestamptz"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 663,
+          "label": "DDL"
+        }
+      ],
+      "tag": "Entidad principal"
+    },
+    {
+      "id": "tbd_user_payment_methods",
+      "label": "tbd_user_payment_methods",
+      "row": 4,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "bigint DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "user_id",
+          "type": "integer NOT NULL",
+          "references": "tb_users.id",
+          "key": "fk"
+        },
+        {
+          "name": "payment_method_type_id",
+          "type": "integer NOT NULL",
+          "references": "tbc_payment_methods_types.id",
+          "key": "fk"
+        },
+        {
+          "name": "provider",
+          "type": "varchar(60) NOT NULL",
+          "key": "uk"
+        },
+        {
+          "name": "provider_method_ref",
+          "type": "varchar(255) NOT NULL",
+          "key": "uk"
+        },
+        {
+          "name": "label",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "last_four",
+          "type": "char(4)"
+        },
+        {
+          "name": "is_default",
+          "type": "boolean NOT NULL DEFAULT false"
+        },
+        {
+          "name": "status",
+          "type": "boolean NOT NULL DEFAULT true"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 699,
+          "label": "DDL"
+        }
+      ],
+      "tag": "Entidad principal"
+    },
+    {
+      "id": "tb_orders",
+      "label": "tb_orders",
+      "sublabel": "referencia de clave",
+      "tag": "Contexto",
+      "row": 5,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 327,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tb_refunds",
+      "label": "tb_refunds",
+      "sublabel": "referencia de clave",
+      "tag": "Contexto",
+      "row": 6,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "uk"
+        },
+        {
+          "name": "payment_id",
+          "type": "integer NOT NULL",
+          "key": "uk"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 627,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tb_users",
+      "label": "tb_users",
+      "sublabel": "referencia de clave",
+      "tag": "Contexto",
+      "row": 7,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 179,
+          "label": "DDL"
+        }
+      ]
+    }
+  ],
+  "relationships": [],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Lectura de las referencias",
+      "items": [
+        "Las entidades principales muestran todos sus campos f?sicos y tipos del DDL; las columnas FK indican tabla y campo destino.",
+        "Las tablas marcadas como contexto muestran las claves necesarias para leer referencias externas. La cardinalidad y nombres de restricciones se detallan en el diccionario SQL."
+      ]
+    }
+  ]
+}

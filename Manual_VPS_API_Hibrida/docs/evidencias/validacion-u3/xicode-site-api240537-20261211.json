@@ -1,0 +1,75 @@
+{
+  "fecha_utc": "2026-12-11T06:00:49Z",
+  "metodo": "curl y OpenSSL desde el VPS, sin desactivar verificacion TLS",
+  "servidor": "xicode.site",
+  "dns_ipv4": "148.113.247.81",
+  "certificado_tls": {
+    "subject": "CN=xicode.site",
+    "issuer": "Let's Encrypt YE2",
+    "not_before_utc": "2026-12-03T02:56:58Z",
+    "not_after_utc": "2027-03-03T02:56:57Z",
+    "curl_verificacion_predeterminada": "aceptada"
+  },
+  "rutas": {
+    "https://xicode.site/api240537/": {
+      "http": 308,
+      "location": "/api240537/docs/"
+    },
+    "https://xicode.site/api240537/docs/": 200,
+    "https://xicode.site/api240537/docs/swagger-ui.css": 200,
+    "https://xicode.site/api240537/openapi.json": 200,
+    "https://xicode.site/api240537/health": 200,
+    "https://xicode.site/api240537/ready": 200,
+    "https://xicode.site/api240537/api/v1/hybrid/consistency": 401,
+    "https://xicode.site/api240537/graphql": {
+      "http": 200,
+      "respuesta": {
+        "data": {
+          "mensaje": "API GraphQL de la Unidad 3 funcionando correctamente"
+        }
+      }
+    },
+    "https://api240537.148-113-247-81.sslip.io/ready": 200
+  },
+  "openapi": {
+    "paths": 82,
+    "schemas": 61,
+    "server_publicado": "https://xicode.site/api240537"
+  },
+  "nginx": {
+    "config_test": "nginx -t aprobado antes de reload",
+    "cambio": "include dedicado dentro del server TLS existente; root estatico preservado"
+  },
+  "despliegue_rest": {
+    "servicio": "u3-api",
+    "compose_config": "valido",
+    "build": "completado; npm ci reporto cero vulnerabilidades en 153 paquetes",
+    "recreacion": "solo u3-api, --no-deps",
+    "estado": "healthy"
+  },
+  "compose_entrypoints": {
+    "vps_version": "Docker Compose v5.6.0",
+    "root_docker_compose_yml": "config --quiet valido",
+    "deploy_docker_compose_yml": "config --quiet valido",
+    "servicios_igual_que_manifiesto_activo": [
+      "u3-postgres",
+      "u3-api",
+      "u3-graphql"
+    ],
+    "accion": "solo se validaron los manifiestos; no se ejecutó up mediante los wrappers"
+  },
+  "unidad_2": {
+    "contenedores": [
+      "natalia-nosql-postgres-1",
+      "natalia-nosql-mongodb-1",
+      "natalia-nosql-pgadmin-1",
+      "natalia-nosql-mongo-express-1",
+      "natalia-nosql-graphql-1"
+    ],
+    "resultado": "todos continuaron activos; Docker reporto Up 7 days durante la verificacion"
+  },
+  "limitaciones": [
+    "No se dispuso de control de navegador externo para Try it out ni para capturas de Swagger/GraphQL.",
+    "La verificacion de rutas se hizo desde el VPS hacia el dominio publico y no sustituye capturas de interfaz solicitadas por la guia."
+  ]
+}

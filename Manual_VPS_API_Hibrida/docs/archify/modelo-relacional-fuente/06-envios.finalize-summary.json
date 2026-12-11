@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "erd",
+  "quality": "standard",
+  "specification": {
+    "path": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\06-envios.json",
+    "sha256": "f2879539fd067f2a3aa357f0bafde5f43044cdae72399e81ba38257fdf24bb76",
+    "bytes": 4725
+  },
+  "artifact": {
+    "path": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\06-envios.html",
+    "sha256": "41f23351a3880a664e01233ed4700037f0660bf8d98598c43539b9d3b1ebea22",
+    "bytes": 946448
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\06-envios.finalize.json",
+    "summaryReceipt": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\06-envios.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\06-envios.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "46465fffc27bfe13a0740cb701d53ba67636310a",
+    "count": 3
+  },
+  "visualReview": "not-requested",
+  "durationMs": 5039,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

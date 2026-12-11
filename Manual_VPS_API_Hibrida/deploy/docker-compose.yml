@@ -1,0 +1,6 @@
+# Deployment entry point included by ../docker-compose.yml.
+# Compose v2.20+ resolves this file and its included legacy source with their
+# own directories, preserving build contexts, external network and volume IDs.
+name: ecommerce-u3
+include:
+  - path: ../docker-compose.u3.yml

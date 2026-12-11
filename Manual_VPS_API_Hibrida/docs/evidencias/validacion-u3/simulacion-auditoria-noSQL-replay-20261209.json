@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "date_utc": "2026-12-09T09:44:23.895Z",
+  "requirement": "Guide U3, phase F p. 9; phases C, G and I supporting checks",
+  "method": "Authenticated REST calls to the U3 API from its container. Temporary superadmin created with the existing sp_registrar_usuario procedure using the application DB login; a cryptographically random password and JWT remain in process memory only.",
+  "plan": {
+    "users": 0,
+    "products": 0,
+    "orders": 0,
+    "addresses": 1,
+    "reviews": 1,
+    "tracking": 1,
+    "seed": 240538,
+    "batchSize": 50
+  },
+  "requested_total": 3,
+  "steps": {
+    "login": {
+      "http": 200,
+      "role": "superadmin",
+      "request_id": "req-cc5934e3-2d9c-432f-84de-9e95bf12d52e"
+    },
+    "jwt": {
+      "claims_valid": true,
+      "role": "superadmin"
+    },
+    "auth_me": {
+      "http": 200,
+      "request_id": "req-024d0328-062b-4fa2-aff9-64e93e2b9f81",
+      "role": "superadmin"
+    },
+    "missing_token": {
+      "http": 401,
+      "request_id": "req-b138e8a6-d22a-4437-a2aa-ac97160732a5"
+    },
+    "tampered_token": {
+      "http": 401,
+      "request_id": "req-5aa6c98d-d82f-4b78-a82f-c452f5c7873b"
+    },
+    "simulation_statistics": {
+      "http": 200,
+      "request_id": "req-0e3b1788-1af4-49fa-ab55-f043bc4cceba",
+      "has_sql": true,
+      "has_nosql": true
+    },
+    "dry_run": {
+      "http": 200,
+      "total": 3,
+      "plan": {
+        "users": 0,
+        "products": 0,
+        "orders": 0,
+        "addresses": 1,
+        "reviews": 1,
+        "tracking": 1
+      },
+      "effective_batch_size": 50,
+      "limits": {
+        "maxUsers": 5000,
+        "maxProducts": 2000,
+        "maxOrders": 5000,
+        "maxAddresses": 5000,
+        "maxReviews": 5000,
+        "maxTracking": 5000,
+        "batchSize": 200,
+        "syncLimit": 500
+      }
+    },
+    "submit": {
+      "http": 202,
+      "request_id": "req-7f9495d2-5163-42c0-83ea-80958759010a",
+      "accepted": true,
+      "total": 3
+    },
+    "log_query": {
+      "http": 200,
+      "request_id": "req-437b1cef-fee0-4a50-adfc-594df95afc0e"
+    },
+    "superadmin_simulation_gate": {
+      "service_test": "previous SIM-05 buyer/admin denied; current superadmin dryRun and job accepted"
+    },
+    "revoked_session": {
+      "http": 403,
+      "rejected": true,
+      "request_id": "req-e01ec91e-a47d-4663-b123-2d9179bc04f2"
+    }
+  },
+  "account": {
+    "role": "superadmin",
+    "password_stored_or_printed": false,
+    "database_superuser": false,
+    "database_identity": "u3_api",
+    "procedures": "sp_registrar_usuario / sp_soft_delete_user",
+    "creation_request_id": "30dea35f-f179-4680-ac35-960efa862ab0",
+    "id": 16641,
+    "email_domain": "example.invalid",
+    "creation_audit": {
+      "events": 1,
+      "unattributed_system_creation": true,
+      "hash_redacted": true
+    },
+    "deactivation_request_id": "0ca94cf4-e377-4424-bc03-e688a311a10d",
+    "deactivated": true,
+    "token_version_after": 1,
+    "deactivation_audit": {
+      "events": 1,
+      "actor_and_operation": true
+    },
+    "token_printed_or_stored": false
+  },
+  "result": "FAIL",
+  "before": {
+    "sql": {
+      "users": 10460,
+      "people": 10439,
+      "products": 15365,
+      "product_categories": 36014,
+      "product_providers": 413,
+      "orders": 174,
+      "order_items": 343,
+      "sql_logs": 164479,
+      "simulation_jobs": 36
+    },
+    "mongo": {
+      "col_users_adress": 232,
+      "col_products_reviews": 423,
+      "col_shipment_tracking": 175,
+      "col_logs": 519
+    },
+    "mongo_simulation": {
+      "col_users_adress": 209,
+      "col_products_reviews": 409,
+      "col_shipment_tracking": 157
+    }
+  },
+  "simulation_request_id": "req-7f9495d2-5163-42c0-83ea-80958759010a",
+  "job_id": "956ceb54-0356-496e-b417-459ca379865d",
+  "job": {
+    "id": "956ceb54-0356-496e-b417-459ca379865d",
+    "type": "full",
+    "status": "COMPLETED",
+    "request_id": "req-7f9495d2-5163-42c0-83ea-80958759010a",
+    "created_at": "2026-12-09T09:44:50.685Z",
+    "finished_at": "2026-12-09T09:44:50.759Z",
+    "duration_ms": 67,
+    "parameters": {
+      "plan": {
+        "users": 0,
+        "orders": 0,
+        "reviews": 1,
+        "products": 0,
+        "tracking": 1,
+        "addresses": 1
+      },
+      "seed": 240538,
+      "async": true,
+      "users": 0,
+      "orders": 0,
+      "reviews": 1,
+      "products": 0,
+      "tracking": 1,
+      "addresses": 1,
+      "batchSize": 50
+    },
+    "counts": {
+      "run": "886718e7",
+      "seed": 240538,
+      "reviews": {
+        "inserted": 1,
+        "requested": 1
+      },
+      "tracking": {
+        "inserted": 1,
+        "requested": 1
+      },
+      "addresses": {
+        "inserted": 1,
+        "requested": 1
+      },
+      "batchSize": 50
+    },
+    "errors": []
+  },
+  "simulation_audit_request_id_matches_job": true,
+  "after": {
+    "sql": {
+      "users": 10461,
+      "people": 10440,
+      "products": 15365,
+      "product_categories": 36014,
+      "product_providers": 413,
+      "orders": 174,
+      "order_items": 343,
+      "sql_logs": 164495,
+      "simulation_jobs": 37
+    },
+    "mongo": {
+      "col_users_adress": 233,
+      "col_products_reviews": 424,
+      "col_shipment_tracking": 176,
+      "col_logs": 519
+    },
+    "mongo_simulation": {
+      "col_users_adress": 210,
+      "col_products_reviews": 410,
+      "col_shipment_tracking": 158
+    }
+  },
+  "generated": {
+    "sql": {
+      "users": 0,
+      "people": 0,
+      "products": 0,
+      "product_category_links": 0,
+      "product_provider_links": 0,
+      "orders": 0,
+      "orders_with_items": 0,
+      "order_items": 0,
+      "incoherent_orders": 0
+    },
+    "mongodb": {
+      "addresses": 1,
+      "reviews": 1,
+      "tracking": 1
+    },
+    "references": {
+      "addresses": {
+        "documents": 1,
+        "unresolved_users": 0
+      },
+      "reviews": {
+        "documents": 1,
+        "unresolved_users": 0,
+        "unresolved_products_or_sku_mismatch": 0,
+        "invalid_ratings": 0
+      },
+      "tracking": {
+        "documents": 1,
+        "unresolved_orders": 0,
+        "invalid_seller_order_links": 0,
+        "invalid_or_nonchronological_events": 0
+      }
+    }
+  },
+  "simulation_audit": {
+    "sql_outcomes": [
+      {
+        "outcome": "SUCCESS",
+        "total": 5
+      },
+      {
+        "outcome": "PENDING",
+        "total": 1
+      }
+    ],
+    "mongo_events": 0,
+    "mongo_request_id_preserved": true,
+    "secret_value_in_projected_audit": false,
+    "pending_recorded": true
+  },
+  "execution_scope_note": "El trabajo pequeno termino y fue auditado en SQL. Los tres eventos Mongo quedaron inicialmente en contingencia durable; se reprocesaron despues conservando _id, request_id y job_id. Ver la evidencia separada de replay."
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "3f808c73-9768-4beb-9965-499dc9a57aee",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\07-cancelaciones-devoluciones.json",
+  "output": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\07-cancelaciones-devoluciones.html",
+  "specification": {
+    "sha256": "25d0bdcae2c35b8352c8c28abb67c96cee890458a6d3fbaa1655e1536ebd65c5",
+    "bytes": 12236
+  },
+  "artifact": {
+    "sha256": "26d085f82b4a43ca6a024f2aa03f57b462cf225c550f3b742a732d72b373bdd4",
+    "bytes": 980477
+  }
+}

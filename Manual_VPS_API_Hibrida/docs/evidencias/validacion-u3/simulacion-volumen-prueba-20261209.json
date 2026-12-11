@@ -1,0 +1,29 @@
+{
+  "fecha_consulta_utc": "2026-12-09",
+  "fuente": "lectura de solo lectura de tb_u3_simulation_jobs y evidencia HTTP académica del 2026-12-08",
+  "objetivo": "Distinguir ejecuciones sintéticas pequeñas ya realizadas de una carga masiva representativa; no repetir la simulación anterior.",
+  "job_comprobado": {
+    "id": "7c6052e5-9419-40ac-9027-029c4b13ef0b",
+    "job_type": "full",
+    "status": "COMPLETED",
+    "request_id": "req-14c49b1a-9831-4beb-9704-62234f816422",
+    "created_at_utc": "2026-12-08T06:08:23.237Z",
+    "seed": 240537,
+    "solicitado": {"users": 1, "products": 1, "orders": 1, "addresses": 1, "reviews": 1, "tracking": 1},
+    "generado": {
+      "users": 1,
+      "people": 1,
+      "products": 1,
+      "product_provider_category_links": 2,
+      "orders": 1,
+      "order_items": 2,
+      "addresses": 1,
+      "reviews": 1,
+      "tracking": 1
+    },
+    "duration_ms": 434
+  },
+  "casos_SIM": "La evidencia HTTP del 2026-12-08 registra respuestas esperadas para SIM-01..SIM-05; las solicitudes de creación usan cantidades de 1 y SIM-04 incluye dryRun. No se presenta como carga masiva.",
+  "resultado": "COMPLETED_SMALL_SYNTHETIC_RUN",
+  "limitacion": "No hay credencial superadmin temporal disponible en el checkout local (tests/.secrets y .env no existen). Por política no se derivó ni publicó una credencial desde el VPS. Una carga representativa con dryRun:false queda pendiente de una identidad superadmin autorizada disponible por canal seguro."
+}

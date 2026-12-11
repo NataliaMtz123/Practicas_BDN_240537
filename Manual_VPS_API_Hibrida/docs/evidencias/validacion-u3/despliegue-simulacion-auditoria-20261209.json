@@ -1,0 +1,43 @@
+{
+  "verified_at_utc": "2026-12-09T09:59:21Z",
+  "scope": "Unidad 3 REST únicamente",
+  "source_sha256": {
+    "api/src/services/simulation.service.js": "30e850b457a5c70b9d37c73e391c59b3793f9944c78bd9d1c6e56c9f36939b8d",
+    "api/src/audit/fallback.js": "86db920d76e0548adb06fb2aa071f997840010e5f8cfe31a74b26ebbcea6abbb"
+  },
+  "source_backups": [
+    "/home/ubuntu/backups/u3-simulation-source-20261209T092408Z",
+    "/home/ubuntu/backups/u3-simulation-audit-source-20261209T093744Z",
+    "/home/ubuntu/backups/u3-simulation-audit-replay-source-20261209T094936Z"
+  ],
+  "service": {
+    "container": "ecommerce-u3-u3-api-1",
+    "container_id": "b0116bc68c9d87fe3324223330b01fe1f0079c9d1f84fab732ab2bb456d087d1",
+    "image_id": "sha256:23a1133b96901583f197f8af5b7a9141a8996a3df383224864178ee25927c819",
+    "status": "running",
+    "health": "healthy",
+    "host_binding": "127.0.0.1:3002->3000/tcp"
+  },
+  "readiness": {
+    "http": 200,
+    "status": "ready",
+    "postgres_database": "ecommerce_u3",
+    "mongodb_database": "db_test_u3"
+  },
+  "unit_2_containers": {
+    "status": "all five up; each reported Up 5 days",
+    "names": [
+      "natalia-nosql-mongo-express-1",
+      "natalia-nosql-graphql-1",
+      "natalia-nosql-pgadmin-1",
+      "natalia-nosql-mongodb-1",
+      "natalia-nosql-postgres-1"
+    ]
+  },
+  "notes": [
+    "Only the U3 REST container was recreated during this deployment.",
+    "The current code preserves the U3-only split; no U2 container was restarted.",
+    "Simulation audit events for Mongo collections are written with validator-approved operation Create and share event_id with the SQL audit row.",
+    "The replay compatibility normalization maps legacy pending simulation audit operation SIMULATION to Create while preserving _id, request_id, and job_id."
+  ]
+}

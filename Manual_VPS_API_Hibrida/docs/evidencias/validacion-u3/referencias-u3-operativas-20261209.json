@@ -1,0 +1,43 @@
+{
+  "fecha_utc": "2026-12-09",
+  "alcance": "Solo documentos U3 cuyo source es api, graphql, simulation o isolated_test; consultas de solo lectura a ecommerce_u3 y db_test_u3 desde el contenedor REST. Documentos historicos U2 no forman parte de esta asociacion.",
+  "metodo": "Consulta read-only con cliente PostgreSQL/Mongoose ya configurado en el contenedor U3. Se compararon las referencias Mongo con conjuntos de IDs de las tablas SQL U3, no por igualdad con IDs U2.",
+  "referencias": {
+    "col_users_adress": {
+      "source_counts": {"api": 7, "graphql": 6, "simulation": 9},
+      "documentos": 22,
+      "user_id_bson_types": {"int": 22},
+      "usuarios_existentes_en_tb_users": 22,
+      "invalid_or_unresolved": 0
+    },
+    "col_products_reviews": {
+      "source_counts": {"api": 4, "simulation": 9},
+      "documentos": 13,
+      "user_id_bson_types": {"int": 13},
+      "product_id_bson_types": {"int": 13},
+      "usuarios_existentes_en_tb_users": 13,
+      "productos_existentes_en_tb_products": 13,
+      "invalid_or_unresolved": 0,
+      "graphql_sourced_documents": 0
+    },
+    "col_shipment_tracking": {
+      "source_counts": {"api": 8, "simulation": 7},
+      "documentos": 15,
+      "order_id_bson_types": {"int": 15},
+      "seller_order_id_bson_types": {"int": 4, "missing": 11},
+      "orders_existentes_en_tb_orders_por_order_id": 15,
+      "documentos_solo_con_seller_order_id": 0,
+      "seller_order_id_y_order_id_presentes": 4,
+      "invalid_or_unresolved_por_order_id": 0,
+      "graphql_sourced_documents": 0
+    }
+  },
+  "totales": {
+    "documentos_funcionales_u3": 50,
+    "referencias_validas": 50,
+    "referencias_invalidas_o_no_resueltas": 0
+  },
+  "regla_seller_order_id": "No se traduce a order_id. Para documentos U3 la relacion se valida exclusivamente por el campo canonico order_id; cuatro documentos contienen ademas seller_order_id y no se usa ese campo como FK U3.",
+  "resultado": "PASS",
+  "limite": "La validacion cubre los documentos U3 existentes al momento de consulta. Hubo documentos REST, GraphQL y simulacion en domicilios; reseñas y seguimientos presentes fueron REST o simulacion, sin datos source=graphql en esas colecciones. No acredita por si sola cada ruta API ni sus controles de autorizacion."
+}

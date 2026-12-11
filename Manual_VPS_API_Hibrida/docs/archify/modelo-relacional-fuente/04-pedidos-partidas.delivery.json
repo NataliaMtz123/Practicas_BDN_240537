@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "8c98e65e-9f3d-4087-93fa-6bc94b04a6f1",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\04-pedidos-partidas.json",
+  "output": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\04-pedidos-partidas.html",
+  "specification": {
+    "sha256": "b0cd237621c4bcd67417f36ebf7740af67a4ebb889512e6c805c3a61425a5b9e",
+    "bytes": 5681
+  },
+  "artifact": {
+    "sha256": "c87cb363b2fbcaee0d7978720fcc3da59873ba9fe142b413ec9bde84a03d1a0f",
+    "bytes": 950265
+  }
+}

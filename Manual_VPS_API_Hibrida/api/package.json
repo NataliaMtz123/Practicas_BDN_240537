@@ -1,0 +1,35 @@
+{
+  "name": "ecommerce-u3-api",
+  "version": "3.0.0",
+  "private": true,
+  "description": "API REST híbrida SQL-NoSQL E-Commerce · Unidad 3 · UTXJ",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "openapi:export": "node src/docs/export-openapi.js && node src/docs/export-openapi-yaml.js",
+    "test": "node ../tests/run_all.js",
+    "audit:replay": "node scripts/replay_audit_fallback.js"
+  },
+  "dependencies": {
+    "bcryptjs": "2.4.3",
+    "compression": "1.8.2",
+    "cors": "2.8.5",
+    "dotenv": "16.4.7",
+    "express": "4.22.3",
+    "express-rate-limit": "7.5.0",
+    "helmet": "8.0.0",
+    "jsonwebtoken": "9.0.2",
+    "mongoose": "9.13.3",
+    "pg": "8.13.1",
+    "sequelize": "6.37.8",
+    "swagger-ui-express": "5.0.1",
+    "zod": "4.6.7"
+  },
+  "overrides": {
+    "uuid": "11.1.1"
+  }
+}

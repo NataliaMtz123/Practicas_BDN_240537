@@ -1,0 +1,13 @@
+{
+  "checked_at_utc": "2026-12-11T06:23:00Z",
+  "repository": "nataliamtz123/Practicas_BDN_240537",
+  "visibility": "public",
+  "authenticated_connection_permissions": {
+    "admin": false,
+    "maintain": false,
+    "push": true
+  },
+  "sensitive_history": "Base_Final.sql sigue disponible en una revisión anterior del historial según la inspección local ya documentada.",
+  "actions_taken": [],
+  "result": "El criterio de repositorio privado sigue bloqueado. No se cambió visibilidad, no se reescribió historial, no hubo push ni merge. El propietario debe autorizar esas acciones por separado."
+}
