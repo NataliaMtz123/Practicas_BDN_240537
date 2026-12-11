@@ -2,6 +2,8 @@
 
 La guía oficial, fase C (p. 5), distingue la identidad de negocio, el JWT y las cuentas técnicas de conexión. Las rutas se definen en `api/src/routes/`; la propiedad se verifica en los servicios. Esta tabla resume las reglas observables en el código y las pruebas, no concede permisos de base de datos al usuario de negocio.
 
+Las [identidades académicas vigentes](../../README.md#cuentas-académicas-de-prueba) usan `@xicode.com`. Para demostrar propiedad, compara las operaciones de `seller1@xicode.com` y `seller2@xicode.com` sobre pedidos distintos, o las de `buyer1@xicode.com` y `buyer2@xicode.com` sobre recursos propios y ajenos.
+
 | Capacidad | not_registered | common | buyer | seller | support | admin | superadmin |
 |---|---|---|---|---|---|---|---|
 | Login y registro público | Login; registro solo con rol público permitido | Login | Login | Login | Login | Login | Login |

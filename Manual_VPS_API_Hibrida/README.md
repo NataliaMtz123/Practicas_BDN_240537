@@ -55,6 +55,31 @@
 
 Enlaces complementarios de prueba: [Documentación](https://xicode.site/api240537/) · [Productos](https://xicode.site/api240537/api/v1/products?limit=1) · [OpenAPI YAML](docs/openapi.yaml) · [Enlace SSLIP compatible de GraphQL U2](https://graphql240537.148-113-247-81.sslip.io/graphql).
 
+## Cuentas académicas de prueba
+
+| Usuario | Correo electrónico | Rol | Contraseña |
+|---|---|---|---|
+| u3_superadmin | superadmin@xicode.com | superadmin | Almacén privado |
+| u3_admin | admin@xicode.com | admin | Almacén privado |
+| u3_seller1 | seller1@xicode.com | seller | Almacén privado |
+| u3_seller2 | seller2@xicode.com | seller | Almacén privado |
+| u3_buyer1 | buyer1@xicode.com | buyer | Almacén privado |
+| u3_buyer2 | buyer2@xicode.com | buyer | Almacén privado |
+| u3_support | support@xicode.com | support | Almacén privado |
+| u3_common | common@xicode.com | common | Almacén privado |
+| Visitante | No requiere correo | not_registered | No requiere contraseña |
+
+Los correos son identificadores académicos de autenticación. En Swagger, selecciona el servidor `https://xicode.site/api240537` y ejecuta `POST /api/v1/auth/login` con `identifier` y la contraseña del almacén privado.
+
+```json
+{
+  "identifier": "buyer1@xicode.com",
+  "password": "<CONTRASEÑA_DEL_ALMACÉN_PRIVADO>"
+}
+```
+
+Pega el valor de `token` en **Authorize** de Swagger. En **Headers** de Apollo Sandbox U3, usa `Authorization: Bearer <JWT>`. Para probar el rol visitante, deja el encabezado vacío.
+
 ## Índice navegable
 
 1. [Descripción del proyecto](#1-descripción-del-proyecto)

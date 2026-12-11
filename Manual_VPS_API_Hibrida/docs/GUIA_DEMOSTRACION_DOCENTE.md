@@ -30,7 +30,7 @@ query FiltroYPagina($producto: Int!, $pagina: Int!) {
 }
 ```
 
-Para **GQL-02**, inicia sesión en `/api240537/api/v1/auth/login` con un `buyer` académico autorizado. En **Headers** de Sandbox U3, añade `Authorization: Bearer <JWT>` y un `X-Request-Id` distinto para cada ejecución. En U2, el ejemplo de alta usa un permiso Bearer U2 que permita escribir sobre el titular. El JWT de U3 se usa únicamente en U3.
+Para **GQL-02**, inicia sesión en `/api240537/api/v1/auth/login` con `buyer1@xicode.com` como `identifier` y la contraseña del almacén privado. Usa `buyer2@xicode.com` para la prueba de propiedad y `seller1@xicode.com` para la denegación por rol descrita debajo. En **Headers** de Sandbox U3, añade `Authorization: Bearer <JWT>` y un `X-Request-Id` distinto para cada ejecución. En U2, el ejemplo de alta usa un permiso Bearer U2 que permita escribir sobre el titular. El JWT de U3 se usa únicamente en U3. Consulta las [ocho identidades vigentes](../README.md#cuentas-académicas-de-prueba).
 
 ```graphql
 mutation AltaSintetica($domicilio: AddressInput!) {

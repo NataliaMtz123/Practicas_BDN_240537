@@ -27,12 +27,12 @@ const FORBIDDEN = "FORBIDDEN";
 const UNAVAILABLE = "DATA_SOURCE_UNAVAILABLE";
 
 const ACTORS = {
-  superadmin: { id: 1, subject: "1", role: "superadmin", email: "superadmin@demo.local", authenticated: true },
-  admin: { id: 2, subject: "2", role: "admin", email: "admin@demo.local", authenticated: true },
-  support: { id: 3, subject: "3", role: "support", email: "support@demo.local", authenticated: true },
+  superadmin: { id: 1, subject: "1", role: "superadmin", email: "superadmin@xicode.com", authenticated: true },
+  admin: { id: 2, subject: "2", role: "admin", email: "admin@xicode.com", authenticated: true },
+  support: { id: 3, subject: "3", role: "support", email: "support@xicode.com", authenticated: true },
   seller: { id: 10, subject: "10", role: "seller", email: "seller@demo.local", authenticated: true },
   buyer: { id: 20, subject: "20", role: "buyer", email: "buyer@demo.local", authenticated: true },
-  common: { id: 30, subject: "30", role: "common", email: "common@demo.local", authenticated: true },
+  common: { id: 30, subject: "30", role: "common", email: "common@xicode.com", authenticated: true },
   anonymous: auth.ANONYMOUS
 };
 

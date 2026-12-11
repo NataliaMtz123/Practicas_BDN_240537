@@ -63,14 +63,14 @@ def main():
 
     for identity, role in {"superadmin":"superadmin", "admin":"admin", "seller1":"seller", "seller2":"seller",
                            "buyer1":"buyer", "buyer2":"buyer", "support":"support", "common":"common"}.items():
-        address = identity + "@demo.local"
+        address = identity + "@xicode.com"
         body, _, ok = check("AU-01", identity, "POST", "/auth/login", 200,
                             {"identifier": address, "password": credentials[address]},
                             lambda v: v.get("token") and v.get("user", {}).get("role") == role)
         if ok:
             tokens[identity], users[identity] = body["token"], body["user"]["id"]
     check("AU-02", "anonimo", "POST", "/auth/login", 401,
-          {"identifier": "common@demo.local", "password": secrets.token_hex(30)})
+          {"identifier": "common@xicode.com", "password": secrets.token_hex(30)})
     rest("AU-03", "anonimo", "/auth/me", expected=401)
     if "buyer1" in tokens:
         header, payload, signature = tokens["buyer1"].split(".")

@@ -5,7 +5,7 @@ const { assert, loadApi, readText, rejectsStatus } = require("./helpers");
 const simulation = loadApi("services/simulation.service");
 const config = loadApi("config/env");
 
-const superadmin = { id: 1, role: "superadmin", email: "superadmin@demo.local" };
+const superadmin = { id: 1, role: "superadmin", email: "superadmin@xicode.com" };
 const context = { requestId: "req-sim-test-0001", ip: "127.0.0.1" };
 
 module.exports = {

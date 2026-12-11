@@ -25,6 +25,10 @@ const args = new Set(process.argv.slice(2));
 const includeSeed = args.has("--seed");
 const includeValidation = args.has("--validate");
 const only = process.argv.find((a) => a.startsWith("--only="))?.split("=")[1];
+const seedFile = "008_seed_demo.sql";
+const validationFile = "009_validation.sql";
+const academics = ["superadmin", "admin", "seller1", "seller2", "buyer1", "buyer2", "support", "common"];
+const academicEmails = new RegExp(`'(${academics.join("|")})@demo\\.local'`, "g");
 
 function files() {
   const all = fs.readdirSync(ROOT)
@@ -71,24 +75,43 @@ async function main() {
   }
 
   for (const file of list) {
-    const sql = fs.readFileSync(path.join(ROOT, file), "utf8");
+    const source = fs.readFileSync(path.join(ROOT, file), "utf8");
+    let sql = source;
+    if (file === seedFile) {
+      // El seed anterior ya está registrado en instalaciones existentes.
+      const applied = await client.query(
+        "SELECT checksum FROM tb_u3_schema_migrations WHERE version = $1", [seedFile]
+      );
+      if (applied.rows.length) {
+        if (applied.rows[0].checksum !== checksum(source)) {
+          throw new Error(`La migración histórica ${seedFile} cambió después de aplicarse.`);
+        }
+        console.log(`= ${seedFile} ya aplicada`);
+        continue;
+      }
+      sql = source.replace(academicEmails, "'$1@xicode.com'");
+    } else if (file === validationFile) {
+      const emails = academics.map((name) => `'${name}@xicode.com'`).join(", ");
+      sql = source.replace("WHERE email LIKE '%@demo.local'", `WHERE email IN (${emails})`);
+    }
+    const version = file === seedFile || file === validationFile ? file.replace(".sql", "_xicode.sql") : file;
     const hash = checksum(sql);
     const { rows } = await client.query(
       "SELECT checksum FROM tb_u3_schema_migrations WHERE version = $1",
-      [file]
+      [version]
     );
     if (rows.length) {
       if (rows[0].checksum !== hash) {
-        throw new Error(`La migración ${file} cambió después de aplicarse. Cree una migración nueva.`);
+        throw new Error(`La migración ${version} cambió después de aplicarse. Cree una migración nueva.`);
       }
-      console.log(`= ${file} ya aplicada`);
+      console.log(`= ${version} ya aplicada`);
       continue;
     }
 
-    console.log(`> aplicando ${file}`);
+    console.log(`> aplicando ${version}`);
     await client.query("BEGIN");
     try {
-      if (file === "008_seed_demo.sql") {
+      if (file === seedFile) {
         const seedPassword = String(process.env.SEED_DEMO_PASSWORD || "").trim();
         if (!seedPassword || seedPassword.length < 8) {
           throw new Error("Defina SEED_DEMO_PASSWORD (>= 8 caracteres) antes de ejecutar --seed.");
@@ -101,13 +124,13 @@ async function main() {
       await client.query(sql);
       await client.query(
         "INSERT INTO tb_u3_schema_migrations (version, checksum) VALUES ($1, $2)",
-        [file, hash]
+        [version, hash]
       );
       await client.query("COMMIT");
-      console.log(`✓ ${file}`);
+      console.log(`✓ ${version}`);
     } catch (error) {
       await client.query("ROLLBACK");
-      console.error(`✗ ${file}: ${error.message}`);
+      console.error(`✗ ${version}: ${error.message}`);
       throw error;
     }
   }
