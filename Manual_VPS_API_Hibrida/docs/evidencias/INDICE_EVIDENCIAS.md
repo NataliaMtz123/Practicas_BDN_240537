@@ -4,6 +4,8 @@ Registros obtenidos en las ejecuciones del 7–8 de diciembre de 2026. El equipo
 
 | Evidencia | Qué comprueba |
 |---|---|
+| [GraphQL en xicode.site](validacion-u3/graphql-xicode-casos-20261211.json) | Verificación HTTPS de GQL-01 y GQL-02, JWT, rol y propiedad, domicilio sintético en MongoDB, lectura REST, correlación con `col_logs`, cinco vistas por base y continuidad SSLIP. El JSON contiene solicitudes automatizadas del VPS. |
+| [Apollo Sandbox U2](validacion-u3/graphql-sandbox-u2-xicode-20261211.png) · [Apollo Sandbox U3](validacion-u3/graphql-sandbox-u3-xicode-20261211.png) | Capturas en Chrome de `ExampleQuery` ejecutada con el botón de Sandbox y respuesta HTTP 200 en cada unidad. Las pruebas de mutación y persistencia están en la bitácora HTTPS. |
 | [Conteos](validacion-u3/conteos.txt) y [manifiesto](../../Backups/Base_Final_PostgreSQL.manifest.json) | 25 conteos históricos, 231 447 filas y 22 partidas recuperadas |
 | [FK y secuencias](validacion-u3/integridad.txt), [restauración](validacion-u3/restauracion.txt) y [sumas del respaldo](validacion-u3/SHA256SUMS.txt) | 39 FK sin huérfanos, subtotales calculados y segunda carga desde el dump nativo. El archivo de sumas corresponde al directorio privado del VPS |
 | [Rechazos PostgreSQL](validacion-u3/restricciones-activas.txt) | Aplicación real de FK, CHECK y UNIQUE |

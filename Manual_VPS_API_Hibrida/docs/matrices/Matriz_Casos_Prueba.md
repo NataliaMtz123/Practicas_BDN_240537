@@ -118,8 +118,8 @@ Fuente de catálogo: `tests/test_cases.js` (53 casos base AU/SQL/NS/INT/GQL/SIM/
 | INT-03 | Integración | Pedido + seguimiento híbrido | hybrid (05_sql_artifacts + 08_graphql) | Parcial local / requiere motores | Captura/JSON/log según `../evidencias/GUIA_CAPTURAS_PENDIENTES.md` |
 | INT-04 | Integración | Documento con ID SQL inexistente | hybrid (02_validators + 06_mongo_artifacts) | Parcial local / requiere motores | Captura/JSON/log según `../evidencias/GUIA_CAPTURAS_PENDIENTES.md` |
 | INT-05 | Integración | Fallo controlado y recuperación | hybrid (04_openapi + 08_graphql) | Parcial local / requiere motores | Captura/JSON/log según `../evidencias/GUIA_CAPTURAS_PENDIENTES.md` |
-| GQL-01 | GraphQL | Query con filtro, vista o paginación | hybrid (08_graphql) | Parcial local / requiere motores | Captura/JSON/log según `../evidencias/GUIA_CAPTURAS_PENDIENTES.md` |
-| GQL-02 | GraphQL | Mutation autorizada y denegada | hybrid (08_graphql) | Parcial local / requiere motores | Captura/JSON/log según `../evidencias/GUIA_CAPTURAS_PENDIENTES.md` |
+| GQL-01 | GraphQL | Query con filtro, vista o paginación | hybrid (08_graphql) | Verificado por HTTPS en U2 y U3 | [Paginación y filtro contra MongoDB](../evidencias/validacion-u3/graphql-xicode-casos-20261211.json) |
+| GQL-02 | GraphQL | Mutation autorizada y denegada | hybrid (08_graphql) | Verificado por HTTPS en U3 | [JWT, rol, propiedad, persistencia, REST y auditoría](../evidencias/validacion-u3/graphql-xicode-casos-20261211.json) |
 | SIM-01 | Simulación | Simular usuarios, productos y catálogos | hybrid (07_simulation + 04_openapi) | Parcial local / requiere motores | Captura/JSON/log según `../evidencias/GUIA_CAPTURAS_PENDIENTES.md` |
 | SIM-02 | Simulación | Simular pedidos y detalles | hybrid (07_simulation) | Parcial local / requiere motores | Captura/JSON/log según `../evidencias/GUIA_CAPTURAS_PENDIENTES.md` |
 | SIM-03 | Simulación | Simular las tres colecciones | hybrid (07_simulation + 06_mongo_artifacts) | Parcial local / requiere motores | Captura/JSON/log según `../evidencias/GUIA_CAPTURAS_PENDIENTES.md` |

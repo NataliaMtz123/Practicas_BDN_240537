@@ -686,8 +686,12 @@ function createSchema({ db, sql, audit, version = "1.0.0" }) {
       createAddress: {
         type: AddressType,
         args: { input: { type: new GraphQLNonNull(AddressInput) } },
-        resolve: async (_, { input }, context) => {
-          const actor = await loadActor(context, { write: true });
+        resolve: (_, { input }, context) => resolveProtected(context, audit, {
+          write: true,
+          operation: "Create",
+          collection: "col_users_adress",
+          description: "Alta de domicilio"
+        }, async (actor) => {
           const userId = actorIdFromInput(input, actor);
           assertAddressWriter(actor, userId);
           requireSql(sql, "createAddress");
@@ -730,7 +734,7 @@ function createSchema({ db, sql, audit, version = "1.0.0" }) {
             }
             return document;
           });
-        }
+        })
       },
       updateAddress: {
         type: AddressType,

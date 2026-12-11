@@ -208,13 +208,16 @@ module.exports = {
     },
 
     "GQL-02 una mutation anónima se rechaza con UNAUTHENTICATED": async () => {
-      const { schema, db } = build();
+      const { schema, db, audit } = build();
       const result = await run(schema, `mutation {
         createAddress(input: { street: "Calle", exteriorNumber: "1", neighborhood: "Centro",
           city: "Pachuca", state: "Hidalgo", postalCode: "42000" }) { id }
       }`);
       assert.equal(firstError(result).extensions.code, UNAUTHENTICATED);
       assert.equal(db.collections.col_users_adress.state.inserted.length, 0);
+      assert.deepEqual(audit.events.map(({ operation, collection, status }) => ({ operation, collection, status })), [
+        { operation: "Create", collection: "col_users_adress", status: "denied" }
+      ]);
     },
 
     "GQL-01/NS-02 los domicilios propios exigen identidad y respetan la propiedad": async () => {

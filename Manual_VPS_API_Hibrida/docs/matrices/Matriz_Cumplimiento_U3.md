@@ -19,6 +19,14 @@ Estados: **COMPLETADO Y VERIFICADO**, **IMPLEMENTADO, PENDIENTE DE VERIFICACIÓN
 | I | 13–15 | 53 casos oficiales y evidencias por caso desde Swagger; GraphQL en cliente correspondiente | [bitácora 53 casos/96 solicitudes](../evidencias/validacion-u3/casos-academicos-ampliado.json), [`Matriz_Casos_Prueba.md`](Matriz_Casos_Prueba.md), [`capturas pendientes`](../evidencias/GUIA_CAPTURAS_PENDIENTES.md) | La corrida anterior registró 50 casos HTTP, 96 solicitudes y tres comprobaciones VPS. Se conserva como automatizada/runtime; no se etiqueta como ejecución desde Swagger. Las demostraciones UI y atribución personal por integrante siguen pendientes. | IMPLEMENTADO, PENDIENTE DE VERIFICACIÓN |
 | J | 16–17 | Reporte, siete capítulos, instrucciones, repositorio privado, historia y entrega | [`PDF`](../../Reporte_Unidad3_Equipo.pdf), [`DOCX`](../../Reporte_Unidad3_Equipo.docx), [HTML fuente](../reporte/Reporte_Unidad3_Equipo.html), [`README`](../../README.md), [`estado`](../ESTADO_IMPLEMENTACION.md) | Reporte HTML/DOCX/PDF actualizado; PDF de 14 páginas exportado desde HTML, revisado página por página y hash coincidente con la copia raíz. GitHub confirmó público el 11-12-2026; historial conserva el dump sensible; criterio privado bloqueado. | BLOQUEADO |
 
+### GraphQL publicado en el dominio personalizado
+
+| Caso | Estado | Evidencia |
+|---|---|---|
+| GQL-01 | Verificado en U2 y U3 | Dos páginas distintas y filtro de producto en [bitácora HTTPS](../evidencias/validacion-u3/graphql-xicode-casos-20261211.json). |
+| GQL-02 | Verificado en U3 | Alta con `buyer`, cuatro denegaciones correlacionadas, persistencia MongoDB y lectura REST en [bitácora HTTPS](../evidencias/validacion-u3/graphql-xicode-casos-20261211.json). |
+| Continuidad U2 | Verificada para el endpoint SSLIP y operaciones públicas | [Sandbox U2](https://xicode.site/graphql/), [enlace compatible](https://graphql240537.148-113-247-81.sslip.io/graphql) y cinco vistas de cada base en la bitácora. La mutación autenticada U2 requiere un permiso Bearer de escritura y queda pendiente de prueba. |
+
 ## Nueve criterios técnicos de aceptación (página 17)
 
 | # | Criterio | Evidencia concreta | Estado |
@@ -30,7 +38,7 @@ Estados: **COMPLETADO Y VERIFICADO**, **IMPLEMENTADO, PENDIENTE DE VERIFICACIÓN
 | 5 | Operaciones, vistas, integración y fallos parciales | 30/30 U2, 50/50 U3, pruebas de integración y reconciliación | COMPLETADO Y VERIFICADO |
 | 6 | Simulación masiva parametrizable, sintética y medida | Job real 1,400 entidades, 5,213 ms, 0 referencias inválidas y 0 pedidos incoherentes | COMPLETADO Y VERIFICADO |
 | 7 | Auditoría automática SQL/NoSQL, filtros, correlación y reprocesamiento | 2,342 logs SQL del job; 3 eventos Mongo recuperados/correlacionados; replay idempotente | COMPLETADO Y VERIFICADO |
-| 8 | GraphQL consulta/muta con autorización, auditoría y persistencia | Queries/mutations y fallos controlados en evidencia previa; no hubo cambios de GraphQL en este cierre | COMPLETADO Y VERIFICADO |
+| 8 | GraphQL consulta/muta con autorización, auditoría y persistencia | [GQL-01 y GQL-02 en xicode.site](../evidencias/validacion-u3/graphql-xicode-casos-20261211.json), incluida la auditoría de altas denegadas U3 | COMPLETADO Y VERIFICADO |
 | 9 | Reporte, Archify, OpenAPI, código y evidencias en repositorio privado | [Estado GitHub (11-12-2026)](../evidencias/validacion-u3/estado-repositorio-github-20261211.json): visibilidad `public`; conexión sin admin/maintain; dump original permanece en historial | BLOQUEADO |
 
 ## Límites y método de prueba

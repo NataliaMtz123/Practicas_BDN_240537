@@ -6,14 +6,52 @@ Documento de apoyo para una demostración académica del equipo. No contiene con
 
 | Servicio | URL | Comprobación |
 |---|---|---|
-| Swagger UI | https://api240537.148-113-247-81.sslip.io/docs | Abrir la UI y ejecutar operaciones REST con el botón **Try it out**. |
-| OpenAPI | https://api240537.148-113-247-81.sslip.io/openapi.json | Confirmar OpenAPI 3.0.3 y rutas reales. |
-| REST | https://api240537.148-113-247-81.sslip.io/api/v1 | Recursos versionados. |
-| Health | https://api240537.148-113-247-81.sslip.io/health | Proceso REST disponible. |
-| Readiness | https://api240537.148-113-247-81.sslip.io/ready | PostgreSQL U3 y MongoDB U3 disponibles. |
-| GraphQL U3 | https://api240537.148-113-247-81.sslip.io/graphql | Consultas y mutaciones de la Unidad 3. |
+| Swagger UI | https://xicode.site/api240537/docs/ | Abrir la UI y usar **Try it out**. |
+| OpenAPI | https://xicode.site/api240537/openapi.json | Confirmar OpenAPI 3.0.3 y rutas reales. |
+| REST | https://xicode.site/api240537/api/v1 | Recursos versionados. |
+| Health | https://xicode.site/api240537/health | Proceso REST disponible. |
+| Readiness | https://xicode.site/api240537/ready | PostgreSQL U3 y MongoDB U3 disponibles. |
+| GraphQL U2 | https://xicode.site/graphql/ | API y Apollo Sandbox. [Enlace SSLIP compatible](https://graphql240537.148-113-247-81.sslip.io/graphql). |
+| GraphQL U3 | https://xicode.site/api240537/graphql | API y Apollo Sandbox para GQL-01 y GQL-02. |
 
 La evidencia externa anterior verificó `/docs`, `/openapi.json`, `/graphql`, `/health`, `/ready` y catálogo por HTTPS. Repetir las comprobaciones el día de la exposición y anotar fecha, código HTTP y `request_id` nuevo; las respuestas históricas no sustituyen esa ejecución.
+
+## GraphQL en xicode.site
+
+Para **GQL-01**, ejecuta la siguiente consulta en Apollo Sandbox. Usa `{"producto": 9, "pagina": 1}` en U2 y `{"producto": 4244, "pagina": 1}` en U3. Ambos productos devolvieron reseñas en la corrida del 11 de diciembre. Cambia `pagina` a `2` y comprueba que las páginas devuelvan elementos distintos y que el filtro solo devuelva el producto solicitado.
+
+```graphql
+query FiltroYPagina($producto: Int!, $pagina: Int!) {
+  reviewsByProduct(productId: $producto) { product_id rating }
+  reviewsPaginated(page: $pagina, limit: 1) {
+    page total
+    items { product_id rating }
+  }
+}
+```
+
+Para **GQL-02**, inicia sesión en `/api240537/api/v1/auth/login` con un `buyer` académico autorizado. En **Headers** de Sandbox U3, añade `Authorization: Bearer <JWT>` y un `X-Request-Id` distinto para cada ejecución. En U2, el ejemplo de alta usa un permiso Bearer U2 que permita escribir sobre el titular. El JWT de U3 se usa únicamente en U3.
+
+```graphql
+mutation AltaSintetica($domicilio: AddressInput!) {
+  createAddress(input: $domicilio) { id user_id status }
+}
+```
+
+```json
+{
+  "domicilio": {
+    "street": "Prueba docente sintetica",
+    "exteriorNumber": "1",
+    "neighborhood": "Zona Sintetica",
+    "city": "Xicotepec",
+    "state": "Puebla",
+    "postalCode": "73080"
+  }
+}
+```
+
+En U3, repite la mutación sin token y verifica `errors[].extensions.code = UNAUTHENTICATED`. Para probar rol y propiedad, usa un `seller` o un segundo `buyer` y pon en `domicilio.userId` el ID del titular. Espera `FORBIDDEN`. Consulta el ID autorizado desde `GET /api240537/api/v1/users/{id}/nosql-addresses/{addressId}` con la cuenta titular y busca el `request_id` de la mutación en `db_test_u3.col_logs`. El HTTP 200 de GraphQL puede incluir errores de ejecución. La [bitácora del VPS](evidencias/validacion-u3/graphql-xicode-casos-20261211.json) conserva las pruebas automatizadas. Las capturas de [U2](evidencias/validacion-u3/graphql-sandbox-u2-xicode-20261211.png) y [U3](evidencias/validacion-u3/graphql-sandbox-u3-xicode-20261211.png) muestran la consulta de ejemplo ejecutada desde la interfaz.
 
 ## Secuencia en Swagger
 
@@ -97,7 +135,7 @@ El equipo puede redistribuir estos turnos antes de la exposición. Las contribuc
 
 ## Capturas y ejecucion de los casos oficiales pendientes
 
-No se dispone de automatizaci?n de navegador en este entorno, por lo que no se generaron capturas ficticias ni se atribuyeron los casos a una persona. Para completar lo que exige la gu?a, el equipo debe abrir `https://api240537.148-113-247-81.sslip.io/docs` en un navegador, ejecutar los casos REST con **Try it out** y usar el cliente GraphQL para GQL-01/02. El cat?logo completo, endpoints y resultados esperados estan en [`Matriz_Casos_Prueba.md`](matrices/Matriz_Casos_Prueba.md); las filas que contin?an como runtime/UI pendiente se rastrean en [`GUIA_CAPTURAS_PENDIENTES.md`](evidencias/GUIA_CAPTURAS_PENDIENTES.md).
+Para la exposición, abre [Swagger en xicode.site](https://xicode.site/api240537/docs/) y ejecuta los casos REST con **Try it out**. Para GQL-01 y GQL-02, usa los ejemplos de [GraphQL en xicode.site](#graphql-en-xicodesite). Consulta la [matriz de casos](matrices/Matriz_Casos_Prueba.md) y la [guía de capturas pendientes](evidencias/GUIA_CAPTURAS_PENDIENTES.md) para los casos que aún requieren demostración.
 
 Para cada captura, guardar `EV-<fase>-<ID>-<accion>.png` en la carpeta correspondiente de `evidencias/`, junto con un JSON depurado de respuesta. Registrar fecha/hora local, integrante que realmente la ejecuto, actor/rol, metodo/URL, cuerpo sintetico, status, request ID, lectura de persistencia y evento de auditoria. Ocultar el JWT completo, credenciales, PII y cualquier dato financiero.
 
@@ -154,8 +192,8 @@ No hay navegador controlable en esta sesion, asi que no se registran capturas co
 | INT-03 | Pedido + seguimiento híbrido | `POST /api/v1/orders; GET /api/v1/orders/{id}/detail` | buyer/seller | Éxito; referencias y request_id común | `ORDER_CREATE` | `EV-INT-03.png` |
 | INT-04 | Documento con ID SQL inexistente | `POST /api/v1/users/999999999/nosql-addresses` | buyer/seller | 4xx; sin documento huérfano | `ADDRESS_CREATE` | `EV-INT-04.png` |
 | INT-05 | Fallo controlado y recuperacion | `GET /api/v1/hybrid/operations; POST /api/v1/hybrid/operations/{id}/reconcile con operacion pendiente real` | admin | Error o pendiente explicito; sin duplicados | `SIN_CUERPO` | `EV-INT-05.png` |
-| GQL-01 | Query con filtro, vista o paginación | `Cliente de /graphql, reviewsPaginated` | not_registered/buyer | Resultado coherente con MongoDB | `GRAPHQL_QUERY` | `EV-GQL-01.png` |
-| GQL-02 | Mutation autorizada y denegada | `Cliente de /graphql, mutation autorizada y denegada` | buyer/seller | Persistencia y auditoría; error GraphQL cuando corresponda | `GRAPHQL_MUTATION` | `EV-GQL-02.png` |
+| GQL-01 | Query con filtro y paginación | Apollo Sandbox, `reviewsByProduct` y `reviewsPaginated` | not_registered/buyer | Resultado coherente con MongoDB | `Read` en `col_logs` U3 | [Bitácora HTTPS](evidencias/validacion-u3/graphql-xicode-casos-20261211.json) |
+| GQL-02 | Mutation autorizada y denegada | Apollo Sandbox U3, `createAddress` | buyer/seller | Persistencia, propiedad y auditoría | `Create` en `col_logs` U3 | [Bitácora HTTPS](evidencias/validacion-u3/graphql-xicode-casos-20261211.json) |
 | SIM-01 | Simular usuarios, productos y catálogos | `POST /api/v1/simulation/users y POST /api/v1/simulation/products, dryRun true` | superadmin | Conteos reales; datos válidos | `SIM_DRYRUN` | `EV-SIM-01.png` |
 | SIM-02 | Simular pedidos y detalles | `POST /api/v1/simulation/orders, dryRun true` | superadmin | Importes y relaciones coherentes | `SIM_DRYRUN` | `EV-SIM-02.png` |
 | SIM-03 | Simular las tres colecciones | `POST /api/v1/simulation/addresses, POST /api/v1/simulation/reviews y POST /api/v1/simulation/shipment-tracking, dryRun true` | superadmin | Referencias SQL válidas | `SIM_DRYRUN` | `EV-SIM-03.png` |

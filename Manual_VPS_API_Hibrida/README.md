@@ -33,9 +33,27 @@
 | Subtítulo | Unidad 3 \| API REST — PostgreSQL — MongoDB — GraphQL — JWT — Swagger |
 | Repositorio | `Practicas_BDN_240537` (GitHub verificó público el 2026-12-11; la conexión tiene push pero no admin/maintain para cambiar visibilidad) |
 | Rama de trabajo | `Manual_VPS_API_Hibrida` |
-| Fecha de actualización | 2026-12-11 |
 
 ---
+
+## URLs de prueba
+
+| Servicio | URL |
+|---|---|
+| Interfaz de usuario Swagger (Autorizar con JWT Bearer) | [https://xicode.site/api240537/docs/](https://xicode.site/api240537/docs/) |
+| Contrato OpenAPI | [https://xicode.site/api240537/openapi.json](https://xicode.site/api240537/openapi.json) · Copia verificable en `docs/openapi.yaml` |
+| API REST | [https://xicode.site/api240537/api/v1/](https://xicode.site/api240537/api/v1/) |
+| GraphQL U2 (Apollo Sandbox) | [https://xicode.site/graphql/](https://xicode.site/graphql/) |
+| GraphQL U3 (Apollo Sandbox) | [https://xicode.site/api240537/graphql](https://xicode.site/api240537/graphql) |
+| PostgreSQL (pgAdmin) | [https://xicode.site/pgadmin/](https://xicode.site/pgadmin/) |
+| Mongo Express | [https://xicode.site/express/](https://xicode.site/express/) |
+| MongoDB U2 | [https://xicode.site/express/db/db_test/](https://xicode.site/express/db/db_test/) |
+| MongoDB U3 | [https://xicode.site/express/db/db_test_u3/](https://xicode.site/express/db/db_test_u3/) |
+| Salud de los servicios | [https://xicode.site/api240537/health](https://xicode.site/api240537/health) |
+| Disponibilidad de los servicios | [https://xicode.site/api240537/ready](https://xicode.site/api240537/ready) |
+| Diccionario de datos | `docs/diccionarios/index.html` (abrir en el navegador) |
+
+Enlaces complementarios de prueba: [Documentación](https://xicode.site/api240537/) · [Productos](https://xicode.site/api240537/api/v1/products?limit=1) · [OpenAPI YAML](docs/openapi.yaml) · [Enlace SSLIP compatible de GraphQL U2](https://graphql240537.148-113-247-81.sslip.io/graphql).
 
 ## Índice navegable
 
@@ -319,19 +337,22 @@ Para reprocesar auditor?a JSONL pendiente con motores disponibles: `docker compo
 
 Tras preparar las dos bases, inicia las aplicaciones con `bash scripts/despliegue/deploy_u3.sh` o `& ./scripts/despliegue/deploy_u3.ps1`. Si `/ready` falla, revisa primero los DNS internos y las credenciales específicas del servicio. El fragmento activo de `xicode.site` está documentado en [deploy/nginx/xicode-api240537.locations.conf](deploy/nginx/xicode-api240537.locations.conf); el virtual host conserva su sitio principal y el host SSLIP continúa disponible.
 
-## 22. URLs comprobadas
+<a id="22-urls-y-servicios"></a>
+
+
 
 El 11 de diciembre de 2026 se comprobó desde el VPS la resolución DNS de `xicode.site`, HTTPS con validación TLS normal y las respuestas bajo `/api240537`. La raíz redirige a Swagger; el sitio raíz del dominio no se reemplazó. Chrome headless cargó y renderizó la interfaz pública; [la captura de Swagger UI](docs/evidencias/validacion-u3/swagger-ui-xicode-site-20261211.png) documenta la portada y el servidor configurado. No se ejecutó Try it out ni se usó una sesión autenticada desde navegador.
 
-| Servicio | URL |
-|---|---|
-| Página principal / Swagger UI | [Documentación](https://xicode.site/api240537/) · [Swagger](https://xicode.site/api240537/docs/) |
-| API REST | [Productos](https://xicode.site/api240537/api/v1/products?limit=1) |
-| OpenAPI 3.0.3 | [JSON](https://xicode.site/api240537/openapi.json) · fuente YAML local [OpenAPI YAML](docs/openapi.yaml) |
-| GraphQL U3 | [Endpoint](https://xicode.site/api240537/graphql) |
-| Disponibilidad | [Health](https://xicode.site/api240537/health) · [Ready](https://xicode.site/api240537/ready) |
-
 Comprobación actual desde el VPS: Swagger, OpenAPI, CSS, Health y Ready devolvieron HTTP 200; la raíz devolvió 308 hacia Swagger; GraphQL devolvió `data.mensaje`; el host SSLIP anterior conservó `/ready` HTTP 200. La comprobación de interfaz desde un navegador externo sigue pendiente.
+
+Apollo Sandbox abre desde el enlace de cada unidad. Envía las operaciones al endpoint de esa unidad en `xicode.site`. Las lecturas públicas permiten probar sin credenciales. Para operaciones protegidas usa el encabezado `Authorization: Bearer <token>` en **Headers**. U2 usa su token de acceso existente y U3 usa el JWT emitido por REST. Los ejemplos y la evidencia de GQL-01 y GQL-02 están en la [guía de demostración](docs/GUIA_DEMOSTRACION_DOCENTE.md#graphql-en-xicodesite).
+
+### Acceso administrativo
+
+- **pgAdmin.** El [explorador](https://xicode.site/pgadmin/browser/) usa una cuenta de pgAdmin para PostgreSQL U2 `ecommerce` y U3 `ecommerce_u3`.
+- **Mongo Express.** Autenticación HTTP Basic en Nginx y acceso de solo lectura a `db_test` y `db_test_u3`.
+
+pgAdmin redirige al formulario de inicio de sesión. Mongo Express pide autenticación HTTP antes de servir la interfaz y los recursos estáticos. Los puertos de administración y de bases de datos del proyecto escuchan en la interfaz local del VPS. Consulta el [estado de la incidencia](docs/ESTADO_IMPLEMENTACION.md#incidencia-de-acceso-administrativo).
 
 ## 23. Pruebas y verificación
 
@@ -350,7 +371,6 @@ Consulta la [matriz de los casos académicos](docs/matrices/Matriz_Casos_Prueba.
 
 ## 25. Control de versiones y entrega
 
-La rama local es `Manual_VPS_API_Hibrida`. GitHub confirmó el 11 de diciembre de 2026 que `NataliaMtz123/Practicas_BDN_240537` sigue público; la conexión disponible permite push pero no tiene permisos admin/maintain para cambiar la visibilidad. `Backups/Base_Final.sql` permanece ignorado y fuera del índice, pero una revisión histórica todavía contiene ese respaldo. No publicar cambios mientras no se resuelva la exposición histórica. Las credenciales de pruebas, secretos y respaldos con datos se conservan en ubicaciones privadas.
 
 - [Reporte académico Word editable](Reporte_Unidad3_Equipo.docx)
 - [Reporte académico PDF](Reporte_Unidad3_Equipo.pdf)

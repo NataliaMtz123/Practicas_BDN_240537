@@ -1,0 +1,394 @@
+{
+    "timestamp_utc":  "2026-12-11T15:47:15.082566+00:00",
+    "run":  "93b05958c7",
+    "checks":  {
+                   "u2_sandbox":  {
+                                      "passed":  true,
+                                      "http":  200
+                                  },
+                   "u3_sandbox":  {
+                                      "passed":  true,
+                                      "http":  200
+                                  },
+                   "old_sandbox":  {
+                                       "passed":  true,
+                                       "http":  200
+                                   },
+                   "swagger":  {
+                                   "passed":  true,
+                                   "http":  200
+                               },
+                   "swagger_css":  {
+                                       "passed":  true,
+                                       "http":  200
+                                   },
+                   "openapi":  {
+                                   "passed":  true,
+                                   "http":  200
+                               },
+                   "health":  {
+                                  "passed":  true,
+                                  "http":  200
+                              },
+                   "ready":  {
+                                 "passed":  true,
+                                 "http":  200
+                             },
+                   "pgadmin":  {
+                                   "passed":  true,
+                                   "http":  200
+                               },
+                   "express_protected":  {
+                                             "passed":  true,
+                                             "http":  401
+                                         },
+                   "u2_page1":  {
+                                    "passed":  true,
+                                    "http":  200,
+                                    "graphql_codes":  [
+
+                                                      ],
+                                    "request_id":  null
+                                },
+                   "u2_page2":  {
+                                    "passed":  true,
+                                    "http":  200,
+                                    "graphql_codes":  [
+
+                                                      ],
+                                    "request_id":  null
+                                },
+                   "u2_pagination":  {
+                                         "passed":  true,
+                                         "total":  10,
+                                         "page_size":  1
+                                     },
+                   "u2_filter":  {
+                                     "passed":  true,
+                                     "http":  200,
+                                     "graphql_codes":  [
+
+                                                       ],
+                                     "request_id":  null,
+                                     "product_id":  9,
+                                     "count":  1
+                                 },
+                   "u3_page1":  {
+                                    "passed":  true,
+                                    "http":  200,
+                                    "graphql_codes":  [
+
+                                                      ],
+                                    "request_id":  "gql-93b05958c7-u3_page1"
+                                },
+                   "u3_page2":  {
+                                    "passed":  true,
+                                    "http":  200,
+                                    "graphql_codes":  [
+
+                                                      ],
+                                    "request_id":  "gql-93b05958c7-u3_page2"
+                                },
+                   "u3_pagination":  {
+                                         "passed":  true,
+                                         "total":  390,
+                                         "page_size":  1
+                                     },
+                   "u3_filter":  {
+                                     "passed":  true,
+                                     "http":  200,
+                                     "graphql_codes":  [
+
+                                                       ],
+                                     "request_id":  "gql-93b05958c7-u3_filter",
+                                     "product_id":  4244,
+                                     "count":  1
+                                 },
+                   "u2_sslip_query":  {
+                                          "passed":  true,
+                                          "http":  200,
+                                          "graphql_codes":  [
+
+                                                            ],
+                                          "request_id":  null
+                                      },
+                   "jwt_buyer1":  {
+                                      "passed":  true,
+                                      "http":  200,
+                                      "role":  "buyer"
+                                  },
+                   "jwt_buyer2":  {
+                                      "passed":  true,
+                                      "http":  200,
+                                      "role":  "buyer"
+                                  },
+                   "jwt_seller1":  {
+                                       "passed":  true,
+                                       "http":  200,
+                                       "role":  "seller"
+                                   },
+                   "u2_anonymous":  {
+                                        "passed":  true,
+                                        "http":  200,
+                                        "graphql_codes":  [
+                                                              "UNAUTHENTICATED"
+                                                          ],
+                                        "request_id":  null
+                                    },
+                   "u3_anonymous":  {
+                                        "passed":  true,
+                                        "http":  200,
+                                        "graphql_codes":  [
+                                                              "UNAUTHENTICATED"
+                                                          ],
+                                        "request_id":  "gql-93b05958c7-u3_anonymous"
+                                    },
+                   "u3_tampered_jwt":  {
+                                           "passed":  true,
+                                           "http":  200,
+                                           "graphql_codes":  [
+                                                                 "UNAUTHENTICATED"
+                                                             ],
+                                           "request_id":  "gql-93b05958c7-u3_tampered_jwt"
+                                       },
+                   "u3_role_denied":  {
+                                          "passed":  true,
+                                          "http":  200,
+                                          "graphql_codes":  [
+                                                                "FORBIDDEN"
+                                                            ],
+                                          "request_id":  "gql-93b05958c7-u3_role_denied"
+                                      },
+                   "u3_owner_denied":  {
+                                           "passed":  true,
+                                           "http":  200,
+                                           "graphql_codes":  [
+                                                                 "FORBIDDEN"
+                                                             ],
+                                           "request_id":  "gql-93b05958c7-u3_owner_denied"
+                                       },
+                   "u3_create":  {
+                                     "passed":  true,
+                                     "http":  200,
+                                     "graphql_codes":  [
+
+                                                       ],
+                                     "request_id":  "gql-93b05958c7-u3_create"
+                                 },
+                   "u3_owner_read":  {
+                                         "passed":  true,
+                                         "http":  200,
+                                         "graphql_codes":  [
+
+                                                           ],
+                                         "request_id":  "gql-93b05958c7-u3_owner_read"
+                                     },
+                   "u3_foreign_read":  {
+                                           "passed":  true,
+                                           "http":  200,
+                                           "graphql_codes":  [
+                                                                 "FORBIDDEN"
+                                                             ],
+                                           "request_id":  "gql-93b05958c7-u3_foreign_read"
+                                       },
+                   "u3_rest_cross_read":  {
+                                              "passed":  true,
+                                              "http":  200,
+                                              "request_id":  "req-08215f47-7cbf-47ce-90a9-e3189b0813ac"
+                                          },
+                   "u3_rest_foreign_read":  {
+                                                "passed":  true,
+                                                "http":  403,
+                                                "request_id":  "req-37cf9785-5bc1-407e-9329-83af0165b03a"
+                                            },
+                   "u2_five_views":  {
+                                         "passed":  true,
+                                         "count":  5
+                                     },
+                   "u3_five_views":  {
+                                         "passed":  true,
+                                         "count":  5
+                                     },
+                   "u3_mongo_persistence":  {
+                                                "passed":  true,
+                                                "synthetic_records":  1
+                                            },
+                   "u3_audit_create":  {
+                                           "passed":  true,
+                                           "request_id":  "gql-93b05958c7-u3_create"
+                                       },
+                   "u3_audit_denied_read":  {
+                                                "passed":  true,
+                                                "request_id":  "gql-93b05958c7-u3_foreign_read"
+                                            },
+                   "u3_audit_denied_mutations":  {
+                                                     "passed":  true,
+                                                     "count":  4
+                                                 }
+               },
+    "synthetic_document_u3":  "graphql:address:b29e5c55-87f0-43e5-8ed1-b16ce45c5ce7",
+    "mongo":  {
+                  "views_u2":  [
+                                   {
+                                       "name":  "vw_logs_denied",
+                                       "source":  "col_logs"
+                                   },
+                                   {
+                                       "name":  "vw_public_reviews",
+                                       "source":  "col_products_reviews"
+                                   },
+                                   {
+                                       "name":  "vw_seller_reviews",
+                                       "source":  "col_products_reviews"
+                                   },
+                                   {
+                                       "name":  "vw_shipments_in_transit",
+                                       "source":  "col_shipment_tracking"
+                                   },
+                                   {
+                                       "name":  "vw_user_addresses",
+                                       "source":  "col_users_adress"
+                                   }
+                               ],
+                  "views_u3":  [
+                                   {
+                                       "name":  "vw_logs_denied",
+                                       "source":  "col_logs"
+                                   },
+                                   {
+                                       "name":  "vw_public_reviews",
+                                       "source":  "col_products_reviews"
+                                   },
+                                   {
+                                       "name":  "vw_seller_reviews",
+                                       "source":  "col_products_reviews"
+                                   },
+                                   {
+                                       "name":  "vw_shipments_in_transit",
+                                       "source":  "col_shipment_tracking"
+                                   },
+                                   {
+                                       "name":  "vw_user_addresses",
+                                       "source":  "col_users_adress"
+                                   }
+                               ],
+                  "logs":  [
+                               {
+                                   "operation":  "Create",
+                                   "collection":  "col_users_adress",
+                                   "request_id":  "gql-93b05958c7-u3_anonymous",
+                                   "record_id":  null,
+                                   "outcome":  "denied"
+                               },
+                               {
+                                   "operation":  "Create",
+                                   "collection":  "col_users_adress",
+                                   "request_id":  "gql-93b05958c7-u3_create",
+                                   "record_id":  "graphql:address:b29e5c55-87f0-43e5-8ed1-b16ce45c5ce7",
+                                   "outcome":  "pending"
+                               },
+                               {
+                                   "operation":  "Create",
+                                   "collection":  "col_users_adress",
+                                   "request_id":  "gql-93b05958c7-u3_create",
+                                   "record_id":  "graphql:address:b29e5c55-87f0-43e5-8ed1-b16ce45c5ce7",
+                                   "outcome":  "success"
+                               },
+                               {
+                                   "operation":  "Read",
+                                   "collection":  "col_products_reviews",
+                                   "request_id":  "gql-93b05958c7-u3_filter",
+                                   "record_id":  null,
+                                   "outcome":  "success"
+                               },
+                               {
+                                   "operation":  "Read",
+                                   "collection":  "col_users_adress",
+                                   "request_id":  "gql-93b05958c7-u3_foreign_read",
+                                   "record_id":  null,
+                                   "outcome":  "denied"
+                               },
+                               {
+                                   "operation":  "Create",
+                                   "collection":  "col_users_adress",
+                                   "request_id":  "gql-93b05958c7-u3_owner_denied",
+                                   "record_id":  null,
+                                   "outcome":  "denied"
+                               },
+                               {
+                                   "operation":  "Read",
+                                   "collection":  "col_users_adress",
+                                   "request_id":  "gql-93b05958c7-u3_owner_read",
+                                   "record_id":  null,
+                                   "outcome":  "success"
+                               },
+                               {
+                                   "operation":  "Read",
+                                   "collection":  "col_products_reviews",
+                                   "request_id":  "gql-93b05958c7-u3_page1",
+                                   "record_id":  null,
+                                   "outcome":  "success"
+                               },
+                               {
+                                   "operation":  "Read",
+                                   "collection":  "col_products_reviews",
+                                   "request_id":  "gql-93b05958c7-u3_page2",
+                                   "record_id":  null,
+                                   "outcome":  "success"
+                               },
+                               {
+                                   "operation":  "Create",
+                                   "collection":  "col_users_adress",
+                                   "request_id":  "gql-93b05958c7-u3_role_denied",
+                                   "record_id":  null,
+                                   "outcome":  "denied"
+                               },
+                               {
+                                   "operation":  "Create",
+                                   "collection":  "col_users_adress",
+                                   "request_id":  "gql-93b05958c7-u3_tampered_jwt",
+                                   "record_id":  null,
+                                   "outcome":  "denied"
+                               }
+                           ],
+                  "persisted":  {
+                                    "_id":  "graphql:address:b29e5c55-87f0-43e5-8ed1-b16ce45c5ce7",
+                                    "status":  true,
+                                    "source":  "graphql"
+                                },
+                  "syntheticU3":  1
+              },
+    "mutation_denial_audit":  {
+                                  "u3_anonymous":  [
+                                                       "denied"
+                                                   ],
+                                  "u3_tampered_jwt":  [
+                                                          "denied"
+                                                      ],
+                                  "u3_role_denied":  [
+                                                         "denied"
+                                                     ],
+                                  "u3_owner_denied":  [
+                                                          "denied"
+                                                      ]
+                              },
+    "before_audit_patch":  {
+                               "run":  "f6bd172dea",
+                               "timestamp_utc":  "2026-12-11T15:42:44.304551+00:00",
+                               "synthetic_document_u3":  "graphql:address:66c62003-9438-4112-8720-25405d2dff1d",
+                               "checked_mutations_without_audit":  {
+                                                                       "u3_anonymous":  [
+
+                                                                                        ],
+                                                                       "u3_tampered_jwt":  [
+
+                                                                                           ],
+                                                                       "u3_role_denied":  [
+
+                                                                                          ],
+                                                                       "u3_owner_denied":  [
+
+                                                                                           ]
+                                                                   }
+                           }
+}
