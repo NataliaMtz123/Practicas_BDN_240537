@@ -1,0 +1,3 @@
+ecommerce_u3.dump: OK
+ecommerce_u3.archive.gz: OK
+catalogo-postgresql.txt: OK

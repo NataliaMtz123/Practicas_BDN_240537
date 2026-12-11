@@ -1,0 +1,146 @@
+# ============================================================================
+# Unidad 3 · Servicios propios sobre la red de la Unidad 2
+# ----------------------------------------------------------------------------
+# No reemplaza ni destruye la infraestructura de la Unidad 2:
+#   - reutiliza el contenedor MongoDB y la red externa natalia-nosql_nosql_net;
+#   - agrega un PostgreSQL dedicado y los servicios REST/GraphQL de la U3.
+#
+# Uso previsto (desde API/):
+# Iniciar con scripts/despliegue/deploy_u3.sh tras preparar ambas bases.
+#
+# Nunca ejecutar `docker compose down -v`: eliminaría volúmenes de la Unidad 2.
+# ============================================================================
+name: ecommerce-u3
+
+services:
+  u3-postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${U3_POSTGRES_DB:-ecommerce_u3}
+      POSTGRES_USER: ${U3_POSTGRES_ADMIN_USER:?Defina U3_POSTGRES_ADMIN_USER}
+      POSTGRES_PASSWORD: ${U3_POSTGRES_ADMIN_PASSWORD:?Defina U3_POSTGRES_ADMIN_PASSWORD}
+      TZ: America/Mexico_City
+    volumes:
+      - u3_postgres_data:/var/lib/postgresql/data
+    networks:
+      - nosql_net
+    ports:
+      - "127.0.0.1:55432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  u3-api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      API_PUBLIC_URL: ${API_PUBLIC_URL:-http://127.0.0.1:3002}
+      API_BASE_PATH: ${API_BASE_PATH:-/api/v1}
+      DATABASE_URL: postgres://${U3_DB_USER:-u3_api}:${U3_DB_PASSWORD:?Defina U3_DB_PASSWORD}@u3-postgres:5432/${U3_POSTGRES_DB:-ecommerce_u3}
+      MONGO_URI: ${MONGO_URI:?Defina MONGO_URI}
+      MONGO_DB: ${MONGO_DB:-db_test_u3}
+      JWT_SECRET: ${JWT_SECRET:?Defina JWT_SECRET}
+      JWT_ISSUER: ${JWT_ISSUER:-ecommerce-u3-utxj}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-ecommerce-u3-api}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-8h}
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
+      TRUST_PROXY: ${TRUST_PROXY:-1}
+      AUDIT_ENABLED: ${AUDIT_ENABLED:-true}
+    volumes:
+      - u3_audit_fallback:/app/logs
+    depends_on:
+      u3-postgres:
+        condition: service_healthy
+    networks:
+      - nosql_net
+    ports:
+      - "127.0.0.1:3002:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  u3-graphql:
+    build:
+      context: .
+      dockerfile: graphql/Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      GRAPHQL_PORT: "4000"
+      GRAPHQL_MONGO_URI: ${GRAPHQL_MONGO_URI:?Defina GRAPHQL_MONGO_URI}
+      MONGO_DB: ${MONGO_DB:-db_test_u3}
+      DATABASE_URL: postgres://${U3_GRAPHQL_DB_USER:-u3_graphql_login}:${U3_GRAPHQL_DB_PASSWORD:?Defina U3_GRAPHQL_DB_PASSWORD}@u3-postgres:5432/${U3_POSTGRES_DB:-ecommerce_u3}
+      GRAPHQL_JWT_SECRET: ${JWT_SECRET:?Defina JWT_SECRET}
+      GRAPHQL_JWT_ISSUER: ${JWT_ISSUER:-ecommerce-u3-utxj}
+      GRAPHQL_JWT_AUDIENCE: ${JWT_AUDIENCE:-ecommerce-u3-api}
+    depends_on:
+      u3-postgres:
+        condition: service_healthy
+    networks:
+      - nosql_net
+    ports:
+      - "127.0.0.1:4001:4000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  u3-migrate:
+    profiles: ["tools"]
+    build:
+      context: .
+      dockerfile: Dockerfile.migrations
+    environment:
+      NODE_ENV: production
+      SEED_DEMO_PASSWORD: ${SEED_DEMO_PASSWORD:-}
+      ALLOW_DEMO_SEED: ${ALLOW_DEMO_SEED:-false}
+      DATABASE_URL: postgres://${U3_POSTGRES_ADMIN_USER:-postgres}:${U3_POSTGRES_ADMIN_PASSWORD:?Defina U3_POSTGRES_ADMIN_PASSWORD}@u3-postgres:5432/${U3_POSTGRES_DB:-ecommerce_u3}
+    depends_on:
+      u3-postgres:
+        condition: service_healthy
+    networks:
+      - nosql_net
+    command: ["node", "scripts/migracion/run_migrations.js"]
+
+  u3-mongo-schema:
+    profiles: ["tools"]
+    image: mongo:7.0
+    environment:
+      MONGO_DB: ${MONGO_DB:-db_test_u3}
+      U3_MONGO_ADMIN_URI: ${U3_MONGO_ADMIN_URI:-}
+    volumes:
+      - ./mongodb:/scripts:ro
+    networks:
+      - nosql_net
+    entrypoint:
+      - sh
+      - -c
+      - |
+        test -n "$$U3_MONGO_ADMIN_URI" &&
+        mongosh "$$U3_MONGO_ADMIN_URI" --file /scripts/01_migrate_validators.js &&
+        mongosh "$$U3_MONGO_ADMIN_URI" --file /scripts/02_indexes.js &&
+        mongosh "$$U3_MONGO_ADMIN_URI" --file /scripts/03_views.js &&
+        mongosh "$$U3_MONGO_ADMIN_URI" --file /scripts/04_validate.js
+
+volumes:
+  u3_postgres_data:
+    name: ecommerce-u3_postgres_data
+  u3_audit_fallback:
+
+networks:
+  nosql_net:
+    external: true
+    name: ${NOSQL_NETWORK:-natalia-nosql_nosql_net}

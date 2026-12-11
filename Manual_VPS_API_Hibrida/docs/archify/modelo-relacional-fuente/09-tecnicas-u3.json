@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Modelo relacional U3 - tecnicas u3",
+    "locale": "es",
+    "output": "docs/archify/modelo-relacional-fuente/09-tecnicas-u3.html",
+    "quality_profile": "standard",
+    "repository": {
+      "url": "https://github.com/NataliaMtz123/Practicas_BDN_240537.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "46465fffc27bfe13a0740cb701d53ba67636310a"
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 72,
+    "gapY": 46,
+    "rowH": 17
+  },
+  "entities": [
+    {
+      "id": "tb_u3_schema_migrations",
+      "label": "tb_u3_schema_migrations",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "version",
+          "type": "varchar(120)",
+          "key": "pk"
+        },
+        {
+          "name": "checksum",
+          "type": "varchar(64) NOT NULL"
+        },
+        {
+          "name": "applied_at",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 773,
+          "label": "DDL"
+        }
+      ],
+      "tag": "Entidad principal"
+    },
+    {
+      "id": "tb_u3_hybrid_operations",
+      "label": "tb_u3_hybrid_operations",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid DEFAULT gen_random_uuid()",
+          "key": "pk"
+        },
+        {
+          "name": "request_id",
+          "type": "varchar(80) NOT NULL"
+        },
+        {
+          "name": "idempotency_key",
+          "type": "varchar(140) NOT NULL",
+          "key": "uk"
+        },
+        {
+          "name": "operation",
+          "type": "varchar(60) NOT NULL"
+        },
+        {
+          "name": "resource",
+          "type": "varchar(100) NOT NULL"
+        },
+        {
+          "name": "record_id",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "sql_state",
+          "type": "varchar(20) NOT NULL DEFAULT 'PENDING'"
+        },
+        {
+          "name": "nosql_state",
+          "type": "varchar(20) NOT NULL DEFAULT 'PENDING'"
+        },
+        {
+          "name": "status",
+          "type": "u3_hybrid_status NOT NULL DEFAULT 'PENDING'"
+        },
+        {
+          "name": "payload",
+          "type": "jsonb"
+        },
+        {
+          "name": "attempts",
+          "type": "integer NOT NULL DEFAULT 0"
+        },
+        {
+          "name": "last_error",
+          "type": "text"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 780,
+          "label": "DDL"
+        }
+      ],
+      "tag": "Entidad principal"
+    },
+    {
+      "id": "tb_u3_simulation_jobs",
+      "label": "tb_u3_simulation_jobs",
+      "row": 2,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "uuid DEFAULT gen_random_uuid()",
+          "key": "pk"
+        },
+        {
+          "name": "job_type",
+          "type": "varchar(40) NOT NULL"
+        },
+        {
+          "name": "parameters",
+          "type": "jsonb NOT NULL"
+        },
+        {
+          "name": "status",
+          "type": "varchar(20) NOT NULL DEFAULT 'PENDING'"
+        },
+        {
+          "name": "requested_by",
+          "type": "integer"
+        },
+        {
+          "name": "request_id",
+          "type": "varchar(80)"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "started_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "finished_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "counts",
+          "type": "jsonb"
+        },
+        {
+          "name": "errors",
+          "type": "jsonb"
+        },
+        {
+          "name": "duration_ms",
+          "type": "integer"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 802,
+          "label": "DDL"
+        }
+      ],
+      "tag": "Entidad principal"
+    }
+  ],
+  "relationships": [],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Lectura de las referencias",
+      "items": [
+        "Las entidades principales muestran todos sus campos f?sicos y tipos del DDL; las columnas FK indican tabla y campo destino.",
+        "Las tablas marcadas como contexto muestran las claves necesarias para leer referencias externas. La cardinalidad y nombres de restricciones se detallan en el diccionario SQL."
+      ]
+    }
+  ]
+}

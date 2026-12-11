@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Modelo relacional U3 - auditoria",
+    "locale": "es",
+    "output": "docs/archify/modelo-relacional-fuente/08-auditoria.html",
+    "quality_profile": "standard",
+    "repository": {
+      "url": "https://github.com/NataliaMtz123/Practicas_BDN_240537.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "46465fffc27bfe13a0740cb701d53ba67636310a"
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 72,
+    "gapY": 46,
+    "rowH": 17
+  },
+  "entities": [
+    {
+      "id": "tb_logs",
+      "label": "tb_logs",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "bigint DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "table_name",
+          "type": "varchar(100) NOT NULL DEFAULT ''"
+        },
+        {
+          "name": "operation",
+          "type": "varchar(30) NOT NULL"
+        },
+        {
+          "name": "db_users",
+          "type": "varchar(120) NOT NULL DEFAULT 'api'"
+        },
+        {
+          "name": "description",
+          "type": "text NOT NULL DEFAULT ''"
+        },
+        {
+          "name": "operation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "operation_status",
+          "type": "boolean NOT NULL DEFAULT true"
+        },
+        {
+          "name": "event_id",
+          "type": "uuid NOT NULL DEFAULT gen_random_uuid()",
+          "key": "uk"
+        },
+        {
+          "name": "request_id",
+          "type": "varchar(80)"
+        },
+        {
+          "name": "job_id",
+          "type": "uuid"
+        },
+        {
+          "name": "actor_id",
+          "type": "integer"
+        },
+        {
+          "name": "actor_role",
+          "type": "varchar(30)"
+        },
+        {
+          "name": "occurred_at",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "ip",
+          "type": "inet"
+        },
+        {
+          "name": "engine",
+          "type": "varchar(20)"
+        },
+        {
+          "name": "resource",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "record_id",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "method",
+          "type": "varchar(10)"
+        },
+        {
+          "name": "endpoint",
+          "type": "varchar(300)"
+        },
+        {
+          "name": "before_state",
+          "type": "jsonb"
+        },
+        {
+          "name": "after_state",
+          "type": "jsonb"
+        },
+        {
+          "name": "outcome",
+          "type": "u3_audit_outcome NOT NULL DEFAULT 'SUCCESS'"
+        },
+        {
+          "name": "http_status",
+          "type": "smallint"
+        },
+        {
+          "name": "source",
+          "type": "varchar(30)"
+        },
+        {
+          "name": "duration_ms",
+          "type": "integer"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 723,
+          "label": "DDL"
+        }
+      ],
+      "tag": "Entidad principal"
+    }
+  ],
+  "relationships": [],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Lectura de las referencias",
+      "items": [
+        "Las entidades principales muestran todos sus campos f?sicos y tipos del DDL; las columnas FK indican tabla y campo destino.",
+        "Las tablas marcadas como contexto muestran las claves necesarias para leer referencias externas. La cardinalidad y nombres de restricciones se detallan en el diccionario SQL."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-09T09:48:44.977Z",
+  "finished_at": "2026-12-09T09:48:47.454Z",
+  "duration_ms": 2477,
+  "files": 11,
+  "tests": 156,
+  "passed": 156,
+  "failed": 0,
+  "failures": [],
+  "suites": [
+    {
+      "file": "00_manifest.test.js",
+      "suite": "00 · Manifiesto de los 53 casos",
+      "passed": 10,
+      "failed": 0,
+      "duration_ms": 17
+    },
+    {
+      "file": "01_auth.test.js",
+      "suite": "01 · Identidad, JWT y contraseñas",
+      "passed": 12,
+      "failed": 0,
+      "duration_ms": 58
+    },
+    {
+      "file": "02_validators.test.js",
+      "suite": "02 · Validación de entrada (Zod)",
+      "passed": 18,
+      "failed": 0,
+      "duration_ms": 25
+    },
+    {
+      "file": "03_rbac.test.js",
+      "suite": "03 · RBAC, propiedad y matriz de roles",
+      "passed": 12,
+      "failed": 0,
+      "duration_ms": 7
+    },
+    {
+      "file": "04_openapi.test.js",
+      "suite": "04 · Contrato OpenAPI y superficie REST",
+      "passed": 13,
+      "failed": 0,
+      "duration_ms": 17
+    },
+    {
+      "file": "05_sql_artifacts.test.js",
+      "suite": "05 · Artefactos PostgreSQL y migración",
+      "passed": 18,
+      "failed": 0,
+      "duration_ms": 51
+    },
+    {
+      "file": "06_mongo_artifacts.test.js",
+      "suite": "06 · Artefactos MongoDB y continuidad NoSQL",
+      "passed": 12,
+      "failed": 0,
+      "duration_ms": 25
+    },
+    {
+      "file": "07_simulation.test.js",
+      "suite": "07 · Simulación reproducible",
+      "passed": 20,
+      "failed": 0,
+      "duration_ms": 5
+    },
+    {
+      "file": "08_graphql.test.js",
+      "suite": "08 · GraphQL: esquema, RBAC y validaciones",
+      "passed": 23,
+      "failed": 0,
+      "duration_ms": 45
+    },
+    {
+      "file": "09_http_smoke.test.js",
+      "suite": "09 · Contrato HTTP, seguridad y errores",
+      "passed": 12,
+      "failed": 0,
+      "duration_ms": 657
+    },
+    {
+      "file": "10_audit_replay.test.js",
+      "suite": "Reprocesamiento durable de auditor?a",
+      "passed": 6,
+      "failed": 0,
+      "duration_ms": 900
+    }
+  ]
+}

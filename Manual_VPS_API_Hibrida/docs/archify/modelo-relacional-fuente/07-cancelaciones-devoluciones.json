@@ -1,0 +1,487 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Modelo relacional U3 - cancelaciones devoluciones",
+    "locale": "es",
+    "output": "docs/archify/modelo-relacional-fuente/07-cancelaciones-devoluciones.html",
+    "quality_profile": "standard",
+    "repository": {
+      "url": "https://github.com/NataliaMtz123/Practicas_BDN_240537.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "46465fffc27bfe13a0740cb701d53ba67636310a"
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 72,
+    "gapY": 46,
+    "rowH": 17
+  },
+  "entities": [
+    {
+      "id": "tb_order_cancellations",
+      "label": "tb_order_cancellations",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "order_id",
+          "type": "integer",
+          "references": "tb_orders.id",
+          "key": "fk"
+        },
+        {
+          "name": "buyer_order_id",
+          "type": "integer"
+        },
+        {
+          "name": "requested_by_user_id",
+          "type": "integer",
+          "references": "tb_users.id",
+          "key": "fk"
+        },
+        {
+          "name": "cancellation_scope",
+          "type": "u3_cancellation_scope NOT NULL DEFAULT 'WholeOrder'"
+        },
+        {
+          "name": "reason_code",
+          "type": "varchar(60)"
+        },
+        {
+          "name": "reason_detail",
+          "type": "varchar(1000)"
+        },
+        {
+          "name": "cancellation_status",
+          "type": "u3_cancellation_status NOT NULL DEFAULT 'Requested'"
+        },
+        {
+          "name": "requested_at",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "reviewed_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "completed_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "internal_notes",
+          "type": "varchar(1000)"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 519,
+          "label": "DDL"
+        }
+      ],
+      "tag": "Entidad principal"
+    },
+    {
+      "id": "tbd_cancellation_items",
+      "label": "tbd_cancellation_items",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "cancellation_id",
+          "type": "integer NOT NULL",
+          "references": "tb_order_cancellations.id",
+          "key": [
+            "uk",
+            "fk"
+          ]
+        },
+        {
+          "name": "order_item_id",
+          "type": "integer NOT NULL",
+          "references": "tbd_order_items.id",
+          "key": [
+            "uk",
+            "fk"
+          ]
+        },
+        {
+          "name": "quantity",
+          "type": "integer NOT NULL"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 544,
+          "label": "DDL"
+        }
+      ],
+      "tag": "Entidad principal"
+    },
+    {
+      "id": "tb_returns",
+      "label": "tb_returns",
+      "row": 2,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "buyer_order_id",
+          "type": "integer NOT NULL",
+          "references": "tb_orders.id",
+          "key": "fk"
+        },
+        {
+          "name": "requested_by_user_id",
+          "type": "integer",
+          "references": "tb_users.id",
+          "key": "fk"
+        },
+        {
+          "name": "reason_code",
+          "type": "varchar(60)"
+        },
+        {
+          "name": "reason_detail",
+          "type": "varchar(1000)"
+        },
+        {
+          "name": "return_status",
+          "type": "u3_return_status NOT NULL DEFAULT 'Requested'"
+        },
+        {
+          "name": "return_carrier",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "return_tracking_number",
+          "type": "varchar(150)"
+        },
+        {
+          "name": "requested_at",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "authorized_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "received_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "closed_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "internal_notes",
+          "type": "varchar(1000)"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 559,
+          "label": "DDL"
+        }
+      ],
+      "tag": "Entidad principal"
+    },
+    {
+      "id": "tbd_return_items",
+      "label": "tbd_return_items",
+      "row": 3,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "return_id",
+          "type": "integer NOT NULL",
+          "references": "tb_returns.id",
+          "key": [
+            "uk",
+            "fk"
+          ]
+        },
+        {
+          "name": "order_item_id",
+          "type": "integer NOT NULL",
+          "references": "tbd_order_items.id",
+          "key": [
+            "uk",
+            "fk"
+          ]
+        },
+        {
+          "name": "quantity",
+          "type": "integer NOT NULL"
+        },
+        {
+          "name": "item_condition",
+          "type": "u3_item_condition"
+        },
+        {
+          "name": "disposition",
+          "type": "u3_disposition NOT NULL DEFAULT 'Pending'"
+        },
+        {
+          "name": "approved_refund_amount",
+          "type": "numeric(12,2) NOT NULL DEFAULT 0.00"
+        },
+        {
+          "name": "item_status",
+          "type": "u3_return_item_status NOT NULL DEFAULT 'Requested'"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 583,
+          "label": "DDL"
+        }
+      ],
+      "tag": "Entidad principal"
+    },
+    {
+      "id": "tb_refunds",
+      "label": "tb_refunds",
+      "row": 4,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "uk"
+        },
+        {
+          "name": "payment_id",
+          "type": "integer NOT NULL",
+          "references": "tb_payments.id",
+          "key": [
+            "uk",
+            "fk"
+          ]
+        },
+        {
+          "name": "cancellation_id",
+          "type": "integer",
+          "references": "tb_order_cancellations.id",
+          "key": "fk"
+        },
+        {
+          "name": "return_id",
+          "type": "integer",
+          "references": "tb_returns.id",
+          "key": "fk"
+        },
+        {
+          "name": "reason",
+          "type": "u3_refund_reason NOT NULL"
+        },
+        {
+          "name": "amount",
+          "type": "numeric(10,2) NOT NULL"
+        },
+        {
+          "name": "currency",
+          "type": "char(3) NOT NULL DEFAULT 'MXN'"
+        },
+        {
+          "name": "refund_status",
+          "type": "u3_refund_status NOT NULL DEFAULT 'Pending'"
+        },
+        {
+          "name": "provider",
+          "type": "varchar(60)"
+        },
+        {
+          "name": "provider_reference",
+          "type": "varchar(150)"
+        },
+        {
+          "name": "requested_by_user_id",
+          "type": "integer",
+          "references": "tb_users.id",
+          "key": "fk"
+        },
+        {
+          "name": "reason_detail",
+          "type": "varchar(1000)"
+        },
+        {
+          "name": "requested_at",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "processed_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 627,
+          "label": "DDL"
+        }
+      ],
+      "tag": "Entidad principal"
+    },
+    {
+      "id": "tb_orders",
+      "label": "tb_orders",
+      "sublabel": "referencia de clave",
+      "tag": "Contexto",
+      "row": 5,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 327,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tb_users",
+      "label": "tb_users",
+      "sublabel": "referencia de clave",
+      "tag": "Contexto",
+      "row": 6,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 179,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tbd_order_items",
+      "label": "tbd_order_items",
+      "sublabel": "referencia de clave",
+      "tag": "Contexto",
+      "row": 7,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 442,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tb_payments",
+      "label": "tb_payments",
+      "sublabel": "referencia de clave",
+      "tag": "Contexto",
+      "row": 8,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 604,
+          "label": "DDL"
+        }
+      ]
+    }
+  ],
+  "relationships": [],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Lectura de las referencias",
+      "items": [
+        "Las entidades principales muestran todos sus campos f?sicos y tipos del DDL; las columnas FK indican tabla y campo destino.",
+        "Las tablas marcadas como contexto muestran las claves necesarias para leer referencias externas. La cardinalidad y nombres de restricciones se detallan en el diccionario SQL."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="520" viewBox="0 0 1400 520">
+<style>.bg{fill:#F8FAFC}.t{font:700 28px Segoe UI,Arial}.s{font:13px Segoe UI,Arial;fill:#475569}
+.b{rx:14;ry:14;fill:#fff;stroke:#7C3AED;stroke-width:2}.h{font:700 15px Segoe UI,Arial}.p{font:12px Segoe UI,Arial;fill:#334155}.a{stroke:#475569;stroke-width:2;marker-end:url(#ar)}</style>
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker></defs>
+<rect class="bg" width="1400" height="520"/><text class="t" x="40" y="48">Auditoría correlacionada SQL/NoSQL</text>
+<text class="s" x="40" y="72">request_id com?n ? sin secretos ? acciones CRUD/Auth/denegados/errores.</text>
+<rect class="b" x="60" y="210" width="220" height="100" stroke="#2563EB"/><text class="h" x="170" y="245" text-anchor="middle">API/GraphQL</text><text class="p" x="170" y="270" text-anchor="middle">request_id + actor + action</text>
+<rect class="b" x="360" y="130" width="260" height="110" stroke="#475569"/><text class="h" x="490" y="165" text-anchor="middle">tb_logs (PostgreSQL)</text><text class="p" x="490" y="190" text-anchor="middle">before/after redacted</text><text class="p" x="490" y="210" text-anchor="middle">outcome, status, endpoint</text>
+<rect class="b" x="360" y="300" width="260" height="110" stroke="#16A34A"/><text class="h" x="490" y="335" text-anchor="middle">col_logs (MongoDB)</text><text class="p" x="490" y="360" text-anchor="middle">eventos API/GraphQL</text><text class="p" x="490" y="380" text-anchor="middle">request_id correlacionado</text>
+<rect class="b" x="720" y="210" width="260" height="100" stroke="#D97706"/><text class="h" x="850" y="245" text-anchor="middle">Consulta de auditoría</text><text class="p" x="850" y="270" text-anchor="middle">/logs/sql /logs/nosql /logs/requests/{id}</text>
+<rect class="b" x="1060" y="210" width="260" height="100" stroke="#DC2626"/><text class="h" x="1190" y="245" text-anchor="middle">Controles</text><text class="p" x="1190" y="270" text-anchor="middle">solo support/admin/superadmin</text>
+<line class="a" x1="280" y1="240" x2="360" y2="190"/><line class="a" x1="280" y1="280" x2="360" y2="340"/>
+<line class="a" x1="620" y1="185" x2="720" y2="240"/><line class="a" x1="620" y1="355" x2="720" y2="280"/><line class="a" x1="980" y1="260" x2="1060" y2="260"/>
+</svg>

@@ -1,0 +1,2 @@
+api ejecuta como node y no recibe variables administrativas
+graphql ejecuta como node y no recibe variables administrativas

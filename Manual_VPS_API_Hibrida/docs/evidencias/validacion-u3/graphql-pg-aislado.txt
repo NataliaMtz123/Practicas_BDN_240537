@@ -1,0 +1,2 @@
+Query publica operativa 99bf7962-ae7f-46b3-96ea-cc69e1b2bd35
+Query protegida falla cerrada 057d4e1d-887f-4f3d-994e-e3e2f0ba5977

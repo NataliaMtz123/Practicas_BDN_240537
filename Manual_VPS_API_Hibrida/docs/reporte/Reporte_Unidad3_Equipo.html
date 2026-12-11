@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>API Híbrida E-Commerce · Reporte de Unidad III</title>
+<style>
+  @page { size: Letter; margin: 17mm 19mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 11pt/1.46 "Segoe UI", Arial, sans-serif; color: #16302d; }
+  main { max-width: 175mm; margin: auto; }
+  section { break-after: page; }
+  section:last-child { break-after: auto; }
+  header { border-top: 4px solid #177361; padding-top: 8mm; margin-bottom: 8mm; }
+  h1, h2, h3 { color: #12483d; line-height: 1.2; }
+  h1 { font-size: 37pt; margin: 21mm 0 4mm; }
+  h2 { font-size: 26pt; margin: 2mm 0; }
+  h3 { font-size: 13pt; margin: 5mm 0 2mm; }
+  p { margin: 0 0 3.8mm; }
+  ul { margin: 0 0 4mm; padding-left: 6mm; }
+  a { color: #075d4b; }
+  .eyebrow { font-size: 9pt; text-transform: uppercase; letter-spacing: .13em; font-weight: 650; }
+  .subhead { color: #43645f; font-size: 15pt; margin-bottom: 13mm; }
+  .callout { padding: 4mm; background: #eef6f3; border-left: 3px solid #177361; margin: 4mm 0; }
+  .numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 7mm 0; }
+  .numbers div { background: #eef6f3; padding: 4mm; }
+  .numbers strong { display: block; font-size: 19pt; color: #12483d; }
+  table { width: 100%; border-collapse: collapse; margin: 3mm 0 5mm; font-size: 10pt; }
+  tr { break-inside: avoid; }
+  th, td { text-align: left; vertical-align: top; border-bottom: 1px solid #cbdcd8; padding: 2mm; }
+  th { color: #12483d; background: #eef6f3; }
+  code { font: .9em Consolas, monospace; overflow-wrap: anywhere; }
+  .toc td:last-child { text-align: right; }
+  .foot { color: #43645f; border-top: 1px solid #cbdcd8; font-size: 9pt; margin-top: 9mm; padding-top: 3mm; }
+  figure { margin: 3mm 0; break-inside: avoid; }
+  figure img { display: block; width: 100%; height: 112mm; object-fit: contain; object-position: left; }
+  figcaption { font-size: 9pt; color: #43645f; }
+  #cierre-ejecucion header { margin-bottom: 4mm; }
+  #cierre-ejecucion h3 { margin: 3mm 0 1.5mm; }
+  #cierre-ejecucion p { font-size: 10pt; line-height: 1.32; margin-bottom: 2.5mm; }
+  @media print { body { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<main>
+<section id="portada">
+  <header>
+    <p class="eyebrow">Universidad Tecnológica de Xicotepec de Juárez · UTXJ</p>
+    <h1>API Híbrida<br>E-Commerce</h1>
+    <p class="subhead">Reporte técnico de la Unidad III</p>
+  </header>
+  <table>
+    <tr><th>Programa educativo</th><td>Ingeniería en Tecnologías de la Información e Innovación Digital</td></tr>
+    <tr><th>Asignatura</th><td>Optativa I. Bases de Datos en la Nube</td></tr>
+    <tr><th>Docente</th><td>M.T.I. Marco A. Ramírez Hernández</td></tr>
+    <tr><th>Grupo</th><td>7A-IDGDS</td></tr>
+  </table>
+  <h3>Integrantes del equipo</h3>
+  <table>
+    <tr><td>Yazmin Ariana Esquivel Márquez</td><td>240235</td></tr>
+    <tr><td>Cristopher Joseph Escamilla Vargas</td><td>240687</td></tr>
+    <tr><td>Jorge Olaf García Quiroga</td><td>240508</td></tr>
+    <tr><td>Uriel Leonardo González Hernández</td><td>240463</td></tr>
+    <tr><td>Ingrid Natalia Martínez Carrasco</td><td>240537</td></tr>
+    <tr><td>Yhostin Manuel Ramírez González</td><td>240071</td></tr>
+  </table>
+  <p class="foot">Trabajo colaborativo · Diciembre de 2026</p>
+</section>
+<section id="indice">
+  <header><p class="eyebrow">Unidad III</p><h2>Índice</h2></header>
+  <table class="toc">
+    <tr><td><a href="#portada">Portada</a></td><td>1</td></tr>
+    <tr><td><a href="#indice">Índice</a></td><td>2</td></tr>
+    <tr><td><a href="#descripcion">Descripción del proyecto</a></td><td>3</td></tr>
+    <tr><td><a href="#arquitectura">Diagrama de despliegue</a></td><td>4</td></tr>
+    <tr><td><a href="#desarrollo">Desarrollo técnico</a></td><td>5</td></tr>
+    <tr><td><a href="#pruebas">Pruebas y resultados</a></td><td>6</td></tr>
+    <tr><td><a href="#versiones">Control de versiones</a></td><td>7</td></tr>
+    <tr><td><a href="#conclusiones">Conclusiones</a></td><td>8</td></tr>
+    <tr><td><a href="#actualizacion">Estado intermedio</a></td><td>9</td></tr>
+    <tr><td><a href="#cierre-final">Verificaciones remotas y pendientes</a></td><td>11</td></tr>
+    <tr><td><a href="#cierre-ejecucion">Simulación y auditoría final</a></td><td>12</td></tr>
+    <tr><td><a href="#actualizacion-openapi">Actualización del contrato y operaciones comerciales</a></td><td>13</td></tr>
+    <tr><td><a href="#cierre-despliegue">Dominio, despliegue y estado final</a></td><td>14</td></tr>
+  </table>
+  <h3>Consulta de recursos del proyecto</h3>
+  <ul>
+    <li><a href="https://xicode.site/api240537/docs/">Swagger UI</a> y <a href="https://xicode.site/api240537/openapi.json">contrato OpenAPI</a>.</li>
+    <li><a href="https://xicode.site/api240537/graphql">Endpoint GraphQL</a> y <a href="https://xicode.site/api240537/ready">disponibilidad de dependencias</a>.</li>
+    <li>El 11 de diciembre de 2026 se verificaron DNS, HTTPS y proxy de <code>https://xicode.site/api240537/</code> desde el VPS. Las capturas de navegador externo para la demostración académica siguen pendientes.</li>
+    <li>Modelos interactivos, diccionarios, manifiesto y matriz en <code>docs/</code> y <code>Backups/</code>.</li>
+    <li>Registros depurados de ejecución en <code>../evidencias/validacion-u3/</code>.</li>
+  </ul>
+</section>
+<section id="descripcion">
+  <header><p class="eyebrow">Unidad III</p><h2>Descripción del proyecto</h2></header>
+  <h3>Objetivo</h3>
+  <p>Construimos una API híbrida de comercio electrónico que conserva el historial relacional y documental, aplica reglas de acceso por rol y propiedad, y permite operar mediante REST y GraphQL. El equipo documentó la instalación, el uso y la comprobación de la solución para la evaluación académica.</p>
+  <h3>Arquitectura tecnológica</h3>
+  <table>
+    <tr><th>Capa</th><th>Implementación comprobada</th></tr>
+    <tr><td>Entrada web</td><td>Nginx con host independiente y HTTPS. Swagger UI consume el contrato OpenAPI 3.0.3.</td></tr>
+    <tr><td>REST</td><td>Node.js y Express. Puerto del VPS <code>127.0.0.1:3002</code>, puerto interno <code>3000</code>.</td></tr>
+    <tr><td>GraphQL</td><td>Servicio documental con revalidación SQL de identidad, rol y versión JWT. Puerto del VPS <code>127.0.0.1:4001</code>.</td></tr>
+    <tr><td>PostgreSQL</td><td>Motor 16, base <code>ecommerce_u3</code>, volumen dedicado y puerto <code>127.0.0.1:55432</code>.</td></tr>
+    <tr><td>MongoDB</td><td>Motor 7, base <code>db_test_u3</code>, cuatro colecciones de negocio y cinco vistas recuperadas.</td></tr>
+  </table>
+  <h3>Continuidad de la Unidad II</h3>
+  <p>El equipo verificó las sumas SHA-256 de los dos respaldos existentes. La Unidad III utiliza una base PostgreSQL propia y una restauración documental aislada por espacio de nombres. Se conservaron los contenedores y la red de la Unidad II.</p>
+  <p>Los documentos históricos se preservan para administración. La API enlaza con PostgreSQL los documentos registrados con origen de Unidad III. Los diez seguimientos anteriores conservan su <code>seller_order_id</code>, ya que pertenece al modelo previo.</p>
+</section>
+<section id="arquitectura">
+  <header><p class="eyebrow">Unidad III · Descripción del proyecto</p><h2>Diagrama de despliegue</h2></header>
+  <figure><img src="../archify/arquitectura-u3.svg" alt="Arquitectura de Unidad III"><figcaption>Arquitectura desplegada. El SVG complementario permite ver el diagrama a escala completa.</figcaption></figure>
+  <p>El cliente llega al virtual host exclusivo por HTTPS. Nginx dirige las solicitudes GraphQL al puerto 4001 y las solicitudes REST y Swagger al 3002. PostgreSQL y MongoDB se administran por la red privada de Docker y las interfaces protegidas.</p>
+</section>
+<section id="desarrollo">
+  <header><p class="eyebrow">Unidad III</p><h2>Desarrollo técnico</h2></header>
+  <h3>Conversión MySQL a PostgreSQL</h3>
+  <p>Recuperamos una copia de <code>Base_Final.sql</code> con la huella original. El convertidor reconoce lotes de inserción con y sin lista de columnas, procesa comentarios y cadenas escapadas, conserva el orden de los campos y delega el cálculo de <code>subtotal</code> a PostgreSQL.</p>
+  <p>La conversión transforma <code>0</code> y <code>1</code> únicamente cuando el destino es booleano. Detiene la generación ante columnas desconocidas, valores incompatibles o tablas esperadas sin inserciones. El manifiesto registra el SHA-256 de los bytes originales.</p>
+  <h3>Recuperación e integridad</h3>
+  <p>La ejecución preliminar omitió un lote de 22 partidas al buscar inserciones con un patrón fijo. La carga corregida recuperó las partidas 9, 17 y 22 referenciadas por cancelaciones y devoluciones, mantuvo las claves foráneas y ajustó las secuencias.</p>
+  <p>Cuatro pedidos históricos coinciden en subtotal y unidades con sus partidas. El pedido 2 carece de partidas y el 4 presenta diferencias de subtotal y unidades. Los seis respetan el subtotal registrado más el envío. Se conservaron los importes originales.</p>
+  <h3>Identidad, roles y secretos</h3>
+  <p>JWT HS256 incluye <code>sub</code>, rol, <code>iat</code>, <code>exp</code> y <code>token_version</code>. Los seis roles autenticados usan identidad propia y <code>not_registered</code> representa al visitante. Las credenciales de prueba son independientes y se guardan en una ruta privada. Producción exige bcrypt y conserva los hashes históricos para una transición controlada.</p>
+  <h3>Acceso, integración y simulación</h3>
+  <p>REST cubre el catálogo y las operaciones de usuarios, carritos, pedidos, pagos, envíos y postventa. GraphQL consulta y modifica documentos con autorización. Las escrituras híbridas registran el progreso para aplicar idempotencia y reconciliación. Un pedido con persistencia documental pendiente devuelve HTTP 202.</p>
+  <p>La simulación permite semilla, límites, lotes y modo de previsualización para <code>superadmin</code>. La auditoría registra en <code>tb_logs</code> y <code>col_logs</code>, emplea <code>request_id</code> para correlación y clasifica 202 como <code>PENDING</code>.</p>
+</section>
+<section id="pruebas">
+  <header><p class="eyebrow">Unidad III</p><h2>Pruebas y resultados</h2></header>
+  <div class="numbers">
+    <div><strong>231 447</strong>filas históricas SQL</div>
+    <div><strong>39</strong>claves foráneas, cero huérfanos</div>
+    <div><strong>475</strong>documentos históricos</div>
+  </div>
+  <table>
+    <tr><th>Comprobación</th><th>Resultado</th></tr>
+    <tr><td>Importación y restauración nativa</td><td>25 conteos exactos, 28 tablas, 31 vistas y 22 partidas. El dump validado se conserva en el VPS.</td></tr>
+    <tr><td>MongoDB</td><td>Cuatro colecciones y cinco vistas. Los validadores y los índices se aplicaron sobre la copia U3.</td></tr>
+    <tr><td>Persistencia PostgreSQL</td><td>Reinicio del servicio dedicado. Después de sembrar ocho cuentas se contabilizaron las 22 partidas históricas y dos de demostración.</td></tr>
+    <tr><td>HTTPS</td><td>DNS del host exclusivo, certificado válido y rutas probadas desde un cliente externo.</td></tr>
+    <tr><td>Automatización local</td><td id="resultados-unitarios">162 de 162 pruebas individuales de Node.js en 11 suites y 3 de 3 regresiones de conversión en Python; incluye pruebas locales y replay aislado de auditoría.</td></tr>
+    <tr><td>Catálogo de casos académicos</td><td id="resultados-academicos">53 casos documentados; la evidencia previa contiene 50 casos HTTP y 96 solicitudes automatizadas, más tres comprobaciones VPS. No se afirma que estas acciones se ejecutaran desde Swagger UI.</td></tr>
+  </table>
+  <p class="callout">La validación SQL corresponde a la carga previa a las pruebas de negocio. Los eventos y filas de demostración forman parte de la actividad posterior.</p>
+</section>
+<section id="versiones">
+  <header><p class="eyebrow">Unidad III</p><h2>Control de versiones</h2></header>
+  <table>
+    <tr><th>Elemento</th><th>Registro</th></tr>
+    <tr><td>Repositorio</td><td><code>Practicas_BDN_240537</code></td></tr>
+    <tr><td>Rama</td><td><code>Manual_VPS_API_Hibrida</code></td></tr>
+    <tr><td>Revisión inicial observada</td><td><code>695dd3c</code></td></tr>
+    <tr><td>Alcance</td><td>Código, scripts, pruebas y documentación bajo <code>API/</code>.</td></tr>
+    <tr><td>Datos restringidos</td><td>El respaldo original y los datos generados quedan ignorados. El respaldo original todavía existe en el historial. GitHub confirmó que el repositorio tiene visibilidad pública; el cierre de entrega privada está bloqueado.</td></tr>
+  </table>
+  <h3>Reproducción y evidencias</h3>
+  <ul>
+    <li><code>Backups/Base_Final_PostgreSQL.manifest.json</code> registra el inventario y la huella de origen.</li>
+    <li><code>scripts/verificacion/verify_pg_history.sql</code> consulta las referencias reales y el estado de las secuencias.</li>
+    <li><code>tests/runtime/academic_cases.py</code> registra códigos HTTP e identificadores de solicitud sin capturar credenciales.</li>
+    <li><code>ESTADO_IMPLEMENTACION.md</code> recoge fases, bloqueos y comandos de verificación.</li>
+  </ul>
+  <p>El equipo contrastó los entregables con la Guía de práctica oficial de la UTXJ (diciembre de 2026, 17 páginas), disponible en <code>docs/referencias</code>. La guía organiza el trabajo en fases A–J y define nueve condiciones técnicas de aceptación; no establece puntajes ni sustituye la lista de verificación que se emitirá por separado.</p>
+</section>
+<section id="conclusiones">
+  <header><p class="eyebrow">Unidad III</p><h2>Conclusiones</h2></header>
+  <p>Como equipo recuperamos el historial relacional completo, verificamos las referencias en un contenedor PostgreSQL 16 del VPS y comprobamos la restauración del respaldo nativo. El resultado conserva las partidas originales y permite distinguirlas de los datos generados durante la evaluación.</p>
+  <p>El análisis documental mostró diferencias de identidad entre las unidades. En la copia histórica, solo cuatro domicilios y cuatro reseñas coincidieron numéricamente con usuarios SQL. Ninguna reseña coincidió a la vez por ID y SKU. La separación por origen permite conservar esos documentos y evita asociarlos con personas, productos o pedidos incorrectos.</p>
+  <p>La API REST y GraphQL comparten identidad de negocio y usan credenciales técnicas separadas. Nginx publica los servicios con TLS y los motores permanecen dentro de la infraestructura privada.</p>
+  <p>La matriz de cumplimiento conserva el detalle de los casos probados y las verificaciones pendientes para que el equipo y el docente puedan reproducir cada resultado.</p>
+  <p class="foot">Universidad Tecnológica de Xicotepec de Juárez · Equipo 7A-IDGDS</p>
+</section>
+<section id="actualizacion">
+  <header><p class="eyebrow">Anexo · Unidad III</p><h2>Estado intermedio de implementación</h2><p class="subhead">9 de diciembre de 2026</p></header>
+  <p>Esta actualización complementa el reporte previo. La nota de la página 7 que indicaba que la guía no se había localizado describe el estado de esa versión. Después se encontró y consultó la guía oficial completa, de 17 páginas, y se incorporó a <code>docs/referencias/</code>. La matriz vigente cita las fases, secciones y páginas de origen.</p>
+  <p>Los resultados de esta sección conservan una instantánea intermedia del proceso del 9 de diciembre. Las acciones que se completaron más tarde ese día se documentan en los anexos posteriores; el estado vigente queda resumido en el anexo del 11 de diciembre.</p>
+  <p>La guía declara que no es una rúbrica y que no establece puntajes. Sus nueve criterios de la página 17 son condiciones técnicas; la lista de verificación y la ponderación se emitirán por separado.</p>
+  <h3>Pruebas locales de cierre</h3>
+  <table><tr><th>Suite</th><th>Resultado</th><th>Alcance</th></tr>
+    <tr><td>Node.js</td><td>162 aprobadas, 0 fallidas, 11 suites</td><td>Suite local; incluye cinco pruebas de escritura/replay JSONL aisladas.</td></tr>
+    <tr><td>Convertidor Python</td><td>3 aprobadas, 0 fallidas</td><td>Regresiones locales del respaldo SQL y partidas recuperadas.</td></tr>
+  </table>
+  <p>En este estado intermedio se verificaron localmente el append durable, la rotación y los reintentos idempotentes. Más tarde se reprocesaron 11 eventos SQL en el VPS y se completó una prueba aislada de contingencia con SQL y MongoDB, reinicio, correlación e idempotencia. Al cierre no había un lote Mongo pendiente que debiera reproducirse sobre los documentos históricos.</p>
+  <h3>Comprobaciones remotas de solo lectura</h3>
+  <p>En esta continuaci&#243;n, la huella SSH ED25519 coincidi&#243; con la registrada. PostgreSQL U2 acept&#243; una consulta a <code>ecommerce</code>, MongoDB respondi&#243; a ping, GraphQL U2 resolvi&#243; <code>__typename</code> y el endpoint de disponibilidad U3 inform&#243; PostgreSQL y MongoDB listos. Estas comprobaciones no alteraron datos ni reiniciaron servicios. Se gener&#243; adem&#225;s el respaldo U3 <code>/home/ubuntu/backups/ecommerce-u3-verified-myphxlXC</code>; sus tres artefactos pasaron SHA-256 y el archivo Mongo super&#243; <code>mongorestore --dryRun</code>, que detect&#243; cuatro colecciones (599 documentos en total) y cinco vistas.</p>
+  <p>Las 30 referencias funcionales hist&#243;ricas de U2 se verificaron por documento en consultas de solo lectura: 10 domicilios enlazan con usuarios existentes; 10 rese&#241;as enlazan con autor y producto coincidente por ID y SKU; 10 seguimientos enlazan <code>seller_order_id</code> con <code>tb_buyer_orders.id</code> y su vendedor. No se infiri&#243; ninguna relaci&#243;n U3 por coincidencia num&#233;rica. Los 445 eventos de <code>col_logs</code> se preservan sin exigir que todo actor hist&#243;rico exista actualmente. Reporte anonimizado: <code>../evidencias/validacion-u3/referencias-historicas-u2-20261209.json</code>.</p>
+  <h3>Pendientes de entrega</h3>
+  <p>Se completaron nueve exportaciones temáticas Archify desde el DDL real. Las 30 referencias funcionales históricas U2 y 50 referencias operativas U3 están conciliadas sin inferir equivalencias por coincidencia numérica. Se reprocesaron 11 eventos SQL. Un ensayo aislado generó un evento SQL y otro Mongo ante dependencias fuera de línea; persistieron tras reinicio y se reprocesaron una vez, conservando <code>event_id</code> y <code>request_id</code>, con segunda ejecución idempotente. Mongoose 9.13.3, MongoDB driver 7.9.1 y uuid 11.1.1 dejan <code>npm audit</code> en cero. Siguen pendientes la simulación masiva, ejecución desde Swagger y privacidad del repositorio e historial sensible. No se realizó merge a <code>master</code>.</p>
+  <p class="foot">Actualización del reporte del equipo · Rama <code>Manual_VPS_API_Hibrida</code> · Ver matriz de cumplimiento y evidencias relacionadas.</p>
+</section>
+<section id="cierre-final">
+  <header><p class="eyebrow">Cierre final - Unidad III</p><h2>Verificaciones remotas y pendientes</h2><p class="subhead">9 de diciembre de 2026</p></header>
+  <h3>Referencias históricas y operativas</h3>
+  <p>Consultas de solo lectura conciliaron 30 documentos funcionales históricos U2 y 50 referencias operativas tipadas U3. Los seguimientos históricos se relacionan con <code>tb_buyer_orders.id</code> por <code>seller_order_id</code>; no se infirieron asociaciones entre unidades por coincidencia numérica. Se preservaron los 445 logs históricos. Informes anonimizados: <code>../evidencias/validacion-u3/referencias-historicas-u2-20261209.json</code> y <code>../evidencias/validacion-u3/referencias-u3-operativas-20261209.json</code>.</p>
+  <h3>Pruebas y continuidad</h3>
+  <p>La suite de cierre aprobó 162/162 pruebas individuales Node.js en 11 suites; las tres regresiones Python del convertidor siguen vigentes. La prueba aislada de contingencia SQL/Mongo comprobó persistencia durante reinicio, correlación, redacción, reprocesamiento e idempotencia. La prueba masiva generó 1,400 entidades sintéticas en 5,213 ms; el smoke final comprobó la escritura directa y correlacionada en ambas bitácoras. Las cinco instancias U2 conservaron su disponibilidad.</p>
+  <h3>Demostracion y entrega</h3>
+  <p>El catálogo de 53 casos incluye una ejecución anterior de 50 casos HTTP/96 solicitudes automatizadas y tres comprobaciones VPS; no se presenta como ejecución desde Swagger. Las capturas Try it out y la atribución por integrante requieren la demostración del equipo. El repositorio sigue reportado público y el respaldo sensible permanece recuperable en el historial Git. No se publicó ni fusionó código ni se reescribió el historial.</p>
+  <p class="foot">El estado de cada requisito y sus evidencias se detalla en la matriz A–J. No se asignan puntajes académicos.</p>
+</section>
+<section id="cierre-ejecucion">
+  <header><p class="eyebrow">Anexo final · Unidad III</p><h2>Simulación, auditoría y baja de la identidad temporal</h2><p class="subhead">9 de diciembre de 2026</p></header>
+  <h3>Simulación masiva</h3>
+  <p>Tras la autorización del equipo se aprovisionó una identidad académica temporal con <code>sp_registrar_usuario</code>, hash bcrypt y la cuenta de aplicación no-superuser <code>u3_api</code>. El endpoint REST aceptó la previsualización de 1,400 entidades y completó el job <code>66d63d25-efbf-4a93-94e3-f750650e75b7</code> en 5,213 ms, con semilla 240537 y lote efectivo de 50. Se generaron exactamente 200 usuarios/personas, 300 productos, 150 pedidos, 291 partidas, 200 domicilios, 400 reseñas y 150 seguimientos. La comprobación de importe/partidas dio cero incoherencias; las 750 referencias Mongo tuvieron cero IDs sin correspondencia, SKU discordantes, calificaciones fuera de rango o eventos cronológicos incorrectos. Evidencia: <code>../evidencias/validacion-u3/simulacion-masiva-superadmin-20261209.json</code>.</p>
+  <h3>Auditoría correlacionada</h3>
+  <p>El job masivo registró 2,342 filas SQL vinculadas: 2,341 SUCCESS y una PENDING para la respuesta HTTP 202. La inspección detectó que esa primera versión no escribió sus fases NoSQL en <code>col_logs</code>. Se corrigió el código para insertar auditoría Mongo con el tipo permitido <code>Create</code> y reutilizar el ID del evento SQL. Un smoke posterior de un domicilio, una reseña y un seguimiento produjo tres eventos directos en <code>col_logs</code>, tres filas SQL con IDs compartidos y cero duplicados. El reprocesamiento de tres eventos que habían quedado en contingencia también se completó y se archivó; la repetición procesó cero. Evidencias: <code>simulacion-auditoria-noSQL-replay-20261209.json</code>, <code>simulacion-auditoria-directa-20261209.json</code> y <code>auditoria-correlacion-directa-20261209.json</code>.</p>
+  <h3>Identidad temporal y verificación final</h3>
+  <p>Las cuatro identidades temporales superadmin (IDs 16439, 16640, 16641 y 16642) fueron desactivadas con la rutina de baja, incremento de <code>token_version</code>, evento de auditoría y rechazo de las sesiones emitidas. La segunda cuenta terminó en una prevalidación sin crear job. No se conservaron contraseñas ni JWT.</p>
+  <p>La suite local final aprobó 162/162 pruebas individuales en 11 suites y el convertidor mantiene 3/3 pruebas Python. El catálogo contiene 53 casos oficiales; el historial identifica 50 casos HTTP/96 solicitudes más tres verificaciones VPS, sin presentarlas como ejecuciones Swagger. La demostración Try it out y el cambio administrativo del repositorio a privado siguen pendientes. No se publicó ni fusionó código.</p>
+  <p class="foot">Resultado colectivo del equipo UTXJ · Ver evidencias y matriz de cumplimiento en <code>API/docs/evidencias</code> y <code>API/docs/matrices</code>.</p>
+</section>
+<section id="actualizacion-openapi">
+  <header><p class="eyebrow">Anexo técnico · Unidad III</p><h2>Actualización del contrato REST</h2><p class="subhead">10 de diciembre de 2026</p></header>
+  <p>Se ampliaron localmente las operaciones de negocio identificadas en la revisión del modelo. El módulo OpenAPI es la fuente común para exportar JSON y YAML: el contrato resultante contiene 82 rutas, 124 operaciones, 61 esquemas y 22 etiquetas. La exportación y la suite local verifican contrato, validaciones y rechazo de acceso anónimo; no acreditan todavía persistencia remota de las rutas nuevas.</p>
+  <table><tr><th>Área</th><th>Operaciones añadidas o explicitadas</th><th>Control</th></tr>
+   <tr><td>Proveedores y categorías</td><td>Consulta de proveedores activos; asociación, actualización y baja lógica; consulta/asignación/baja lógica de categorías</td><td>Administración para proveedores; vendedor propietario o administración para categorías; validación de seller activo y unicidad del Owner</td></tr>
+   <tr><td>Catálogos de pago</td><td>Tipos y métodos de pago con consulta, alta, actualización y baja lógica</td><td>Lectura pública; mutaciones admin/superadmin; lista blanca de campos, validación y auditoría</td></tr>
+   <tr><td>Pagos y usuario</td><td>Pagos por pedido, transacciones por pago, PATCH de métodos guardados</td><td>Hereda la propiedad del pedido/pago; transacciones solo lectura; actualización limitada a etiqueta y método predeterminado</td></tr>
+   <tr><td>Consistencia híbrida</td><td>Diagnóstico de referencias U3 entre domicilios, reseñas y seguimiento</td><td>Solo lectura para roles operativos; resume conteos; preserva historia U2 y no interpreta seller_order_id como order_id</td></tr>
+  </table>
+  <p>Las verificaciones locales posteriores aprobaron 162/162 pruebas individuales en 11 suites. El prefijo <code>xicode.site/api240537</code> ya está configurado en el virtual host existente: Nginx pasó su validación; desde el VPS se comprobó Swagger, OpenAPI, CSS, Health, Readiness y una consulta GraphQL real. El host SSLIP anterior se conserva. Las operaciones comerciales nuevas aún requieren una ejecución autenticada contra los motores del VPS; las pruebas locales no se presentan como Try it out.</p>
+  <p class="foot">Fuente OpenAPI: <code>api/src/docs/openapi.js</code>. Exportación reproducible: <code>npm --prefix api run openapi:export</code>.</p>
+</section>
+<section id="cierre-despliegue">
+  <header><p class="eyebrow">Anexo de cierre · Unidad III</p><h2>Dominio, despliegue y estado final</h2><p class="subhead">11 de diciembre de 2026</p></header>
+  <p>Se contrastó la huella SSH ED25519 confiable antes de acceder al VPS. Se respaldaron privadamente la configuración Nginx, el entorno remoto y las fuentes REST desplegadas. El virtual host TLS existente de <code>xicode.site</code> recibió una ubicación dedicada <code>/api240537</code>; se conservó el sitio principal, el host SSLIP anterior y los servicios de la Unidad 2.</p>
+  <p>La configuración Compose fue válida. Se construyó la imagen con las dependencias fijadas y se recreó exclusivamente <code>u3-api</code>, con <code>--no-deps</code>. El servicio quedó saludable. Por HTTPS, curl con verificación TLS predeterminada obtuvo HTTP 200 en Swagger UI, CSS, OpenAPI, health y readiness; la raíz del prefijo redirigió a Swagger. GraphQL devolvió el campo <code>data.mensaje</code>. Sin JWT, la consulta protegida de consistencia respondió 401. El contrato servido expone 82 rutas y 61 esquemas, y anuncia <code>https://xicode.site/api240537</code>.</p>
+  <p>Los cinco contenedores U2 permanecieron activos. La verificación no realizó escrituras comerciales autenticadas para las operaciones nuevas. La suite local posterior a la actualización aprobó 162/162 pruebas individuales en 11 suites; esta evidencia no equivale a Try it out ni a las capturas de interfaz que la guía solicita.</p>
+  <h3>Estado de la entrega</h3>
+  <ul>
+    <li>El código, OpenAPI JSON/YAML, estructura, diccionario HTML, matrices y evidencias están en la rama <code>Manual_VPS_API_Hibrida</code>, sin commit ni publicación.</li>
+    <li>Las identidades temporales superadmin previas están desactivadas y sus tokens invalidados; no se incluyen credenciales en los artefactos.</li>
+    <li>Quedan pendientes las demostraciones auténticas desde Swagger/cliente GraphQL, las verificaciones autenticadas de persistencia de cada operación secundaria y sincronizar/revisar visualmente un PDF nuevo desde la fuente HTML vigente.</li>
+    <li>El repositorio remoto permanece público y conserva el respaldo histórico sensible. El propietario debe autorizar por separado el cambio a privado, el tratamiento del historial, la publicación y el merge.</li>
+  </ul>
+  <p>La evidencia HTTP/TLS depurada está en <code>docs/evidencias/validacion-u3/xicode-site-api240537-20261211.json</code>. La exportación PDF vigente, de 14 páginas, se generó desde esta fuente HTML y se revisó visualmente página por página antes de copiarse a la raíz de <code>API/</code>.</p>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Modelo relacional U3 - identidad usuarios domicilios",
+    "locale": "es",
+    "output": "docs/archify/modelo-relacional-fuente/01-identidad-usuarios-domicilios.html",
+    "quality_profile": "standard",
+    "repository": {
+      "url": "https://github.com/NataliaMtz123/Practicas_BDN_240537.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "46465fffc27bfe13a0740cb701d53ba67636310a"
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 72,
+    "gapY": 46,
+    "rowH": 17
+  },
+  "entities": [
+    {
+      "id": "tb_users",
+      "label": "tb_users",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "email",
+          "type": "varchar(80) NOT NULL",
+          "key": "uk"
+        },
+        {
+          "name": "nickname",
+          "type": "varchar(100) NOT NULL",
+          "key": "uk"
+        },
+        {
+          "name": "legacy_password_md5",
+          "type": "varchar(64)"
+        },
+        {
+          "name": "password_hash",
+          "type": "varchar(255)"
+        },
+        {
+          "name": "password_algo",
+          "type": "varchar(20) NOT NULL DEFAULT 'bcrypt'"
+        },
+        {
+          "name": "role",
+          "type": "u3_business_role NOT NULL DEFAULT 'common'"
+        },
+        {
+          "name": "status",
+          "type": "boolean NOT NULL DEFAULT true"
+        },
+        {
+          "name": "token_version",
+          "type": "integer NOT NULL DEFAULT 0"
+        },
+        {
+          "name": "failed_login_attempts",
+          "type": "integer NOT NULL DEFAULT 0"
+        },
+        {
+          "name": "locked_until",
+          "type": "timestamptz"
+        },
+        {
+          "name": "last_login",
+          "type": "timestamptz"
+        },
+        {
+          "name": "role_changed_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "created_by",
+          "type": "integer"
+        },
+        {
+          "name": "updated_by",
+          "type": "integer"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 179,
+          "label": "DDL"
+        }
+      ],
+      "tag": "Entidad principal"
+    },
+    {
+      "id": "tb_people",
+      "label": "tb_people",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "person_id",
+          "type": "bigint DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "user_id",
+          "type": "integer NOT NULL",
+          "references": "tb_users.id",
+          "key": "fk"
+        },
+        {
+          "name": "title",
+          "type": "varchar(30)"
+        },
+        {
+          "name": "given_names",
+          "type": "varchar(150) NOT NULL"
+        },
+        {
+          "name": "family_names",
+          "type": "varchar(150)"
+        },
+        {
+          "name": "birth_date",
+          "type": "date"
+        },
+        {
+          "name": "gender_id",
+          "type": "u3_gender"
+        },
+        {
+          "name": "phone",
+          "type": "varchar(25)"
+        },
+        {
+          "name": "country_code",
+          "type": "char(2)"
+        },
+        {
+          "name": "status",
+          "type": "boolean NOT NULL DEFAULT true"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 218,
+          "label": "DDL"
+        }
+      ],
+      "tag": "Entidad principal"
+    },
+    {
+      "id": "tb_user_addresses",
+      "label": "tb_user_addresses",
+      "row": 2,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "bigint DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "user_id",
+          "type": "integer NOT NULL",
+          "references": "tb_users.id",
+          "key": "fk"
+        },
+        {
+          "name": "address_label",
+          "type": "varchar(100) NOT NULL"
+        },
+        {
+          "name": "recipient_name",
+          "type": "varchar(150)"
+        },
+        {
+          "name": "recipient_phone",
+          "type": "varchar(25)"
+        },
+        {
+          "name": "delivery_instructions",
+          "type": "varchar(500)"
+        },
+        {
+          "name": "latitude",
+          "type": "numeric(10,7)"
+        },
+        {
+          "name": "longitude",
+          "type": "numeric(10,7)"
+        },
+        {
+          "name": "is_default",
+          "type": "boolean NOT NULL DEFAULT false"
+        },
+        {
+          "name": "status",
+          "type": "boolean NOT NULL DEFAULT true"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 301,
+          "label": "DDL"
+        }
+      ],
+      "tag": "Entidad principal"
+    },
+    {
+      "id": "tbd_address_components",
+      "label": "tbd_address_components",
+      "row": 3,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "bigint DEFAULT AS IDENTITY GENERATED",
+          "key": "uk"
+        },
+        {
+          "name": "address_id",
+          "type": "bigint NOT NULL",
+          "references": "tbd_address_components.address_id",
+          "key": [
+            "uk",
+            "fk",
+            "fk"
+          ]
+        },
+        {
+          "name": "value",
+          "type": "varchar(255) NOT NULL"
+        },
+        {
+          "name": "component_type",
+          "type": "varchar(50) NOT NULL"
+        },
+        {
+          "name": "status",
+          "type": "boolean NOT NULL DEFAULT true"
+        },
+        {
+          "name": "address_sup_id",
+          "type": "bigint",
+          "references": "tbd_address_components.id",
+          "key": "fk"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 465,
+          "label": "DDL"
+        }
+      ],
+      "tag": "Entidad principal"
+    }
+  ],
+  "relationships": [],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Lectura de las referencias",
+      "items": [
+        "Las entidades principales muestran todos sus campos f?sicos y tipos del DDL; las columnas FK indican tabla y campo destino.",
+        "Las tablas marcadas como contexto muestran las claves necesarias para leer referencias externas. La cardinalidad y nombres de restricciones se detallan en el diccionario SQL."
+      ]
+    }
+  ]
+}

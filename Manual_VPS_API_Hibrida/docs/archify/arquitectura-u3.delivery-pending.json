@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "command": "deliver",
+  "status": "pending",
+  "receiptId": "31eb08c1-0fb3-45f6-81bd-48528a05b9e4",
+  "input": "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\arquitectura-u3.json",
+  "output": "C:\\Users\\Yazmin Ariana\\OneDrive\\Documentos\\7A-IDGDS_Nat\\Practicas_BDN_240537\\API\\docs\\archify\\arquitectura-u3.html"
+}

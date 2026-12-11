@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "html_sha256": "1f8c5bd618262a715d03bcba6f2f212f42311e0f85b55347f098edc1d28ece1f"
+}

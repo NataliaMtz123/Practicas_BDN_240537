@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "date_utc": "2026-12-09T10:06:02.531Z",
+  "requirement": "Guide U3, phase F p. 9; phases C, G and I supporting checks",
+  "method": "Authenticated REST calls to the U3 API from its container. Temporary superadmin created with the existing sp_registrar_usuario procedure using the application DB login; a cryptographically random password and JWT remain in process memory only.",
+  "plan": {
+    "users": 0,
+    "products": 0,
+    "orders": 0,
+    "addresses": 1,
+    "reviews": 1,
+    "tracking": 1,
+    "seed": 240539,
+    "batchSize": 50
+  },
+  "requested_total": 3,
+  "steps": {
+    "login": {
+      "http": 200,
+      "role": "superadmin",
+      "request_id": "req-6a2f875e-7c39-42ba-a66e-3520e0d693be"
+    },
+    "jwt": {
+      "claims_valid": true,
+      "role": "superadmin"
+    },
+    "auth_me": {
+      "http": 200,
+      "request_id": "req-3b19d263-bb0d-40c1-befd-a9a039446727",
+      "role": "superadmin"
+    },
+    "missing_token": {
+      "http": 401,
+      "request_id": "req-7ef90717-90f0-4b9c-8824-30121ced57a7"
+    },
+    "tampered_token": {
+      "http": 401,
+      "request_id": "req-511a9322-6b72-4811-ae4a-c79f61115053"
+    },
+    "simulation_statistics": {
+      "http": 200,
+      "request_id": "req-6e9ba4a3-ef69-4de0-bf75-0a468a6d052d",
+      "has_sql": true,
+      "has_nosql": true
+    },
+    "dry_run": {
+      "http": 200,
+      "total": 3,
+      "plan": {
+        "users": 0,
+        "products": 0,
+        "orders": 0,
+        "addresses": 1,
+        "reviews": 1,
+        "tracking": 1
+      },
+      "effective_batch_size": 50,
+      "limits": {
+        "maxUsers": 5000,
+        "maxProducts": 2000,
+        "maxOrders": 5000,
+        "maxAddresses": 5000,
+        "maxReviews": 5000,
+        "maxTracking": 5000,
+        "batchSize": 200,
+        "syncLimit": 500
+      }
+    },
+    "submit": {
+      "http": 202,
+      "request_id": "req-ce05fd0f-34b8-4bcc-8b1d-ae8ae65f0b12",
+      "accepted": true,
+      "total": 3
+    },
+    "log_query": {
+      "http": 200,
+      "request_id": "req-09c44377-c82c-4aa3-9948-8ce908433165"
+    },
+    "superadmin_simulation_gate": {
+      "service_test": "previous SIM-05 buyer/admin denied; current superadmin dryRun and job accepted"
+    },
+    "revoked_session": {
+      "http": 403,
+      "rejected": true,
+      "request_id": "req-8944a7a7-41b0-448b-8bd4-445cf62667e6"
+    }
+  },
+  "account": {
+    "role": "superadmin",
+    "password_stored_or_printed": false,
+    "database_superuser": false,
+    "database_identity": "u3_api",
+    "procedures": "sp_registrar_usuario / sp_soft_delete_user",
+    "creation_request_id": "31e4a00f-763c-4220-b160-d42d42c11252",
+    "id": 16642,
+    "email_domain": "example.invalid",
+    "creation_audit": {
+      "events": 1,
+      "unattributed_system_creation": true,
+      "hash_redacted": true
+    },
+    "deactivation_request_id": "62397dfd-3074-4860-89fa-6d7766862abd",
+    "deactivated": true,
+    "token_version_after": 1,
+    "deactivation_audit": {
+      "events": 1,
+      "actor_and_operation": true
+    },
+    "token_printed_or_stored": false
+  },
+  "result": "PASS",
+  "before": {
+    "sql": {
+      "users": 10461,
+      "people": 10440,
+      "products": 15365,
+      "product_categories": 36014,
+      "product_providers": 413,
+      "orders": 174,
+      "order_items": 343,
+      "sql_logs": 164500,
+      "simulation_jobs": 37
+    },
+    "mongo": {
+      "col_users_adress": 233,
+      "col_products_reviews": 424,
+      "col_shipment_tracking": 176,
+      "col_logs": 522
+    },
+    "mongo_simulation": {
+      "col_users_adress": 210,
+      "col_products_reviews": 410,
+      "col_shipment_tracking": 158
+    }
+  },
+  "simulation_request_id": "req-ce05fd0f-34b8-4bcc-8b1d-ae8ae65f0b12",
+  "job_id": "6a277d23-483d-4c71-a5eb-94ad778576d9",
+  "job": {
+    "id": "6a277d23-483d-4c71-a5eb-94ad778576d9",
+    "type": "full",
+    "status": "COMPLETED",
+    "request_id": "req-ce05fd0f-34b8-4bcc-8b1d-ae8ae65f0b12",
+    "created_at": "2026-12-09T10:06:41.601Z",
+    "finished_at": "2026-12-09T10:06:41.664Z",
+    "duration_ms": 56,
+    "parameters": {
+      "plan": {
+        "users": 0,
+        "orders": 0,
+        "reviews": 1,
+        "products": 0,
+        "tracking": 1,
+        "addresses": 1
+      },
+      "seed": 240539,
+      "async": true,
+      "users": 0,
+      "orders": 0,
+      "reviews": 1,
+      "products": 0,
+      "tracking": 1,
+      "addresses": 1,
+      "batchSize": 50
+    },
+    "counts": {
+      "run": "e45d3825",
+      "seed": 240539,
+      "reviews": {
+        "inserted": 1,
+        "requested": 1
+      },
+      "tracking": {
+        "inserted": 1,
+        "requested": 1
+      },
+      "addresses": {
+        "inserted": 1,
+        "requested": 1
+      },
+      "batchSize": 50
+    },
+    "errors": []
+  },
+  "simulation_audit_request_id_matches_job": true,
+  "after": {
+    "sql": {
+      "users": 10462,
+      "people": 10441,
+      "products": 15365,
+      "product_categories": 36014,
+      "product_providers": 413,
+      "orders": 174,
+      "order_items": 343,
+      "sql_logs": 164517,
+      "simulation_jobs": 38
+    },
+    "mongo": {
+      "col_users_adress": 234,
+      "col_products_reviews": 425,
+      "col_shipment_tracking": 177,
+      "col_logs": 525
+    },
+    "mongo_simulation": {
+      "col_users_adress": 211,
+      "col_products_reviews": 411,
+      "col_shipment_tracking": 159
+    }
+  },
+  "generated": {
+    "sql": {
+      "users": 0,
+      "people": 0,
+      "products": 0,
+      "product_category_links": 0,
+      "product_provider_links": 0,
+      "orders": 0,
+      "orders_with_items": 0,
+      "order_items": 0,
+      "incoherent_orders": 0
+    },
+    "mongodb": {
+      "addresses": 1,
+      "reviews": 1,
+      "tracking": 1
+    },
+    "references": {
+      "addresses": {
+        "documents": 1,
+        "unresolved_users": 0
+      },
+      "reviews": {
+        "documents": 1,
+        "unresolved_users": 0,
+        "unresolved_products_or_sku_mismatch": 0,
+        "invalid_ratings": 0
+      },
+      "tracking": {
+        "documents": 1,
+        "unresolved_orders": 0,
+        "invalid_seller_order_links": 0,
+        "invalid_or_nonchronological_events": 0
+      }
+    }
+  },
+  "simulation_audit": {
+    "sql_outcomes": [
+      {
+        "outcome": "SUCCESS",
+        "total": 5
+      },
+      {
+        "outcome": "PENDING",
+        "total": 1
+      }
+    ],
+    "mongo_events": 3,
+    "mongo_request_id_preserved": true,
+    "secret_value_in_projected_audit": false,
+    "pending_recorded": true
+  },
+  "execution_scope_note": "Post-correction direct insert validation (seed 240539): one address, review and tracking; SQL/Mongo audit correlation checked by request_id; temporary account disabled and its JWT rejected."
+}

@@ -1,0 +1,7 @@
+*.sh text eol=lf
+# Los artefactos contienen sumas verificadas sobre sus bytes originales.
+docs/archify/arquitectura-u3.html -text -whitespace
+docs/archify/modelo-relacional-u3.html -text -whitespace
+docs/archify/*-u3.svg -text -whitespace
+evidencias/validacion-u3/integridad.txt -text -whitespace
+evidencias/validacion-u3/restauracion.txt -text -whitespace

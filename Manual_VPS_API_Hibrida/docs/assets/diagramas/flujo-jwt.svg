@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="520" viewBox="0 0 1400 520">
+<style>.bg{fill:#F8FAFC}.t{font:700 28px Segoe UI,Arial}.s{font:13px Segoe UI,Arial;fill:#475569}
+.b{rx:14;ry:14;fill:#fff;stroke:#0D9488;stroke-width:2}.h{font:700 15px Segoe UI,Arial;fill:#0F172A}.p{font:12px Segoe UI,Arial;fill:#334155}
+.a{stroke:#475569;stroke-width:2;marker-end:url(#ar)} </style>
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker></defs>
+<rect class="bg" width="1400" height="520"/>
+<text class="t" x="40" y="48">Flujo de autenticación JWT</text>
+<text class="s" x="40" y="72">Login ? validación credenciales/estado ? emisi?n JWT ? acceso con RBAC/propiedad ? auditoría.</text>
+<rect class="b" x="40" y="180" width="180" height="100"/><text class="h" x="130" y="215" text-anchor="middle">Cliente</text><text class="p" x="130" y="240" text-anchor="middle">email + password</text>
+<rect class="b" x="290" y="160" width="220" height="140"/><text class="h" x="400" y="195" text-anchor="middle">API /auth/login</text><text class="p" x="400" y="220" text-anchor="middle">Zod valida payload</text><text class="p" x="400" y="240" text-anchor="middle">bcrypt compara hash</text><text class="p" x="400" y="260" text-anchor="middle">verifica status/rol</text>
+<rect class="b" x="590" y="160" width="220" height="140"/><text class="h" x="700" y="195" text-anchor="middle">PostgreSQL</text><text class="p" x="700" y="220" text-anchor="middle">tb_users / roles</text><text class="p" x="700" y="240" text-anchor="middle">token_version</text><text class="p" x="700" y="260" text-anchor="middle">legacy MD5 migrable</text>
+<rect class="b" x="890" y="160" width="210" height="140"/><text class="h" x="995" y="195" text-anchor="middle">JWT HS256</text><text class="p" x="995" y="220" text-anchor="middle">sub, role, iat, exp</text><text class="p" x="995" y="240" text-anchor="middle">iss/aud</text><text class="p" x="995" y="260" text-anchor="middle">token_version</text>
+<rect class="b" x="1160" y="180" width="190" height="100"/><text class="h" x="1255" y="215" text-anchor="middle">Endpoint protegido</text><text class="p" x="1255" y="240" text-anchor="middle">RBAC + ownership</text>
+<line class="a" x1="220" y1="230" x2="290" y2="230"/><line class="a" x1="510" y1="230" x2="590" y2="230"/>
+<line class="a" x1="810" y1="230" x2="890" y2="230"/><line class="a" x1="1100" y1="230" x2="1160" y2="230"/>
+<rect class="b" x="590" y="360" width="510" height="90" stroke="#D97706"/><text class="h" x="845" y="395" text-anchor="middle">Auditoría / errores seguros</text><text class="p" x="845" y="420" text-anchor="middle">401/403/423 registrados sin secretos ? request_id correlacionado (tb_logs/col_logs)</text>
+<line class="a" x1="400" y1="300" x2="590" y2="390"/><line class="a" x1="1255" y1="280" x2="1100" y2="390"/>
+</svg>

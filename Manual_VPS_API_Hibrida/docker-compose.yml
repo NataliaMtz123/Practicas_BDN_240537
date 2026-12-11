@@ -1,0 +1,5 @@
+# Root entry point. The source manifest stays at docker-compose.u3.yml for
+# backwards-compatible scripts and preserves the existing project/volume names.
+name: ecommerce-u3
+include:
+  - path: deploy/docker-compose.yml

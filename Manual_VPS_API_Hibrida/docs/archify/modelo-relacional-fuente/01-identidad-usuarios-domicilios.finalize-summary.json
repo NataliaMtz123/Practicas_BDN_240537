@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "erd",
+  "quality": "standard",
+  "specification": {
+    "path": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\01-identidad-usuarios-domicilios.json",
+    "sha256": "1c8eeb37ffcbd2b48c8399a8da86abde824917e2033a41637900a14b3f6d64d9",
+    "bytes": 7891
+  },
+  "artifact": {
+    "path": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\01-identidad-usuarios-domicilios.html",
+    "sha256": "ad44427b0965be2d762787aee2f718091d526f8b3272d6661f26346d26ec20b1",
+    "bytes": 961002
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\01-identidad-usuarios-domicilios.finalize.json",
+    "summaryReceipt": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\01-identidad-usuarios-domicilios.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\01-identidad-usuarios-domicilios.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "46465fffc27bfe13a0740cb701d53ba67636310a",
+    "count": 4
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4826,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diccionario de datos · API Híbrida U3</title>
+<style>
+:root{color-scheme:light;--ink:#173b37;--muted:#526d68;--line:#d7e5e1;--wash:#f3f8f6;--accent:#126653}
+*{box-sizing:border-box}body{margin:0;background:#f7faf9;color:var(--ink);font:16px/1.55 "Segoe UI",Arial,sans-serif}
+header{padding:2.5rem max(1rem,calc((100vw - 1100px)/2));background:#eaf4f1;border-bottom:1px solid var(--line)}
+main{max-width:1100px;margin:2rem auto;padding:0 1rem}h1{margin:.2rem 0;color:#12483d}h2{margin-top:2.4rem}.kicker{color:var(--accent);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+.links{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1rem}.links a,.entry a{color:var(--accent);font-weight:650}.search{width:100%;max-width:640px;padding:.8rem 1rem;border:1px solid #9dbbb3;border-radius:.5rem;font:inherit;background:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1rem;margin-top:1rem}.entry{background:white;border:1px solid var(--line);border-radius:.7rem;padding:1rem;box-shadow:0 2px 8px #173b3708}.entry p{margin:.8rem 0 .4rem}.entry small{display:block;color:var(--muted);min-height:2.6em;margin-bottom:.7rem}.entry-top{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}.badge{border-radius:20px;padding:.15rem .55rem;font-size:.76rem;font-weight:700}.sql{background:#e4f3ed;color:#135843}.mongo{background:#e9effb;color:#294b83}code{overflow-wrap:anywhere}.note{color:var(--muted)}
+@media print{body{background:white}.search{display:none}.entry{break-inside:avoid;box-shadow:none}}
+</style></head><body>
+<header><main style="margin:0 auto;padding:0"><div class="kicker">UTXJ · Unidad III · Equipo 7A-IDGDS</div><h1>Diccionario de datos</h1>
+<p>Índice consultable de las estructuras PostgreSQL y MongoDB de la API Híbrida E-Commerce. Los ejemplos del diccionario son sintéticos.</p>
+<nav class="links"><a href="../archify/README.md">Modelos Archify</a><a href="../schemas/Schemas_NoSQL.md">Schemas NoSQL</a><a href="../matrices/Matriz_Referencias_SQL_NoSQL.md">Correspondencia SQL–NoSQL</a><a href="../openapi.json">Contrato OpenAPI JSON</a><a href="../openapi.yaml">Contrato OpenAPI YAML</a></nav></main></header>
+<main><p class="note">28 entidades SQL documentadas · 4 colecciones documentadas. Usa el filtro para localizar una tabla, colección, campo, endpoint o regla; abre la definición para consultar todos sus campos y restricciones.</p>
+<label for="filter">Buscar</label><br><input id="filter" class="search" type="search" placeholder="Ejemplo: pedidos, tb_orders, BSON, /api/v1/...">
+<h2>Índice de entidades</h2><section class="grid" id="entries">
+      <article class="entry" data-search="postgresql tb_carts carrito activo por usuario. /api/v1/carts/{userid}">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tb_carts</code></div>
+        <p>Carrito activo por usuario.</p>
+        <small>/api/v1/carts/{userId}</small>
+        <a href="Diccionario_SQL.md#tbcarts">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tb_logs bitácora sql de auditoría (actor, acción, tabla, antes/después). /api/v1/logs, /api/v1/logs/sql, /api/v1/logs/requests/{requestid}, /api/v1/logs/statistics">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tb_logs</code></div>
+        <p>Bitácora SQL de auditoría (actor, acción, tabla, antes/después).</p>
+        <small>/api/v1/logs, /api/v1/logs/sql, /api/v1/logs/requests/{requestId}, /api/v1/logs/statistics</small>
+        <a href="Diccionario_SQL.md#tblogs">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tb_order_cancellations solicitudes de cancelación de pedido. /api/v1/cancellations, /api/v1/cancellations/{id}/status">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tb_order_cancellations</code></div>
+        <p>Solicitudes de cancelación de pedido.</p>
+        <small>/api/v1/cancellations, /api/v1/cancellations/{id}/status</small>
+        <a href="Diccionario_SQL.md#tbordercancellations">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tb_orders pedidos con totales, estado, usuario comprador y metadatos. /api/v1/orders, /api/v1/orders/{id}, /api/v1/orders/{id}/detail, /api/v1/carts/{userid}/checkout">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tb_orders</code></div>
+        <p>Pedidos con totales, estado, usuario comprador y metadatos.</p>
+        <small>/api/v1/orders, /api/v1/orders/{id}, /api/v1/orders/{id}/detail, /api/v1/carts/{userId}/checkout</small>
+        <a href="Diccionario_SQL.md#tborders">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tb_payment_methods m?todos de pago disponibles en plataforma. /api/v1/payment-methods, /api/v1/payment-methods/{id}">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tb_payment_methods</code></div>
+        <p>M?todos de pago disponibles en plataforma.</p>
+        <small>/api/v1/payment-methods, /api/v1/payment-methods/{id}</small>
+        <a href="Diccionario_SQL.md#tbpaymentmethods">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tb_payment_transaction transacciones de pasarela asociadas a pagos. /api/v1/payments/{id}/transactions (solo lectura; creaci?n autom?tica en flujo de pago)">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tb_payment_transaction</code></div>
+        <p>Transacciones de pasarela asociadas a pagos.</p>
+        <small>/api/v1/payments/{id}/transactions (solo lectura; creaci?n autom?tica en flujo de pago)</small>
+        <a href="Diccionario_SQL.md#tbpaymenttransaction">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tb_payments pagos de pedidos. /api/v1/payments, /api/v1/orders/{id}/payments, /api/v1/payments/{id}">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tb_payments</code></div>
+        <p>Pagos de pedidos.</p>
+        <small>/api/v1/payments, /api/v1/orders/{id}/payments, /api/v1/payments/{id}</small>
+        <a href="Diccionario_SQL.md#tbpayments">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tb_people datos personales vinculados a usuario (nombre, apellido, fecha de nacimiento, etc.). /api/v1/auth/register, /api/v1/users/{id}/profile, /api/v1/resources/people">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tb_people</code></div>
+        <p>Datos personales vinculados a usuario (nombre, apellido, fecha de nacimiento, etc.).</p>
+        <small>/api/v1/auth/register, /api/v1/users/{id}/profile, /api/v1/resources/people</small>
+        <a href="Diccionario_SQL.md#tbpeople">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tb_products catálogo de productos con precio, stock, sku y estado. /api/v1/products, /api/v1/products/{id}, /api/v1/products/{id}/detail">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tb_products</code></div>
+        <p>Catálogo de productos con precio, stock, SKU y estado.</p>
+        <small>/api/v1/products, /api/v1/products/{id}, /api/v1/products/{id}/detail</small>
+        <a href="Diccionario_SQL.md#tbproducts">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tb_refunds reembolsos ligados a pagos/cancelaciones/devoluciones. /api/v1/refunds, /api/v1/refunds/{id}/status">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tb_refunds</code></div>
+        <p>Reembolsos ligados a pagos/cancelaciones/devoluciones.</p>
+        <small>/api/v1/refunds, /api/v1/refunds/{id}/status</small>
+        <a href="Diccionario_SQL.md#tbrefunds">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tb_returns solicitudes de devolución. /api/v1/returns, /api/v1/returns/{id}/status">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tb_returns</code></div>
+        <p>Solicitudes de devolución.</p>
+        <small>/api/v1/returns, /api/v1/returns/{id}/status</small>
+        <a href="Diccionario_SQL.md#tbreturns">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tb_shipments env?os asociados a pedido. /api/v1/shipments, /api/v1/shipments/{id}, /api/v1/orders/{id}/shipments">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tb_shipments</code></div>
+        <p>Env?os asociados a pedido.</p>
+        <small>/api/v1/shipments, /api/v1/shipments/{id}, /api/v1/orders/{id}/shipments</small>
+        <a href="Diccionario_SQL.md#tbshipments">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tb_u3_hybrid_operations outbox/idempotencia de operaciones híbridas sql-nosql. /api/v1/hybrid/operations, /api/v1/hybrid/operations/{id}/reconcile, /api/v1/orders">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tb_u3_hybrid_operations</code></div>
+        <p>Outbox/idempotencia de operaciones híbridas SQL-NoSQL.</p>
+        <small>/api/v1/hybrid/operations, /api/v1/hybrid/operations/{id}/reconcile, /api/v1/orders</small>
+        <a href="Diccionario_SQL.md#tbu3hybridoperations">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tb_u3_schema_migrations control de migraciones sql aplicadas (checksum/fecha). scripts/migracion/run_migrations.js (interno)">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tb_u3_schema_migrations</code></div>
+        <p>Control de migraciones SQL aplicadas (checksum/fecha).</p>
+        <small>scripts/migracion/run_migrations.js (interno)</small>
+        <a href="Diccionario_SQL.md#tbu3schemamigrations">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tb_u3_simulation_jobs trazabilidad de jobs de simulación masiva. /api/v1/simulation/jobs, /api/v1/simulation/jobs/{id}, /api/v1/simulation/*">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tb_u3_simulation_jobs</code></div>
+        <p>Trazabilidad de jobs de simulación masiva.</p>
+        <small>/api/v1/simulation/jobs, /api/v1/simulation/jobs/{id}, /api/v1/simulation/*</small>
+        <a href="Diccionario_SQL.md#tbu3simulationjobs">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tb_user_addresses domicilios relacionales de usuarios. /api/v1/users/{id}/addresses, /api/v1/users/{id}/addresses/{addressid}">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tb_user_addresses</code></div>
+        <p>Domicilios relacionales de usuarios.</p>
+        <small>/api/v1/users/{id}/addresses, /api/v1/users/{id}/addresses/{addressId}</small>
+        <a href="Diccionario_SQL.md#tbuseraddresses">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tb_users usuarios del sistema: identidad, correo, rol, estado y hash de contraseña. /api/v1/users, /api/v1/auth/login, /api/v1/auth/register, /api/v1/auth/me, /api/v1/users/{id}/profile">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tb_users</code></div>
+        <p>Usuarios del sistema: identidad, correo, rol, estado y hash de contraseña.</p>
+        <small>/api/v1/users, /api/v1/auth/login, /api/v1/auth/register, /api/v1/auth/me, /api/v1/users/{id}/profile</small>
+        <a href="Diccionario_SQL.md#tbusers">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tbc_categories catálogo jer?rquico de categorías de productos. /api/v1/categories, /api/v1/categories/{id}">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tbc_categories</code></div>
+        <p>Catálogo jer?rquico de categorías de productos.</p>
+        <small>/api/v1/categories, /api/v1/categories/{id}</small>
+        <a href="Diccionario_SQL.md#tbccategories">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tbc_payment_methods_types tipos de m?todos de pago (tarjeta, transferencia, etc.). /api/v1/payment-method-types, /api/v1/payment-method-types/{id}">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tbc_payment_methods_types</code></div>
+        <p>Tipos de m?todos de pago (tarjeta, transferencia, etc.).</p>
+        <small>/api/v1/payment-method-types, /api/v1/payment-method-types/{id}</small>
+        <a href="Diccionario_SQL.md#tbcpaymentmethodstypes">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tbd_address_components componentes normalizados de dirección (calle, colonia, cp, etc.). /api/v1/users/{id}/addresses (recurso compuesto transaccional)">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tbd_address_components</code></div>
+        <p>Componentes normalizados de dirección (calle, colonia, CP, etc.).</p>
+        <small>/api/v1/users/{id}/addresses (recurso compuesto transaccional)</small>
+        <a href="Diccionario_SQL.md#tbdaddresscomponents">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tbd_cancellation_items ?tems incluidos en cancelación. /api/v1/cancellations (detalle de solicitud; creaci?n transaccional)">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tbd_cancellation_items</code></div>
+        <p>?tems incluidos en cancelación.</p>
+        <small>/api/v1/cancellations (detalle de solicitud; creaci?n transaccional)</small>
+        <a href="Diccionario_SQL.md#tbdcancellationitems">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tbd_cart_items ?tems del carrito con cantidad y precio. /api/v1/carts/{userid}/items, /api/v1/carts/{userid}/items/{productid}">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tbd_cart_items</code></div>
+        <p>?tems del carrito con cantidad y precio.</p>
+        <small>/api/v1/carts/{userId}/items, /api/v1/carts/{userId}/items/{productId}</small>
+        <a href="Diccionario_SQL.md#tbdcartitems">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tbd_order_items partidas de pedido (producto, cantidad, precio, subtotal). /api/v1/orders/{id}/items, /api/v1/orders, /api/v1/carts/{userid}/checkout">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tbd_order_items</code></div>
+        <p>Partidas de pedido (producto, cantidad, precio, subtotal).</p>
+        <small>/api/v1/orders/{id}/items, /api/v1/orders, /api/v1/carts/{userId}/checkout</small>
+        <a href="Diccionario_SQL.md#tbdorderitems">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tbd_products_categories relación n:m producto-categoría. /api/v1/products/{id}/categories, put/delete /api/v1/products/{id}/categories/{categoryid}, post/patch /api/v1/products con category_ids">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tbd_products_categories</code></div>
+        <p>Relación N:M producto-categoría.</p>
+        <small>/api/v1/products/{id}/categories, PUT/DELETE /api/v1/products/{id}/categories/{categoryId}, POST/PATCH /api/v1/products con category_ids</small>
+        <a href="Diccionario_SQL.md#tbdproductscategories">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tbd_products_users_providers relación producto-vendedor/proveedor. /api/v1/products/{id}/providers, post/patch/delete /api/v1/products/{id}/providers/{providerid}">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tbd_products_users_providers</code></div>
+        <p>Relación producto-vendedor/proveedor.</p>
+        <small>/api/v1/products/{id}/providers, POST/PATCH/DELETE /api/v1/products/{id}/providers/{providerId}</small>
+        <a href="Diccionario_SQL.md#tbdproductsusersproviders">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tbd_return_items ?tems incluidos en devolución. /api/v1/returns (detalle de solicitud; creaci?n transaccional)">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tbd_return_items</code></div>
+        <p>?tems incluidos en devolución.</p>
+        <small>/api/v1/returns (detalle de solicitud; creaci?n transaccional)</small>
+        <a href="Diccionario_SQL.md#tbdreturnitems">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tbd_user_payment_methods m?todos de pago guardados por usuario. /api/v1/resources/users/{userid}/payment-methods y patch/delete /api/v1/resources/users/{userid}/payment-methods/{id}">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tbd_user_payment_methods</code></div>
+        <p>M?todos de pago guardados por usuario.</p>
+        <small>/api/v1/resources/users/{userId}/payment-methods y PATCH/DELETE /api/v1/resources/users/{userId}/payment-methods/{id}</small>
+        <a href="Diccionario_SQL.md#tbduserpaymentmethods">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="postgresql tbd_users_wishlist_products wishlist de productos por usuario. /api/v1/wishlist, /api/v1/wishlist/{productid}">
+        <div class="entry-top"><span class="badge sql">PostgreSQL</span><code>tbd_users_wishlist_products</code></div>
+        <p>Wishlist de productos por usuario.</p>
+        <small>/api/v1/wishlist, /api/v1/wishlist/{productId}</small>
+        <a href="Diccionario_SQL.md#tbduserswishlistproducts">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="mongodb col_logs trazabilidad documental. rest /api/v1/logs/nosql. graphql auditoría de resolutores. vistas vw_logs_denied.">
+        <div class="entry-top"><span class="badge mongo">MongoDB</span><code>col_logs</code></div>
+        <p>Trazabilidad documental.</p>
+        <small>REST /api/v1/logs/nosql. GraphQL Auditoría de resolutores. Vistas vw_logs_denied.</small>
+        <a href="Diccionario_NoSQL.md#collogs">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="mongodb col_products_reviews consulta el diccionario para campos, tipos, validaciones e índices. rest /api/v1/products/{id}/reviews. graphql reviewsbyproduct, createreview. vistas vw_public_reviews, vw_seller_reviews.">
+        <div class="entry-top"><span class="badge mongo">MongoDB</span><code>col_products_reviews</code></div>
+        <p>Consulta el diccionario para campos, tipos, validaciones e índices.</p>
+        <small>REST /api/v1/products/{id}/reviews. GraphQL reviewsByProduct, createReview. Vistas vw_public_reviews, vw_seller_reviews.</small>
+        <a href="Diccionario_NoSQL.md#colproductsreviews">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="mongodb col_shipment_tracking consulta el diccionario para campos, tipos, validaciones e índices. rest /api/v1/orders/{id}/tracking. graphql trackingbyorder, createshipmenttracking. vistas vw_shipments_in_transit.">
+        <div class="entry-top"><span class="badge mongo">MongoDB</span><code>col_shipment_tracking</code></div>
+        <p>Consulta el diccionario para campos, tipos, validaciones e índices.</p>
+        <small>REST /api/v1/orders/{id}/tracking. GraphQL trackingByOrder, createShipmentTracking. Vistas vw_shipments_in_transit.</small>
+        <a href="Diccionario_NoSQL.md#colshipmenttracking">Abrir definición completa →</a>
+      </article>
+      <article class="entry" data-search="mongodb col_users_adress consulta el diccionario para campos, tipos, validaciones e índices. rest /api/v1/users/{id}/nosql-addresses. graphql useraddresses, createaddress. vistas vw_user_addresses.">
+        <div class="entry-top"><span class="badge mongo">MongoDB</span><code>col_users_adress</code></div>
+        <p>Consulta el diccionario para campos, tipos, validaciones e índices.</p>
+        <small>REST /api/v1/users/{id}/nosql-addresses. GraphQL userAddresses, createAddress. Vistas vw_user_addresses.</small>
+        <a href="Diccionario_NoSQL.md#colusersadress">Abrir definición completa →</a>
+      </article></section><p id="empty" hidden>No hay coincidencias.</p></main>
+<script>const input=document.querySelector('#filter'),cards=[...document.querySelectorAll('.entry')],empty=document.querySelector('#empty');input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let shown=0;for(const card of cards){const visible=card.dataset.search.includes(q);card.hidden=!visible;if(visible)shown++}empty.hidden=shown>0});</script>
+</body></html>

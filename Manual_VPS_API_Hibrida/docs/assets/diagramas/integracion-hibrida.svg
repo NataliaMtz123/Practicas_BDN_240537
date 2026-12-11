@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="560" viewBox="0 0 1400 560">
+<style>.bg{fill:#F8FAFC}.t{font:700 28px Segoe UI,Arial}.s{font:13px Segoe UI,Arial;fill:#475569}
+.b{rx:14;ry:14;fill:#fff;stroke:#2563EB;stroke-width:2}.h{font:700 15px Segoe UI,Arial;fill:#0F172A}.p{font:12px Segoe UI,Arial;fill:#334155}.a{stroke:#475569;stroke-width:2;marker-end:url(#ar)}</style>
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker></defs>
+<rect class="bg" width="1400" height="560"/><text class="t" x="40" y="48">Integración híbrida SQL–NoSQL</text>
+<text class="s" x="40" y="72">Pedido/checkout: transacción SQL + outbox + tracking Mongo. Si Mongo falla ? 202 PENDING y reconciliación.</text>
+<rect class="b" x="40" y="210" width="170" height="90"/><text class="h" x="125" y="245" text-anchor="middle">Cliente</text><text class="p" x="125" y="268" text-anchor="middle">POST /orders</text>
+<rect class="b" x="270" y="170" width="240" height="170"/><text class="h" x="390" y="205" text-anchor="middle">API REST</text><text class="p" x="390" y="230" text-anchor="middle">Valida JWT/RBAC/stock</text><text class="p" x="390" y="250" text-anchor="middle">Idempotency-Key</text><text class="p" x="390" y="270" text-anchor="middle">request_id</text><text class="p" x="390" y="290" text-anchor="middle">manejo 202/409/500</text>
+<rect class="b" x="590" y="110" width="240" height="120" stroke="#475569"/><text class="h" x="710" y="145" text-anchor="middle">PostgreSQL</text><text class="p" x="710" y="170" text-anchor="middle">tb_orders/tbd_order_items</text><text class="p" x="710" y="190" text-anchor="middle">tb_u3_hybrid_operations</text>
+<rect class="b" x="590" y="300" width="240" height="120" stroke="#16A34A"/><text class="h" x="710" y="335" text-anchor="middle">MongoDB</text><text class="p" x="710" y="360" text-anchor="middle">col_shipment_tracking</text><text class="p" x="710" y="380" text-anchor="middle">col_logs</text>
+<rect class="b" x="920" y="110" width="210" height="120" stroke="#D97706"/><text class="h" x="1025" y="150" text-anchor="middle">Respuesta</text><text class="p" x="1025" y="175" text-anchor="middle">201 CREATED</text><text class="p" x="1025" y="195" text-anchor="middle">o 202 PENDING</text>
+<rect class="b" x="920" y="300" width="210" height="120" stroke="#D97706"/><text class="h" x="1025" y="340" text-anchor="middle">Reconciliación</text><text class="p" x="1025" y="365" text-anchor="middle">POST /hybrid/operations/{id}/reconcile</text><text class="p" x="1025" y="385" text-anchor="middle">sin duplicados</text>
+<line class="a" x1="210" y1="255" x2="270" y2="255"/><line class="a" x1="510" y1="220" x2="590" y2="180"/><line class="a" x1="510" y1="290" x2="590" y2="340"/>
+<line class="a" x1="830" y1="170" x2="920" y2="170"/><line class="a" x1="830" y1="360" x2="920" y2="360"/><line class="a" x1="1025" y1="300" x2="830" y2="210"/>
+</svg>

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "af72e4b9-acc0-41b5-8979-9f19987e9df5",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\03-carritos-wishlist.json",
+  "output": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\03-carritos-wishlist.html",
+  "specification": {
+    "sha256": "6db38457155235db70263084da11075d78ca4704bcdef9b05bd34b22eb14650e",
+    "bytes": 5357
+  },
+  "artifact": {
+    "sha256": "b05e4b666ffadedaec02ccf5293ed82c25059d1ee9d57598677eb3540bffccd6",
+    "bytes": 949203
+  }
+}

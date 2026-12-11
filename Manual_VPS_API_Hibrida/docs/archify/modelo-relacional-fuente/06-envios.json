@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Modelo relacional U3 - envios",
+    "locale": "es",
+    "output": "docs/archify/modelo-relacional-fuente/06-envios.html",
+    "quality_profile": "standard",
+    "repository": {
+      "url": "https://github.com/NataliaMtz123/Practicas_BDN_240537.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "46465fffc27bfe13a0740cb701d53ba67636310a"
+    }
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 72,
+    "gapY": 46,
+    "rowH": 17
+  },
+  "entities": [
+    {
+      "id": "tb_shipments",
+      "label": "tb_shipments",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        },
+        {
+          "name": "buyer_order_id",
+          "type": "integer NOT NULL",
+          "references": "tb_orders.id",
+          "key": "fk"
+        },
+        {
+          "name": "address_id",
+          "type": "bigint",
+          "references": "tb_user_addresses.id",
+          "key": "fk"
+        },
+        {
+          "name": "recipient_name",
+          "type": "varchar(150)"
+        },
+        {
+          "name": "recipient_phone",
+          "type": "varchar(25)"
+        },
+        {
+          "name": "address_line_1",
+          "type": "varchar(255)"
+        },
+        {
+          "name": "address_line_2",
+          "type": "varchar(255)"
+        },
+        {
+          "name": "city",
+          "type": "varchar(120)"
+        },
+        {
+          "name": "state_region",
+          "type": "varchar(120)"
+        },
+        {
+          "name": "postal_code",
+          "type": "varchar(20)"
+        },
+        {
+          "name": "country_code",
+          "type": "char(2)"
+        },
+        {
+          "name": "carrier",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "service_level",
+          "type": "varchar(100)"
+        },
+        {
+          "name": "tracking_number",
+          "type": "varchar(150)"
+        },
+        {
+          "name": "tracking_url",
+          "type": "varchar(500)"
+        },
+        {
+          "name": "shipment_status",
+          "type": "u3_shipment_status NOT NULL DEFAULT 'Pending'"
+        },
+        {
+          "name": "shipping_cost",
+          "type": "numeric(12,2) NOT NULL DEFAULT 0.00"
+        },
+        {
+          "name": "shipped_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "estimated_delivery_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "delivered_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "creation_date",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        },
+        {
+          "name": "last_update",
+          "type": "timestamptz NOT NULL DEFAULT now()"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 486,
+          "label": "DDL"
+        }
+      ],
+      "tag": "Entidad principal"
+    },
+    {
+      "id": "tb_orders",
+      "label": "tb_orders",
+      "sublabel": "referencia de clave",
+      "tag": "Contexto",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "integer DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 327,
+          "label": "DDL"
+        }
+      ]
+    },
+    {
+      "id": "tb_user_addresses",
+      "label": "tb_user_addresses",
+      "sublabel": "referencia de clave",
+      "tag": "Contexto",
+      "row": 2,
+      "col": 0,
+      "attributes": [
+        {
+          "name": "id",
+          "type": "bigint DEFAULT AS IDENTITY GENERATED",
+          "key": "pk"
+        }
+      ],
+      "sources": [
+        {
+          "path": "API/Backups/Base_Final_PostgreSQL.schema.sql",
+          "line": 301,
+          "label": "DDL"
+        }
+      ]
+    }
+  ],
+  "relationships": [],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Lectura de las referencias",
+      "items": [
+        "Las entidades principales muestran todos sus campos f?sicos y tipos del DDL; las columnas FK indican tabla y campo destino.",
+        "Las tablas marcadas como contexto muestran las claves necesarias para leer referencias externas. La cardinalidad y nombres de restricciones se detallan en el diccionario SQL."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "95be745a-fa5a-4285-910b-747a227abd7d",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\08-auditoria.json",
+  "output": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\08-auditoria.html",
+  "specification": {
+    "sha256": "612cb359b38db80f2d14d87290ed4f103ac008779d45bda55d0b8dc6952346f2",
+    "bytes": 3826
+  },
+  "artifact": {
+    "sha256": "897747f864bb5e753a68f9ee4d8d02ff405411ed37c464f40c17cf0637c8ed2d",
+    "bytes": 942230
+  }
+}

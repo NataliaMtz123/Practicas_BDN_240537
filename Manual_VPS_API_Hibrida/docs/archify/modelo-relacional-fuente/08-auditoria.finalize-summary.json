@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "erd",
+  "quality": "standard",
+  "specification": {
+    "path": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\08-auditoria.json",
+    "sha256": "612cb359b38db80f2d14d87290ed4f103ac008779d45bda55d0b8dc6952346f2",
+    "bytes": 3826
+  },
+  "artifact": {
+    "path": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\08-auditoria.html",
+    "sha256": "897747f864bb5e753a68f9ee4d8d02ff405411ed37c464f40c17cf0637c8ed2d",
+    "bytes": 942230
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\08-auditoria.finalize.json",
+    "summaryReceipt": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\08-auditoria.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\08-auditoria.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "46465fffc27bfe13a0740cb701d53ba67636310a",
+    "count": 1
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4749,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

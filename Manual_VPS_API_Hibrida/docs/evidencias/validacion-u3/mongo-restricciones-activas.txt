@@ -1,0 +1,6 @@
+{"collection":"col_products_reviews","invalid":0}
+{"collection":"col_logs","invalid":0}
+{"collection":"col_shipment_tracking","invalid":0}
+{"collection":"col_users_adress","invalid":0}
+UNIQUE Mongo activo
+JSON Schema activo

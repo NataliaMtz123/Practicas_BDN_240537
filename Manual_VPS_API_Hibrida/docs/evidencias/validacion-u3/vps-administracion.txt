@@ -1,0 +1,5 @@
+pgAdmin network/SQL: ecommerce_u3
+Mongo Express /express/ 200
+Mongo Express /express/db/db_test 200
+Mongo Express /express/db/db_test_u3 200
+Mongo Express /express/db/db_test_u3/col_users_adress 200

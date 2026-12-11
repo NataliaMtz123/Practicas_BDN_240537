@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260">
+<style>.t{font:700 24px Segoe UI,Arial}.l{font:14px Segoe UI,Arial;fill:#0F172A}.c{font:12px Consolas,monospace;fill:#334155}</style>
+<rect width="1200" height="260" fill="#F8FAFC"/>
+<text class="t" x="40" y="44">Identidad visual E-Commerce U3</text>
+<g transform="translate(40,70)">
+<rect x="0" y="0" width="170" height="120" rx="12" fill="#0B1F3A"/><text class="l" x="10" y="145">Azul oscuro</text><text class="c" x="10" y="165">#0B1F3A</text>
+<rect x="190" y="0" width="170" height="120" rx="12" fill="#1D4ED8"/><text class="l" x="200" y="145">Azul tecnol?gico</text><text class="c" x="200" y="165">#1D4ED8</text>
+<rect x="380" y="0" width="170" height="120" rx="12" fill="#0D9488"/><text class="l" x="390" y="145">Turquesa</text><text class="c" x="390" y="165">#0D9488</text>
+<rect x="570" y="0" width="170" height="120" rx="12" fill="#16A34A"/><text class="l" x="580" y="145">Verde</text><text class="c" x="580" y="165">#16A34A</text>
+<rect x="760" y="0" width="170" height="120" rx="12" fill="#FFFFFF" stroke="#CBD5E1"/><text class="l" x="770" y="145">Blanco</text><text class="c" x="770" y="165">#FFFFFF</text>
+<rect x="950" y="0" width="170" height="120" rx="12" fill="#475569"/><text class="l" x="960" y="145">Gris</text><text class="c" x="960" y="165">#475569</text>
+</g></svg>

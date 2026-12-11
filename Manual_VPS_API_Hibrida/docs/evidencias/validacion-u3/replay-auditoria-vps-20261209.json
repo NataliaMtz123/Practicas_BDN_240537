@@ -1,0 +1,58 @@
+{
+  "evidence_type": "live_audit_fallback_replay",
+  "observed_at_utc": "2026-12-09T06:26Z",
+  "scope": "U3 only; no Unit 2 service or data was changed.",
+  "initial_condition": {
+    "durable_sql_fallback_files": 1,
+    "events": 11,
+    "outcomes": { "SUCCESS": 8, "ERROR": 3 },
+    "original_file_retained_after_first_failure": true
+  },
+  "cause": {
+    "database_role": "u3_api",
+    "inherits": "u3_api_rw",
+    "missing_privilege": "INSERT on tb_logs.event_id",
+    "other_audit_columns_insertable": true,
+    "update_allowed": false,
+    "delete_allowed": false
+  },
+  "correction": {
+    "source": "sql/roles/010_db_roles.sql",
+    "change": "Added event_id to the existing column-level INSERT grant. No table-wide INSERT, UPDATE, or DELETE was granted.",
+    "live_command_effect": "GRANT INSERT (event_id) ON public.tb_logs TO u3_api_rw",
+    "privileges_verified": {
+      "event_id_insert": true,
+      "update": false,
+      "delete": false
+    }
+  },
+  "replay": {
+    "command": "docker exec ecommerce-u3-u3-api-1 npm run audit:replay",
+    "status": "complete",
+    "postgres_available": true,
+    "mongodb_available": true,
+    "sql_files_replayed": 1,
+    "sql_events_replayed": 11,
+    "mongo_files_replayed": 0,
+    "mongo_events_replayed": 0,
+    "errors": [],
+    "archive_directory": "/app/logs/replayed"
+  },
+  "post_replay_integrity": {
+    "archived_events": 11,
+    "unique_event_ids": 11,
+    "persisted_rows": 11,
+    "same_request_id_for_all_events": true,
+    "duplicate_event_ids": 0
+  },
+  "live_audit_smoke": {
+    "request": "GET /api/v1/products?limit=1",
+    "http_status": 200,
+    "returned_items": 1,
+    "matching_sql_audit_events": 1,
+    "outcome": "SUCCESS",
+    "http_status_recorded": 200,
+    "new_fallback_file": false
+  },
+  "privacy": "Request IDs, IP addresses, and full request data are intentionally omitted."
+}

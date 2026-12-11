@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "erd",
+  "quality": "standard",
+  "specification": {
+    "path": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\03-carritos-wishlist.json",
+    "sha256": "6db38457155235db70263084da11075d78ca4704bcdef9b05bd34b22eb14650e",
+    "bytes": 5357
+  },
+  "artifact": {
+    "path": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\03-carritos-wishlist.html",
+    "sha256": "b05e4b666ffadedaec02ccf5293ed82c25059d1ee9d57598677eb3540bffccd6",
+    "bytes": 949203
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\03-carritos-wishlist.finalize.json",
+    "summaryReceipt": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\03-carritos-wishlist.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-fuente\\03-carritos-wishlist.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "46465fffc27bfe13a0740cb701d53ba67636310a",
+    "count": 5
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4517,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "started_at": "2026-12-08T06:12:38.233Z",
+  "finished_at": "2026-12-08T06:12:39.950Z",
+  "duration_ms": 1717,
+  "files": 10,
+  "tests": 144,
+  "passed": 144,
+  "failed": 0
+}

@@ -1,0 +1,55 @@
+{
+  "fecha_utc": "2026-12-09T08:26:21Z",
+  "requisito": "Guía U3, fase G, pp. 10-11; replay durable de auditoría MongoDB y correlación híbrida",
+  "metodo": "Script reproducible ejecutado en VPS contra la imagen desplegada de REST U3, en una red Docker --internal temporal sin conexión a las redes U2/U3. El servicio real api/src/audit/service.js produjo los eventos mientras PostgreSQL y MongoDB de prueba no estaban disponibles.",
+  "script": "scripts/verificacion/test_mongo_audit_replay_aislado.sh",
+  "datos": "Un evento sintético, sin datos de integrantes ni credenciales; actor, recurso y registro con identificadores reservados para prueba.",
+  "evento": {
+    "event_id": "ce9de074-46c6-4aef-b199-0a137e55248b",
+    "request_id": "0b538ec9-7e6e-4c44-9772-243e2d5d68b8",
+    "resultado": "ERROR",
+    "http_status": 503,
+    "antes_de_recuperacion": {
+      "sql_fallback_events": 1,
+      "mongo_fallback_events": 1,
+      "event_id_compartido": true,
+      "request_id_compartido": true,
+      "redaccion": true,
+      "secreto_sintetico_en_jsonl": false
+    },
+    "durabilidad": {
+      "volumen_docker": "Nombrado y exclusivo para la prueba",
+      "reinicio_del_productor": "El evento conservó ambos JSONL y no generó un segundo evento",
+      "permisos_observados": "0600"
+    },
+    "primer_replay": {
+      "estado": "complete",
+      "postgres_disponible": true,
+      "mongodb_disponible": true,
+      "eventos_sql": 1,
+      "eventos_mongo": 1,
+      "errores": 0,
+      "documentos_mongo": 1,
+      "request_id_conservado_en_ambos_motores": true,
+      "campos_sensibles_redactados": true
+    },
+    "segundo_replay": {
+      "estado": "complete",
+      "eventos_sql": 0,
+      "eventos_mongo": 0,
+      "filas_sql_finales": 1,
+      "documentos_mongo_finales": 1,
+      "archivos_procesados_archivados": 2
+    }
+  },
+  "limpieza": {
+    "contenedores_temporales": "eliminados",
+    "red_temporal": "eliminada",
+    "volumen_temporal": "eliminado",
+    "script_temporal_remoto": "eliminado",
+    "unidad_2": "sin reinicios; cinco contenedores permanecieron running con StartedAt del 2026-12-03",
+    "rest_ready_despues_de_prueba": "HTTP 200; PostgreSQL ecommerce_u3 y MongoDB db_test_u3 up"
+  },
+  "resultado": "PASS",
+  "limite": "La prueba ejercitó las funciones reales de auditoría y replay de la imagen U3 contra motores aislados. No insertó eventos manualmente en U2/U3 y no reemplaza la verificación visual de Swagger ni la matriz completa de roles."
+}

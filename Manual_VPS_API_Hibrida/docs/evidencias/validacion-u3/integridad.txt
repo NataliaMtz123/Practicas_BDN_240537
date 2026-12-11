@@ -1,0 +1,58 @@
+BEGIN
+CREATE TABLE
+DO
+         child_table          |      constraint_name       |       parent_table        | orphan_count 
+------------------------------+----------------------------+---------------------------+--------------
+ tb_carts                     | fk_cart_user               | tb_users                  |            0
+ tb_order_cancellations       | fk_cancellations_order     | tb_orders                 |            0
+ tb_order_cancellations       | fk_cancellations_requester | tb_users                  |            0
+ tb_orders                    | fk_orders_user             | tb_users                  |            0
+ tb_payment_transaction       | fk_pt_payment              | tb_payments               |            0
+ tb_payment_transaction       | fk_pt_refund_payment       | tb_refunds                |            0
+ tb_payments                  | fk_payment_method          | tb_payment_methods        |            0
+ tb_payments                  | fk_payment_order           | tb_orders                 |            0
+ tb_people                    | fk_people_user             | tb_users                  |            0
+ tb_refunds                   | fk_refunds_cancellation    | tb_order_cancellations    |            0
+ tb_refunds                   | fk_refunds_payment         | tb_payments               |            0
+ tb_refunds                   | fk_refunds_requester       | tb_users                  |            0
+ tb_refunds                   | fk_refunds_return          | tb_returns                |            0
+ tb_returns                   | fk_returns_order           | tb_orders                 |            0
+ tb_returns                   | fk_returns_requester       | tb_users                  |            0
+ tb_shipments                 | fk_shipments_address       | tb_user_addresses         |            0
+ tb_shipments                 | fk_shipments_order         | tb_orders                 |            0
+ tb_user_addresses            | fk_addresses_users         | tb_users                  |            0
+ tbc_categories               | fk_superior_category       | tbc_categories            |            0
+ tbd_address_components       | fk_component_address       | tb_user_addresses         |            0
+ tbd_address_components       | fk_component_parent        | tbd_address_components    |            0
+ tbd_cancellation_items       | fk_ci_cancellation         | tb_order_cancellations    |            0
+ tbd_cancellation_items       | fk_ci_order_item           | tbd_order_items           |            0
+ tbd_cart_items               | fk_cart_items_cart         | tb_carts                  |            0
+ tbd_cart_items               | fk_cart_items_product      | tb_products               |            0
+ tbd_cart_items               | fk_cart_items_provider     | tb_users                  |            0
+ tbd_order_items              | fk_order_items_order       | tb_orders                 |            0
+ tbd_order_items              | fk_order_items_product     | tb_products               |            0
+ tbd_order_items              | fk_order_items_provider    | tb_users                  |            0
+ tbd_products_categories      | fk_pc_category             | tbc_categories            |            0
+ tbd_products_categories      | fk_pc_product              | tb_products               |            0
+ tbd_products_users_providers | fk_pup_product             | tb_products               |            0
+ tbd_products_users_providers | fk_pup_user                | tb_users                  |            0
+ tbd_return_items             | fk_ri_order_item           | tbd_order_items           |            0
+ tbd_return_items             | fk_ri_return               | tb_returns                |            0
+ tbd_user_payment_methods     | fk_upm_type                | tbc_payment_methods_types |            0
+ tbd_user_payment_methods     | fk_upm_user                | tb_users                  |            0
+ tbd_users_wishlist_products  | fk_wishlist_product        | tb_products               |            0
+ tbd_users_wishlist_products  | fk_wishlist_user           | tb_users                  |            0
+(39 rows)
+
+ foreign_keys | failing_foreign_keys | orphans 
+--------------+----------------------+---------
+           39 |                    0 |       0
+(1 row)
+
+DO
+ partidas | subtotales_incorrectos 
+----------+------------------------
+       22 |                      0
+(1 row)
+
+COMMIT

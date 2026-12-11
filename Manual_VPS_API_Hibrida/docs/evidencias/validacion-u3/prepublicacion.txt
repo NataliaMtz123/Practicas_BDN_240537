@@ -1,0 +1,8 @@
+/api/v1/users 401
+/api/v1/orders 401
+/api/v1/logs 401
+/api/v1/auth/me 401
+/api/v1/hybrid/users/1/profile 401
+Catalogo anonimo 200
+GraphQL: historico excluido; domicilios anonimos denegados
+JWT: autenticacion real comprobada
