@@ -43,11 +43,9 @@
 | Interfaz de usuario Swagger (Autorizar con JWT Bearer) | [https://xicode.site/api240537/docs/](https://xicode.site/api240537/docs/) |
 | Contrato OpenAPI | [https://xicode.site/api240537/openapi.json](https://xicode.site/api240537/openapi.json) · Copia verificable en `docs/openapi.yaml` |
 | API REST | [https://xicode.site/api240537/api/v1/](https://xicode.site/api240537/api/v1/) |
-| GraphQL U2 (Apollo Sandbox) | [https://xicode.site/graphql/](https://xicode.site/graphql/) |
 | GraphQL U3 (Apollo Sandbox) | [https://xicode.site/api240537/graphql](https://xicode.site/api240537/graphql) |
 | PostgreSQL (pgAdmin) | [https://xicode.site/pgadmin/](https://xicode.site/pgadmin/) |
 | Mongo Express | [https://xicode.site/express/](https://xicode.site/express/) |
-| MongoDB U2 | [https://xicode.site/express/db/db_test/](https://xicode.site/express/db/db_test/) |
 | MongoDB U3 | [https://xicode.site/express/db/db_test_u3/](https://xicode.site/express/db/db_test_u3/) |
 | Salud de los servicios | [https://xicode.site/api240537/health](https://xicode.site/api240537/health) |
 | Disponibilidad de los servicios | [https://xicode.site/api240537/ready](https://xicode.site/api240537/ready) |
