@@ -15,6 +15,6 @@ Periodo: Septiembre - Diciembre 2026
 | 4. | **[Pruebas de compra y transacciones en conexiones remotas](Practica04/readme.md)** | Simular compras, gestionar pedidos, pagos, cancelaciones y reembolsos, verificando la trazabilidad. | 100 | 💚 Concluida |
 | 5. | **[Manual de Instalación de MongoDB](Manual_VPS_BDs_NoSQL/README.md)** | Manual de instalcion de mongodb, pgAdmin y graphql. | 100 | 💚 Concluida |
 | 6. | **[Linea del Tiempo del 2° Congreso Next UTXJ](CongresoNEXT26/README.md)** | Linea del tiempo, con imagenes de evidencia de cada actividad realizada | 100 | 💚 Concluida |
-| 7. | **[Manual VPS API Hibrida](CManual_VPS_API_Hibrida/README.md)** | Linea del tiempo, con imagenes de evidencia de cada actividad realizada | 100 | 💚 Concluida |
+| 7. | **[Manual VPS API Hibrida](CManual_VPS_API_Hibrida/readme.md)** | Linea del tiempo, con imagenes de evidencia de cada actividad realizada | 100 | 💚 Concluida |
 
 
