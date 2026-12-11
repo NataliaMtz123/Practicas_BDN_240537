@@ -1,0 +1,1292 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "erd",
+  "quality": "standard",
+  "startedAt": "2026-12-08T05:58:30.028Z",
+  "specification": {
+    "path": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.json",
+    "sha256": "b19cc45da5e103676a57247c69e874081e354cf31cced21db0c1ab1f5e064689",
+    "bytes": 25091
+  },
+  "artifact": {
+    "path": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.html",
+    "sha256": "ef50a70c8d0865fe62df2b51ebd0968c68fc32657baa2b2f8ce6ffdb98834439",
+    "bytes": 1090977
+  },
+  "stages": {
+    "validate": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": null,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\natas\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "erd",
+        "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.json",
+        "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.html",
+        "--quality",
+        "standard",
+        "--repo-root",
+        "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "deliver",
+        "receiptId": "0825c86a-9f47-4bf6-8c76-8cd73398b295",
+        "stage": "render",
+        "type": "erd",
+        "input": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.json",
+        "output": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.html",
+        "error": "Entity-relationship layout validation failed:\n- Entity \"tbd_products_users_providers\" attribute 2 \"type_ownership\" needs 208px of text but only 181px is available — For this attribute row's text capacity, set entities[10].width to at least 282px, preserving the attribute name, type and key roles.\n- Entity \"tb_refunds\" attribute 4 \"requested_by_user_id\" needs 185px of text but only 181px is available — For this attribute row's text capacity, set entities[21].width to at least 259px, preserving the attribute name, type and key roles.\n- Entity \"tbd_user_payment_methods\" attribute 4 \"provider_method_ref\" needs 209px of text but only 201px is available — For this attribute row's text capacity, set entities[23].width to at least 263px, preserving the attribute name, type and key roles.\n- Relationship 10 id \"fk_component_parent\" connects entity \"tbd_address_components\" to itself — draw it between two entities or describe the self-reference in a card.\n- Relationship 34 id \"fk_superior_category\" connects entity \"tbc_categories\" to itself — draw it between two entities or describe the self-reference in a card.\n- Entity \"tb_users\" shares its right side with 9 relationship ends: their ports would sit 7px apart, under the 14px a cardinality glyph is tall, so the symbols overlap. Give the table more rows so that side is taller, spread the relationships across sides with room, or reduce the fan-in.\n- Entity \"tb_orders\" shares its left side with 5 relationship ends: their ports would sit 14px apart, under the 14px a cardinality glyph is tall, so the symbols overlap. Give the table more rows so that side is taller, spread the relationships across sides with room, or reduce the fan-in.\n- [clean-flow/edge-through-node] erd relationships[1] id \"fk_cancellations_order\" \"tb_orders\" -> \"tb_order_cancellations\" crosses entity \"tb_user_addresses\" (unrelated to this relationship) on segment 0 [1298, 210] -> [793, 210] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[1] id \"fk_cancellations_order\" \"tb_orders\" -> \"tb_order_cancellations\" crosses entity \"tbd_cancellation_items\" (unrelated to this relationship) on segment 2 [793, 602] -> [287, 602] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[12] id \"fk_order_items_product\" \"tb_products\" -> \"tbd_order_items\" crosses entity \"tbc_categories\" (unrelated to this relationship) on segment 0 [1298, 111] -> [1009, 111] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[12] id \"fk_order_items_product\" \"tb_products\" -> \"tbd_order_items\" crosses entity \"tb_user_addresses\" (unrelated to this relationship) on segment 1 [1009, 111] -> [1009, 460] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[12] id \"fk_order_items_product\" \"tb_products\" -> \"tbd_order_items\" crosses entity \"tbd_products_users_providers\" (unrelated to this relationship) on segment 1 [1009, 111] -> [1009, 460] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[12] id \"fk_order_items_product\" \"tb_products\" -> \"tbd_order_items\" crosses entity \"tbd_address_components\" (unrelated to this relationship) on segment 1 [1009, 111] -> [1009, 460] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[16] id \"fk_payment_order\" \"tb_orders\" -> \"tb_payments\" crosses entity \"tb_user_addresses\" (unrelated to this relationship) on segment 0 [1298, 253] -> [793, 253] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[16] id \"fk_payment_order\" \"tb_orders\" -> \"tb_payments\" crosses entity \"tb_refunds\" (unrelated to this relationship) on segment 2 [793, 750] -> [287, 750] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[29] id \"fk_returns_requester\" \"tb_users\" -> \"tb_returns\" crosses entity \"tb_people\" (unrelated to this relationship) on segment 0 [287, 97] -> [593, 97] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[29] id \"fk_returns_requester\" \"tb_users\" -> \"tb_returns\" crosses entity \"tb_payment_methods\" (unrelated to this relationship) on segment 1 [593, 97] -> [593, 606] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[29] id \"fk_returns_requester\" \"tb_users\" -> \"tb_returns\" crosses entity \"tbd_products_categories\" (unrelated to this relationship) on segment 1 [593, 97] -> [593, 606] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[29] id \"fk_returns_requester\" \"tb_users\" -> \"tb_returns\" crosses entity \"tbd_order_items\" (unrelated to this relationship) on segment 1 [593, 97] -> [593, 606] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[29] id \"fk_returns_requester\" \"tb_users\" -> \"tb_returns\" crosses entity \"tbd_cancellation_items\" (unrelated to this relationship) on segment 1 [593, 97] -> [593, 606] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[35] id \"fk_upm_type\" \"tbc_payment_methods_types\" -> \"tbd_user_payment_methods\" crosses entity \"tb_payment_methods\" (unrelated to this relationship) on segment 0 [287, 226] -> [793, 226] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- [clean-flow/edge-through-node] erd relationships[35] id \"fk_upm_type\" \"tbc_payment_methods_types\" -> \"tbd_user_payment_methods\" crosses entity \"tb_payment_transaction\" (unrelated to this relationship) on segment 2 [793, 789] -> [1298, 789] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.\n- Label \"address_id,address_sup_id\" overlaps entity \"tbd_products_users_providers\" — adjust labelDx/labelDy/labelSegment or set labelAt.\n  label rect: [971, 388, 150, 14]\n  entity \"tbd_products_users_providers\" rect: [898, 307, 255, 87]\n  Suggested fix: set labelAt [1046, 408] or set labelDx 1 with labelDy 10 (below); or set labelAt [1046, 299] or set labelDx 1 with labelDy -99 (above)",
+        "diagnostics": [
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[1] id \"fk_cancellations_order\" \"tb_orders\" -> \"tb_order_cancellations\" crosses entity \"tb_user_addresses\" (unrelated to this relationship) on segment 0 [1298, 210] -> [793, 210] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 1,
+              "id": "fk_cancellations_order",
+              "from": "tb_orders",
+              "to": "tb_order_cancellations"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "tb_user_addresses",
+              "segmentIndex": 0,
+              "from": [
+                1298,
+                209.5
+              ],
+              "to": [
+                792.5,
+                209.5
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[1] id \"fk_cancellations_order\" \"tb_orders\" -> \"tb_order_cancellations\" crosses entity \"tbd_cancellation_items\" (unrelated to this relationship) on segment 2 [793, 602] -> [287, 602] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 1,
+              "id": "fk_cancellations_order",
+              "from": "tb_orders",
+              "to": "tb_order_cancellations"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "tbd_cancellation_items",
+              "segmentIndex": 2,
+              "from": [
+                792.5,
+                602
+              ],
+              "to": [
+                287,
+                602
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[12] id \"fk_order_items_product\" \"tb_products\" -> \"tbd_order_items\" crosses entity \"tbc_categories\" (unrelated to this relationship) on segment 0 [1298, 111] -> [1009, 111] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 12,
+              "id": "fk_order_items_product",
+              "from": "tb_products",
+              "to": "tbd_order_items"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "tbc_categories",
+              "segmentIndex": 0,
+              "from": [
+                1298,
+                111
+              ],
+              "to": [
+                1009,
+                111
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[12] id \"fk_order_items_product\" \"tb_products\" -> \"tbd_order_items\" crosses entity \"tb_user_addresses\" (unrelated to this relationship) on segment 1 [1009, 111] -> [1009, 460] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 12,
+              "id": "fk_order_items_product",
+              "from": "tb_products",
+              "to": "tbd_order_items"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "tb_user_addresses",
+              "segmentIndex": 1,
+              "from": [
+                1009,
+                111
+              ],
+              "to": [
+                1009,
+                460
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[12] id \"fk_order_items_product\" \"tb_products\" -> \"tbd_order_items\" crosses entity \"tbd_products_users_providers\" (unrelated to this relationship) on segment 1 [1009, 111] -> [1009, 460] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 12,
+              "id": "fk_order_items_product",
+              "from": "tb_products",
+              "to": "tbd_order_items"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "tbd_products_users_providers",
+              "segmentIndex": 1,
+              "from": [
+                1009,
+                111
+              ],
+              "to": [
+                1009,
+                460
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[12] id \"fk_order_items_product\" \"tb_products\" -> \"tbd_order_items\" crosses entity \"tbd_address_components\" (unrelated to this relationship) on segment 1 [1009, 111] -> [1009, 460] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 12,
+              "id": "fk_order_items_product",
+              "from": "tb_products",
+              "to": "tbd_order_items"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "tbd_address_components",
+              "segmentIndex": 1,
+              "from": [
+                1009,
+                111
+              ],
+              "to": [
+                1009,
+                460
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[16] id \"fk_payment_order\" \"tb_orders\" -> \"tb_payments\" crosses entity \"tb_user_addresses\" (unrelated to this relationship) on segment 0 [1298, 253] -> [793, 253] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 16,
+              "id": "fk_payment_order",
+              "from": "tb_orders",
+              "to": "tb_payments"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "tb_user_addresses",
+              "segmentIndex": 0,
+              "from": [
+                1298,
+                253
+              ],
+              "to": [
+                792.5,
+                253
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[16] id \"fk_payment_order\" \"tb_orders\" -> \"tb_payments\" crosses entity \"tb_refunds\" (unrelated to this relationship) on segment 2 [793, 750] -> [287, 750] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 16,
+              "id": "fk_payment_order",
+              "from": "tb_orders",
+              "to": "tb_payments"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "tb_refunds",
+              "segmentIndex": 2,
+              "from": [
+                792.5,
+                750.3333333333334
+              ],
+              "to": [
+                287,
+                750.3333333333334
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[29] id \"fk_returns_requester\" \"tb_users\" -> \"tb_returns\" crosses entity \"tb_people\" (unrelated to this relationship) on segment 0 [287, 97] -> [593, 97] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 29,
+              "id": "fk_returns_requester",
+              "from": "tb_users",
+              "to": "tb_returns"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "tb_people",
+              "segmentIndex": 0,
+              "from": [
+                287,
+                97.25
+              ],
+              "to": [
+                592.5,
+                97.25
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[29] id \"fk_returns_requester\" \"tb_users\" -> \"tb_returns\" crosses entity \"tb_payment_methods\" (unrelated to this relationship) on segment 1 [593, 97] -> [593, 606] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 29,
+              "id": "fk_returns_requester",
+              "from": "tb_users",
+              "to": "tb_returns"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "tb_payment_methods",
+              "segmentIndex": 1,
+              "from": [
+                592.5,
+                97.25
+              ],
+              "to": [
+                592.5,
+                605.5
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[29] id \"fk_returns_requester\" \"tb_users\" -> \"tb_returns\" crosses entity \"tbd_products_categories\" (unrelated to this relationship) on segment 1 [593, 97] -> [593, 606] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 29,
+              "id": "fk_returns_requester",
+              "from": "tb_users",
+              "to": "tb_returns"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "tbd_products_categories",
+              "segmentIndex": 1,
+              "from": [
+                592.5,
+                97.25
+              ],
+              "to": [
+                592.5,
+                605.5
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[29] id \"fk_returns_requester\" \"tb_users\" -> \"tb_returns\" crosses entity \"tbd_order_items\" (unrelated to this relationship) on segment 1 [593, 97] -> [593, 606] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 29,
+              "id": "fk_returns_requester",
+              "from": "tb_users",
+              "to": "tb_returns"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "tbd_order_items",
+              "segmentIndex": 1,
+              "from": [
+                592.5,
+                97.25
+              ],
+              "to": [
+                592.5,
+                605.5
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[29] id \"fk_returns_requester\" \"tb_users\" -> \"tb_returns\" crosses entity \"tbd_cancellation_items\" (unrelated to this relationship) on segment 1 [593, 97] -> [593, 606] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 29,
+              "id": "fk_returns_requester",
+              "from": "tb_users",
+              "to": "tb_returns"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "tbd_cancellation_items",
+              "segmentIndex": 1,
+              "from": [
+                592.5,
+                97.25
+              ],
+              "to": [
+                592.5,
+                605.5
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[35] id \"fk_upm_type\" \"tbc_payment_methods_types\" -> \"tbd_user_payment_methods\" crosses entity \"tb_payment_methods\" (unrelated to this relationship) on segment 0 [287, 226] -> [793, 226] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 35,
+              "id": "fk_upm_type",
+              "from": "tbc_payment_methods_types",
+              "to": "tbd_user_payment_methods"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "tb_payment_methods",
+              "segmentIndex": 0,
+              "from": [
+                287,
+                225.5
+              ],
+              "to": [
+                792.5,
+                225.5
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "clean-flow/edge-through-node",
+            "severity": "error",
+            "message": "[clean-flow/edge-through-node] erd relationships[35] id \"fk_upm_type\" \"tbc_payment_methods_types\" -> \"tbd_user_payment_methods\" crosses entity \"tb_payment_transaction\" (unrelated to this relationship) on segment 2 [793, 789] -> [1298, 789] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+            "subject": {
+              "diagramType": "erd",
+              "collection": "relationships",
+              "index": 35,
+              "id": "fk_upm_type",
+              "from": "tbc_payment_methods_types",
+              "to": "tbd_user_payment_methods"
+            },
+            "evidence": {
+              "obstacleKind": "entity",
+              "obstacleId": "tb_payment_transaction",
+              "segmentIndex": 2,
+              "from": [
+                792.5,
+                788.5
+              ],
+              "to": [
+                1298,
+                788.5
+              ],
+              "clearancePx": 2
+            },
+            "supportedFixes": [
+              "adjust fromSide/toSide, set route/via, or move the entity"
+            ]
+          },
+          {
+            "code": "erd/attribute-text-capacity",
+            "severity": "error",
+            "message": "Entity \"tbd_products_users_providers\" attribute 2 \"type_ownership\" needs 208px of text but only 181px is available — For this attribute row's text capacity, set entities[10].width to at least 282px, preserving the attribute name, type and key roles.",
+            "subject": {
+              "diagramType": "erd",
+              "entityId": "tbd_products_users_providers",
+              "attributeIndex": 2,
+              "attributeName": "type_ownership"
+            },
+            "evidence": {
+              "entityWidth": 255,
+              "requiredEntityWidth": 282,
+              "availableTextWidth": 181,
+              "requiredTextWidth": 207.5,
+              "paddingWidth": 24,
+              "keyColumnWidth": 50,
+              "nameFontSize": 11,
+              "typeFontSize": 10.5
+            },
+            "supportedFixes": [
+              "For this attribute row's text capacity, set entities[10].width to at least 282px, preserving the attribute name, type and key roles.",
+              "Remove layout.entityW to size tables without an explicit width from their attribute rows."
+            ]
+          },
+          {
+            "code": "erd/attribute-text-capacity",
+            "severity": "error",
+            "message": "Entity \"tb_refunds\" attribute 4 \"requested_by_user_id\" needs 185px of text but only 181px is available — For this attribute row's text capacity, set entities[21].width to at least 259px, preserving the attribute name, type and key roles.",
+            "subject": {
+              "diagramType": "erd",
+              "entityId": "tb_refunds",
+              "attributeIndex": 4,
+              "attributeName": "requested_by_user_id"
+            },
+            "evidence": {
+              "entityWidth": 255,
+              "requiredEntityWidth": 259,
+              "availableTextWidth": 181,
+              "requiredTextWidth": 184.1,
+              "paddingWidth": 24,
+              "keyColumnWidth": 50,
+              "nameFontSize": 11,
+              "typeFontSize": 10.5
+            },
+            "supportedFixes": [
+              "For this attribute row's text capacity, set entities[21].width to at least 259px, preserving the attribute name, type and key roles.",
+              "Remove layout.entityW to size tables without an explicit width from their attribute rows."
+            ]
+          },
+          {
+            "code": "erd/attribute-text-capacity",
+            "severity": "error",
+            "message": "Entity \"tbd_user_payment_methods\" attribute 4 \"provider_method_ref\" needs 209px of text but only 201px is available — For this attribute row's text capacity, set entities[23].width to at least 263px, preserving the attribute name, type and key roles.",
+            "subject": {
+              "diagramType": "erd",
+              "entityId": "tbd_user_payment_methods",
+              "attributeIndex": 4,
+              "attributeName": "provider_method_ref"
+            },
+            "evidence": {
+              "entityWidth": 255,
+              "requiredEntityWidth": 263,
+              "availableTextWidth": 201,
+              "requiredTextWidth": 209,
+              "paddingWidth": 24,
+              "keyColumnWidth": 30,
+              "nameFontSize": 11,
+              "typeFontSize": 10.5
+            },
+            "supportedFixes": [
+              "For this attribute row's text capacity, set entities[23].width to at least 263px, preserving the attribute name, type and key roles.",
+              "Remove layout.entityW to size tables without an explicit width from their attribute rows."
+            ]
+          },
+          {
+            "code": "layout/constraint",
+            "severity": "error",
+            "message": "Relationship 10 id \"fk_component_parent\" connects entity \"tbd_address_components\" to itself — draw it between two entities or describe the self-reference in a card.",
+            "subject": {
+              "diagramType": "erd"
+            },
+            "evidence": {},
+            "supportedFixes": []
+          },
+          {
+            "code": "layout/constraint",
+            "severity": "error",
+            "message": "Relationship 34 id \"fk_superior_category\" connects entity \"tbc_categories\" to itself — draw it between two entities or describe the self-reference in a card.",
+            "subject": {
+              "diagramType": "erd"
+            },
+            "evidence": {},
+            "supportedFixes": []
+          },
+          {
+            "code": "layout/marker-capacity",
+            "severity": "error",
+            "message": "Entity \"tb_users\" shares its right side with 9 relationship ends: their ports would sit 7px apart, under the 14px a cardinality glyph is tall, so the symbols overlap. Give the table more rows so that side is taller, spread the relationships across sides with room, or reduce the fan-in.",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/tb_users"
+            },
+            "evidence": {
+              "entity": "tb_users",
+              "side": "right",
+              "relationshipEnds": 9,
+              "spacingPx": 7,
+              "markerHeightPx": 14,
+              "sideExtentPx": 87
+            },
+            "supportedFixes": [
+              "add fields to \"tb_users\" so its right side is taller",
+              "spread the relationships across the sides that have room",
+              "reduce the fan-in by modelling the shared parent instead of pointing every child at this table"
+            ]
+          },
+          {
+            "code": "layout/marker-capacity",
+            "severity": "error",
+            "message": "Entity \"tb_orders\" shares its left side with 5 relationship ends: their ports would sit 14px apart, under the 14px a cardinality glyph is tall, so the symbols overlap. Give the table more rows so that side is taller, spread the relationships across sides with room, or reduce the fan-in.",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/tb_orders"
+            },
+            "evidence": {
+              "entity": "tb_orders",
+              "side": "left",
+              "relationshipEnds": 5,
+              "spacingPx": 14,
+              "markerHeightPx": 14,
+              "sideExtentPx": 87
+            },
+            "supportedFixes": [
+              "add fields to \"tb_orders\" so its left side is taller",
+              "spread the relationships across the sides that have room",
+              "reduce the fan-in by modelling the shared parent instead of pointing every child at this table"
+            ]
+          },
+          {
+            "code": "layout/constraint",
+            "severity": "error",
+            "message": "Label \"address_id,address_sup_id\" overlaps entity \"tbd_products_users_providers\" — adjust labelDx/labelDy/labelSegment or set labelAt.\n  label rect: [971, 388, 150, 14]\n  entity \"tbd_products_users_providers\" rect: [898, 307, 255, 87]\n  Suggested fix: set labelAt [1046, 408] or set labelDx 1 with labelDy 10 (below); or set labelAt [1046, 299] or set labelDx 1 with labelDy -99 (above)",
+            "subject": {
+              "diagramType": "erd"
+            },
+            "evidence": {},
+            "supportedFixes": []
+          }
+        ],
+        "provenance": "failed",
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "execution": "embedded-in-deliver"
+    },
+    "deliver": {
+      "status": "not-run",
+      "execution": "blocked-by-validate"
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[1] id \"fk_cancellations_order\" \"tb_orders\" -> \"tb_order_cancellations\" crosses entity \"tb_user_addresses\" (unrelated to this relationship) on segment 0 [1298, 210] -> [793, 210] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 1,
+        "id": "fk_cancellations_order",
+        "from": "tb_orders",
+        "to": "tb_order_cancellations"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "tb_user_addresses",
+        "segmentIndex": 0,
+        "from": [
+          1298,
+          209.5
+        ],
+        "to": [
+          792.5,
+          209.5
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[1] id \"fk_cancellations_order\" \"tb_orders\" -> \"tb_order_cancellations\" crosses entity \"tbd_cancellation_items\" (unrelated to this relationship) on segment 2 [793, 602] -> [287, 602] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 1,
+        "id": "fk_cancellations_order",
+        "from": "tb_orders",
+        "to": "tb_order_cancellations"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "tbd_cancellation_items",
+        "segmentIndex": 2,
+        "from": [
+          792.5,
+          602
+        ],
+        "to": [
+          287,
+          602
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[12] id \"fk_order_items_product\" \"tb_products\" -> \"tbd_order_items\" crosses entity \"tbc_categories\" (unrelated to this relationship) on segment 0 [1298, 111] -> [1009, 111] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 12,
+        "id": "fk_order_items_product",
+        "from": "tb_products",
+        "to": "tbd_order_items"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "tbc_categories",
+        "segmentIndex": 0,
+        "from": [
+          1298,
+          111
+        ],
+        "to": [
+          1009,
+          111
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[12] id \"fk_order_items_product\" \"tb_products\" -> \"tbd_order_items\" crosses entity \"tb_user_addresses\" (unrelated to this relationship) on segment 1 [1009, 111] -> [1009, 460] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 12,
+        "id": "fk_order_items_product",
+        "from": "tb_products",
+        "to": "tbd_order_items"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "tb_user_addresses",
+        "segmentIndex": 1,
+        "from": [
+          1009,
+          111
+        ],
+        "to": [
+          1009,
+          460
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[12] id \"fk_order_items_product\" \"tb_products\" -> \"tbd_order_items\" crosses entity \"tbd_products_users_providers\" (unrelated to this relationship) on segment 1 [1009, 111] -> [1009, 460] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 12,
+        "id": "fk_order_items_product",
+        "from": "tb_products",
+        "to": "tbd_order_items"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "tbd_products_users_providers",
+        "segmentIndex": 1,
+        "from": [
+          1009,
+          111
+        ],
+        "to": [
+          1009,
+          460
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[12] id \"fk_order_items_product\" \"tb_products\" -> \"tbd_order_items\" crosses entity \"tbd_address_components\" (unrelated to this relationship) on segment 1 [1009, 111] -> [1009, 460] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 12,
+        "id": "fk_order_items_product",
+        "from": "tb_products",
+        "to": "tbd_order_items"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "tbd_address_components",
+        "segmentIndex": 1,
+        "from": [
+          1009,
+          111
+        ],
+        "to": [
+          1009,
+          460
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[16] id \"fk_payment_order\" \"tb_orders\" -> \"tb_payments\" crosses entity \"tb_user_addresses\" (unrelated to this relationship) on segment 0 [1298, 253] -> [793, 253] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 16,
+        "id": "fk_payment_order",
+        "from": "tb_orders",
+        "to": "tb_payments"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "tb_user_addresses",
+        "segmentIndex": 0,
+        "from": [
+          1298,
+          253
+        ],
+        "to": [
+          792.5,
+          253
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[16] id \"fk_payment_order\" \"tb_orders\" -> \"tb_payments\" crosses entity \"tb_refunds\" (unrelated to this relationship) on segment 2 [793, 750] -> [287, 750] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 16,
+        "id": "fk_payment_order",
+        "from": "tb_orders",
+        "to": "tb_payments"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "tb_refunds",
+        "segmentIndex": 2,
+        "from": [
+          792.5,
+          750.3333333333334
+        ],
+        "to": [
+          287,
+          750.3333333333334
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[29] id \"fk_returns_requester\" \"tb_users\" -> \"tb_returns\" crosses entity \"tb_people\" (unrelated to this relationship) on segment 0 [287, 97] -> [593, 97] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 29,
+        "id": "fk_returns_requester",
+        "from": "tb_users",
+        "to": "tb_returns"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "tb_people",
+        "segmentIndex": 0,
+        "from": [
+          287,
+          97.25
+        ],
+        "to": [
+          592.5,
+          97.25
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[29] id \"fk_returns_requester\" \"tb_users\" -> \"tb_returns\" crosses entity \"tb_payment_methods\" (unrelated to this relationship) on segment 1 [593, 97] -> [593, 606] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 29,
+        "id": "fk_returns_requester",
+        "from": "tb_users",
+        "to": "tb_returns"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "tb_payment_methods",
+        "segmentIndex": 1,
+        "from": [
+          592.5,
+          97.25
+        ],
+        "to": [
+          592.5,
+          605.5
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[29] id \"fk_returns_requester\" \"tb_users\" -> \"tb_returns\" crosses entity \"tbd_products_categories\" (unrelated to this relationship) on segment 1 [593, 97] -> [593, 606] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 29,
+        "id": "fk_returns_requester",
+        "from": "tb_users",
+        "to": "tb_returns"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "tbd_products_categories",
+        "segmentIndex": 1,
+        "from": [
+          592.5,
+          97.25
+        ],
+        "to": [
+          592.5,
+          605.5
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[29] id \"fk_returns_requester\" \"tb_users\" -> \"tb_returns\" crosses entity \"tbd_order_items\" (unrelated to this relationship) on segment 1 [593, 97] -> [593, 606] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 29,
+        "id": "fk_returns_requester",
+        "from": "tb_users",
+        "to": "tb_returns"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "tbd_order_items",
+        "segmentIndex": 1,
+        "from": [
+          592.5,
+          97.25
+        ],
+        "to": [
+          592.5,
+          605.5
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[29] id \"fk_returns_requester\" \"tb_users\" -> \"tb_returns\" crosses entity \"tbd_cancellation_items\" (unrelated to this relationship) on segment 1 [593, 97] -> [593, 606] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 29,
+        "id": "fk_returns_requester",
+        "from": "tb_users",
+        "to": "tb_returns"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "tbd_cancellation_items",
+        "segmentIndex": 1,
+        "from": [
+          592.5,
+          97.25
+        ],
+        "to": [
+          592.5,
+          605.5
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[35] id \"fk_upm_type\" \"tbc_payment_methods_types\" -> \"tbd_user_payment_methods\" crosses entity \"tb_payment_methods\" (unrelated to this relationship) on segment 0 [287, 226] -> [793, 226] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 35,
+        "id": "fk_upm_type",
+        "from": "tbc_payment_methods_types",
+        "to": "tbd_user_payment_methods"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "tb_payment_methods",
+        "segmentIndex": 0,
+        "from": [
+          287,
+          225.5
+        ],
+        "to": [
+          792.5,
+          225.5
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "clean-flow/edge-through-node",
+      "severity": "error",
+      "message": "[clean-flow/edge-through-node] erd relationships[35] id \"fk_upm_type\" \"tbc_payment_methods_types\" -> \"tbd_user_payment_methods\" crosses entity \"tb_payment_transaction\" (unrelated to this relationship) on segment 2 [793, 789] -> [1298, 789] (2px clearance) — adjust fromSide/toSide, set route/via, or move the entity.",
+      "subject": {
+        "diagramType": "erd",
+        "collection": "relationships",
+        "index": 35,
+        "id": "fk_upm_type",
+        "from": "tbc_payment_methods_types",
+        "to": "tbd_user_payment_methods"
+      },
+      "evidence": {
+        "obstacleKind": "entity",
+        "obstacleId": "tb_payment_transaction",
+        "segmentIndex": 2,
+        "from": [
+          792.5,
+          788.5
+        ],
+        "to": [
+          1298,
+          788.5
+        ],
+        "clearancePx": 2
+      },
+      "supportedFixes": [
+        "adjust fromSide/toSide, set route/via, or move the entity"
+      ]
+    },
+    {
+      "code": "erd/attribute-text-capacity",
+      "severity": "error",
+      "message": "Entity \"tbd_products_users_providers\" attribute 2 \"type_ownership\" needs 208px of text but only 181px is available — For this attribute row's text capacity, set entities[10].width to at least 282px, preserving the attribute name, type and key roles.",
+      "subject": {
+        "diagramType": "erd",
+        "entityId": "tbd_products_users_providers",
+        "attributeIndex": 2,
+        "attributeName": "type_ownership"
+      },
+      "evidence": {
+        "entityWidth": 255,
+        "requiredEntityWidth": 282,
+        "availableTextWidth": 181,
+        "requiredTextWidth": 207.5,
+        "paddingWidth": 24,
+        "keyColumnWidth": 50,
+        "nameFontSize": 11,
+        "typeFontSize": 10.5
+      },
+      "supportedFixes": [
+        "For this attribute row's text capacity, set entities[10].width to at least 282px, preserving the attribute name, type and key roles.",
+        "Remove layout.entityW to size tables without an explicit width from their attribute rows."
+      ]
+    },
+    {
+      "code": "erd/attribute-text-capacity",
+      "severity": "error",
+      "message": "Entity \"tb_refunds\" attribute 4 \"requested_by_user_id\" needs 185px of text but only 181px is available — For this attribute row's text capacity, set entities[21].width to at least 259px, preserving the attribute name, type and key roles.",
+      "subject": {
+        "diagramType": "erd",
+        "entityId": "tb_refunds",
+        "attributeIndex": 4,
+        "attributeName": "requested_by_user_id"
+      },
+      "evidence": {
+        "entityWidth": 255,
+        "requiredEntityWidth": 259,
+        "availableTextWidth": 181,
+        "requiredTextWidth": 184.1,
+        "paddingWidth": 24,
+        "keyColumnWidth": 50,
+        "nameFontSize": 11,
+        "typeFontSize": 10.5
+      },
+      "supportedFixes": [
+        "For this attribute row's text capacity, set entities[21].width to at least 259px, preserving the attribute name, type and key roles.",
+        "Remove layout.entityW to size tables without an explicit width from their attribute rows."
+      ]
+    },
+    {
+      "code": "erd/attribute-text-capacity",
+      "severity": "error",
+      "message": "Entity \"tbd_user_payment_methods\" attribute 4 \"provider_method_ref\" needs 209px of text but only 201px is available — For this attribute row's text capacity, set entities[23].width to at least 263px, preserving the attribute name, type and key roles.",
+      "subject": {
+        "diagramType": "erd",
+        "entityId": "tbd_user_payment_methods",
+        "attributeIndex": 4,
+        "attributeName": "provider_method_ref"
+      },
+      "evidence": {
+        "entityWidth": 255,
+        "requiredEntityWidth": 263,
+        "availableTextWidth": 201,
+        "requiredTextWidth": 209,
+        "paddingWidth": 24,
+        "keyColumnWidth": 30,
+        "nameFontSize": 11,
+        "typeFontSize": 10.5
+      },
+      "supportedFixes": [
+        "For this attribute row's text capacity, set entities[23].width to at least 263px, preserving the attribute name, type and key roles.",
+        "Remove layout.entityW to size tables without an explicit width from their attribute rows."
+      ]
+    },
+    {
+      "code": "layout/constraint",
+      "severity": "error",
+      "message": "Relationship 10 id \"fk_component_parent\" connects entity \"tbd_address_components\" to itself — draw it between two entities or describe the self-reference in a card.",
+      "subject": {
+        "diagramType": "erd"
+      },
+      "evidence": {},
+      "supportedFixes": []
+    },
+    {
+      "code": "layout/constraint",
+      "severity": "error",
+      "message": "Relationship 34 id \"fk_superior_category\" connects entity \"tbc_categories\" to itself — draw it between two entities or describe the self-reference in a card.",
+      "subject": {
+        "diagramType": "erd"
+      },
+      "evidence": {},
+      "supportedFixes": []
+    },
+    {
+      "code": "layout/marker-capacity",
+      "severity": "error",
+      "message": "Entity \"tb_users\" shares its right side with 9 relationship ends: their ports would sit 7px apart, under the 14px a cardinality glyph is tall, so the symbols overlap. Give the table more rows so that side is taller, spread the relationships across sides with room, or reduce the fan-in.",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/tb_users"
+      },
+      "evidence": {
+        "entity": "tb_users",
+        "side": "right",
+        "relationshipEnds": 9,
+        "spacingPx": 7,
+        "markerHeightPx": 14,
+        "sideExtentPx": 87
+      },
+      "supportedFixes": [
+        "add fields to \"tb_users\" so its right side is taller",
+        "spread the relationships across the sides that have room",
+        "reduce the fan-in by modelling the shared parent instead of pointing every child at this table"
+      ]
+    },
+    {
+      "code": "layout/marker-capacity",
+      "severity": "error",
+      "message": "Entity \"tb_orders\" shares its left side with 5 relationship ends: their ports would sit 14px apart, under the 14px a cardinality glyph is tall, so the symbols overlap. Give the table more rows so that side is taller, spread the relationships across sides with room, or reduce the fan-in.",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/tb_orders"
+      },
+      "evidence": {
+        "entity": "tb_orders",
+        "side": "left",
+        "relationshipEnds": 5,
+        "spacingPx": 14,
+        "markerHeightPx": 14,
+        "sideExtentPx": 87
+      },
+      "supportedFixes": [
+        "add fields to \"tb_orders\" so its left side is taller",
+        "spread the relationships across the sides that have room",
+        "reduce the fan-in by modelling the shared parent instead of pointing every child at this table"
+      ]
+    },
+    {
+      "code": "layout/constraint",
+      "severity": "error",
+      "message": "Label \"address_id,address_sup_id\" overlaps entity \"tbd_products_users_providers\" — adjust labelDx/labelDy/labelSegment or set labelAt.\n  label rect: [971, 388, 150, 14]\n  entity \"tbd_products_users_providers\" rect: [898, 307, 255, 87]\n  Suggested fix: set labelAt [1046, 408] or set labelDx 1 with labelDy 10 (below); or set labelAt [1046, 299] or set labelDx 1 with labelDy -99 (above)",
+      "subject": {
+        "diagramType": "erd"
+      },
+      "evidence": {},
+      "supportedFixes": []
+    }
+  ],
+  "evidence": {
+    "receipt": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\review-4\\modelo-relacional-u3.finalize.json",
+    "summaryReceipt": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\review-4\\modelo-relacional-u3.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "validate",
+  "finishedAt": "2026-12-08T05:58:31.211Z",
+  "durationMs": 1183,
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "cache-valid"
+  }
+}

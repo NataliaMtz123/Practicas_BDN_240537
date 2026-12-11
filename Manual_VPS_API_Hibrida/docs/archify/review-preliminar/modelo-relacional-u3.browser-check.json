@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "browser-check",
+  "evidenceKind": "automated-browser",
+  "status": "fail",
+  "visualReview": "not-requested",
+  "provenance": "current",
+  "deliveryReceiptId": "a56c1e78-73ed-4fc8-b5d9-9fe097054af0",
+  "artifact": {
+    "path": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.html",
+    "sha256": "ef50a70c8d0865fe62df2b51ebd0968c68fc32657baa2b2f8ce6ffdb98834439",
+    "bytes": 1090977
+  },
+  "state": {
+    "detail": "read",
+    "motion": "still"
+  },
+  "chrome": {
+    "status": "available",
+    "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/browser-check-runtime",
+      "severity": "error",
+      "message": "browser-check could not complete its Chrome inspection.",
+      "subject": {
+        "artifact": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.html"
+      },
+      "evidence": {
+        "reason": "Chrome DevTools read pipe failed: stream ended\nChrome process: still running.\nChrome stderr:\n[19524:43744:1207/232917.829:ERROR:components\\os_crypt\\async\\browser\\os_crypt_win.cc:63] Failed to encrypt: El sistema no puede encontrar el archivo especificado. (0x2)\r\n[19524:49624:1207/232917.893:ERROR:chrome\\installer\\util\\google_update_settings_win.cc:270] Failed opening key Software\\Google\\Update\\ClientStateMedium\\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5\r\n[19524:48212:1207/232918.210:ERROR:components\\password_manager\\core\\browser\\password_store\\login_database_async_helper.cc:100] Encryption is not available.\r\n[19524:2648:1207/232918.214:ERROR:components\\password_manager\\core\\browser\\password_store\\login_database_async_helper.cc:100] Encryption is not available.\r\n[19524:43744:1207/232918.403:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:39972:1207/232918.405:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\natas\\AppData\\Local\\Temp\\archify-visual-check-profile-TcFQe8\\GPUPersistentCache\\DawnGraphiteCache\\OMXJKWSVDDS6L3YMYJJRNHVYDBSO7SEM\", error: 0: El proceso no tiene acceso al archivo porque está siendo utilizado por otro proceso. (0x20)\r\n[19524:43744:1207/232918.464:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:43744:1207/232918.485:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:39972:1207/232918.485:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\natas\\AppData\\Local\\Temp\\archify-visual-check-profile-TcFQe8\\GPUPersistentCache\\DawnGraphiteCache\\OMXJKWSVDDS6L3YMYJJRNHVYDBSO7SEM\", error: 0: El proceso no tiene acceso al archivo porque está siendo utilizado por otro proceso. (0x20)\r\n[19524:43744:1207/232918.509:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:46216:1207/232918.510:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\natas\\AppData\\Local\\Temp\\archify-visual-check-profile-TcFQe8\\GPUPersistentCache\\DawnGraphiteCache\\OMXJKWSVDDS6L3YMYJJRNHVYDBSO7SEM\", error: 0: El proceso no tiene acceso al archivo porque está siendo utilizado por otro proceso. (0x20)\r\n[19524:43744:1207/232918.526:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:43744:1207/232918.544:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:43744:1207/232918.544:FATAL:content\\browser\\gpu\\gpu_data_manager_impl_private.cc:385] GPU process isn't usable. Goodbye.\nChrome transport: Node v24.15.0, libuv 1.51.0, win32; pid=19524, exitCode=null, signalCode=null.\nChrome read pipe: readable=false, ended=true, destroyed=false, receivedBytes=840, messages=4, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=4, writtenBytes=332, bufferedBytes=0."
+      },
+      "supportedFixes": [
+        "resolve the reported Chrome inspection error, then rerun browser-check"
+      ]
+    }
+  ],
+  "containment": {
+    "status": "fail",
+    "policy": "fit-or-reader-declared-readable-vertical-scroll",
+    "viewports": []
+  },
+  "themeStates": {
+    "status": "fail",
+    "viewports": []
+  },
+  "readability": {
+    "status": "fail",
+    "minimumProjectedNodeTextPx": 6,
+    "viewports": []
+  },
+  "viewerChrome": {
+    "status": "fail",
+    "viewports": []
+  },
+  "captures": {
+    "status": "not-requested",
+    "screenshots": [],
+    "contactSheet": null
+  },
+  "sidecars": {
+    "receipt": "modelo-relacional-u3.browser-check.json",
+    "files": []
+  },
+  "error": "Chrome DevTools read pipe failed: stream ended\nChrome process: still running.\nChrome stderr:\n[19524:43744:1207/232917.829:ERROR:components\\os_crypt\\async\\browser\\os_crypt_win.cc:63] Failed to encrypt: El sistema no puede encontrar el archivo especificado. (0x2)\r\n[19524:49624:1207/232917.893:ERROR:chrome\\installer\\util\\google_update_settings_win.cc:270] Failed opening key Software\\Google\\Update\\ClientStateMedium\\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5\r\n[19524:48212:1207/232918.210:ERROR:components\\password_manager\\core\\browser\\password_store\\login_database_async_helper.cc:100] Encryption is not available.\r\n[19524:2648:1207/232918.214:ERROR:components\\password_manager\\core\\browser\\password_store\\login_database_async_helper.cc:100] Encryption is not available.\r\n[19524:43744:1207/232918.403:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:39972:1207/232918.405:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\natas\\AppData\\Local\\Temp\\archify-visual-check-profile-TcFQe8\\GPUPersistentCache\\DawnGraphiteCache\\OMXJKWSVDDS6L3YMYJJRNHVYDBSO7SEM\", error: 0: El proceso no tiene acceso al archivo porque está siendo utilizado por otro proceso. (0x20)\r\n[19524:43744:1207/232918.464:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:43744:1207/232918.485:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:39972:1207/232918.485:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\natas\\AppData\\Local\\Temp\\archify-visual-check-profile-TcFQe8\\GPUPersistentCache\\DawnGraphiteCache\\OMXJKWSVDDS6L3YMYJJRNHVYDBSO7SEM\", error: 0: El proceso no tiene acceso al archivo porque está siendo utilizado por otro proceso. (0x20)\r\n[19524:43744:1207/232918.509:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:46216:1207/232918.510:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\natas\\AppData\\Local\\Temp\\archify-visual-check-profile-TcFQe8\\GPUPersistentCache\\DawnGraphiteCache\\OMXJKWSVDDS6L3YMYJJRNHVYDBSO7SEM\", error: 0: El proceso no tiene acceso al archivo porque está siendo utilizado por otro proceso. (0x20)\r\n[19524:43744:1207/232918.526:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:43744:1207/232918.544:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:43744:1207/232918.544:FATAL:content\\browser\\gpu\\gpu_data_manager_impl_private.cc:385] GPU process isn't usable. Goodbye.\nChrome transport: Node v24.15.0, libuv 1.51.0, win32; pid=19524, exitCode=null, signalCode=null.\nChrome read pipe: readable=false, ended=true, destroyed=false, receivedBytes=840, messages=4, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=4, writtenBytes=332, bufferedBytes=0."
+}

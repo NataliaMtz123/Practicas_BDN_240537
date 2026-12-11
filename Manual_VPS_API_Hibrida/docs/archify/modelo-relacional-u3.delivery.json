@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "f64c269c-7de9-439d-b54d-c2976ce2f021",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.json",
+  "output": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.html",
+  "specification": {
+    "sha256": "e1b0970a49e2213476475c9d98cc883e856453e640531ef1db54d03c2ae1f36f",
+    "bytes": 18334
+  },
+  "artifact": {
+    "sha256": "2b2a7076c0e3cc782010377db627f7c2d656ee5d296bdb72608e20785287725b",
+    "bytes": 1034676
+  }
+}

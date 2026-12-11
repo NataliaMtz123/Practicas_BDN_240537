@@ -1,0 +1,1210 @@
+{
+  "run": "a0b1e21975",
+  "checks": {
+    "AU-01": [
+      {
+        "actor": "superadmin",
+        "method": "POST",
+        "path": "/auth/login",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-c3a8b97b-1163-4493-b241-232affc8d8c4",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:38.856006+00:00"
+      },
+      {
+        "actor": "admin",
+        "method": "POST",
+        "path": "/auth/login",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-f1b476ea-4a7e-4c10-b210-307dd9108f95",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:39.389259+00:00"
+      },
+      {
+        "actor": "seller1",
+        "method": "POST",
+        "path": "/auth/login",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-c5d7be90-e696-4914-96f8-215349f93a53",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:39.745154+00:00"
+      },
+      {
+        "actor": "seller2",
+        "method": "POST",
+        "path": "/auth/login",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-0f7345ed-6c0b-4f0e-a9b2-cd97eb2e90ad",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:40.797995+00:00"
+      },
+      {
+        "actor": "buyer1",
+        "method": "POST",
+        "path": "/auth/login",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-6001fb58-a1b4-4c90-a556-618c38a8993f",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:41.848021+00:00"
+      },
+      {
+        "actor": "buyer2",
+        "method": "POST",
+        "path": "/auth/login",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-aa289a70-abaf-442d-975d-f769bc45e418",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:42.196051+00:00"
+      },
+      {
+        "actor": "support",
+        "method": "POST",
+        "path": "/auth/login",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-36d7bff4-27a8-46af-ac24-7cd1a7b19e95",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:43.053839+00:00"
+      },
+      {
+        "actor": "common",
+        "method": "POST",
+        "path": "/auth/login",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-230a3a45-f458-4f2b-82a5-858dd22dc435",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:44.112013+00:00"
+      }
+    ],
+    "AU-02": [
+      {
+        "actor": "anonimo",
+        "method": "POST",
+        "path": "/auth/login",
+        "expected_http": 401,
+        "actual_http": 401,
+        "request_id": "req-f836a8f0-7943-46a2-b85a-55caba1d7282",
+        "assertion_passed": true,
+        "error_code": "UNAUTHORIZED",
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:44.473621+00:00"
+      }
+    ],
+    "AU-03": [
+      {
+        "actor": "anonimo",
+        "method": "GET",
+        "path": "/auth/me",
+        "expected_http": 401,
+        "actual_http": 401,
+        "request_id": "req-66403f43-d574-44ca-baf3-f0ed7a110ac3",
+        "assertion_passed": true,
+        "error_code": "UNAUTHORIZED",
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:44.490694+00:00"
+      },
+      {
+        "actor": "anonimo",
+        "method": "GET",
+        "path": "/auth/me",
+        "expected_http": 401,
+        "actual_http": 401,
+        "request_id": "req-0e2b8764-0089-47cd-be12-0ceadfe63ac5",
+        "assertion_passed": true,
+        "error_code": "UNAUTHORIZED",
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:45.194488+00:00"
+      }
+    ],
+    "AU-04": [
+      {
+        "actor": "anonimo",
+        "method": "GET",
+        "path": "/products?limit=1",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-dc0c0a43-a0d1-409a-b55c-bc65be96de32",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:45.223126+00:00"
+      }
+    ],
+    "AU-05": [
+      {
+        "actor": "common",
+        "method": "PATCH",
+        "path": "/users/16414",
+        "expected_http": 403,
+        "actual_http": 403,
+        "request_id": "req-7c8bfb82-f4f2-401f-b0e5-f4ddbb5916bd",
+        "assertion_passed": true,
+        "error_code": "FORBIDDEN",
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:45.242676+00:00"
+      },
+      {
+        "actor": "buyer1",
+        "method": "PATCH",
+        "path": "/users/16411",
+        "expected_http": 403,
+        "actual_http": 403,
+        "request_id": "req-56f50095-96e8-4fa9-b316-a5cd51e1be2a",
+        "assertion_passed": true,
+        "error_code": "FORBIDDEN",
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:45.260564+00:00"
+      }
+    ],
+    "AU-07": [
+      {
+        "actor": "support",
+        "method": "GET",
+        "path": "/logs/sql?limit=1",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-94b06fe2-2cc0-41b3-8655-729bcea6f4bb",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:45.366370+00:00"
+      },
+      {
+        "actor": "support",
+        "method": "PATCH",
+        "path": "/users/16411",
+        "expected_http": 403,
+        "actual_http": 403,
+        "request_id": "req-bbc66337-aab6-4cc6-b236-c7ccd07dfc7f",
+        "assertion_passed": true,
+        "error_code": "FORBIDDEN",
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:46.077335+00:00"
+      }
+    ],
+    "AU-08": [
+      {
+        "actor": "admin",
+        "method": "GET",
+        "path": "/users?limit=1",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-b63e0ee0-44f5-46df-b20a-746f2e34ebce",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:46.675880+00:00"
+      },
+      {
+        "actor": "superadmin",
+        "method": "GET",
+        "path": "/users?limit=1",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-1d6037da-048d-4269-b7f0-39f349e39408",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:47.383039+00:00"
+      }
+    ],
+    "SQL-03": [
+      {
+        "actor": "admin",
+        "method": "GET",
+        "path": "/users?role=buyer&limit=1",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-b054af1b-bc9e-45c3-b56b-8ada33a0c035",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:48.088023+00:00"
+      }
+    ],
+    "SQL-04": [
+      {
+        "actor": "buyer1",
+        "method": "PATCH",
+        "path": "/auth/me",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-9a88ada0-5409-4c66-8eb1-82ea90f6756f",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:48.814143+00:00"
+      },
+      {
+        "actor": "buyer1",
+        "method": "GET",
+        "path": "/auth/me",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-de584d4d-ed68-41e2-ac2b-c36aac79108a",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:49.335428+00:00"
+      },
+      {
+        "actor": "buyer1",
+        "method": "PATCH",
+        "path": "/auth/me",
+        "expected_http": 422,
+        "actual_http": 422,
+        "request_id": "req-2d49c640-df84-41a0-821e-23aed03ca13d",
+        "assertion_passed": true,
+        "error_code": "VALIDATION_ERROR",
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:49.351868+00:00"
+      }
+    ],
+    "SQL-07": [
+      {
+        "actor": "anonimo",
+        "method": "GET",
+        "path": "/products?limit=1",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-9daf798d-c2b1-4a45-a270-b23cc96130cf",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:50.052127+00:00"
+      }
+    ],
+    "SQL-01": [
+      {
+        "actor": "admin",
+        "method": "POST",
+        "path": "/users",
+        "expected_http": 201,
+        "actual_http": 201,
+        "request_id": "req-5ccad3bc-11ec-43a1-a5be-9caa44de768e",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:50.423221+00:00"
+      },
+      {
+        "actor": "admin",
+        "method": "GET",
+        "path": "/users/16423",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-b7c31aec-cb85-4fe0-b15b-17e129686efe",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:51.460896+00:00"
+      }
+    ],
+    "SQL-02": [
+      {
+        "actor": "anonimo",
+        "method": "POST",
+        "path": "/auth/register",
+        "expected_http": 409,
+        "actual_http": 409,
+        "request_id": "req-17c0ce55-9e47-4abb-9a33-9d21df20df3c",
+        "assertion_passed": true,
+        "error_code": "CONFLICT",
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:50.761583+00:00"
+      }
+    ],
+    "SQL-05": [
+      {
+        "actor": "admin",
+        "method": "DELETE",
+        "path": "/users/16423",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-051641dd-ed29-4695-a68e-2807b0dedad4",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.172247+00:00"
+      },
+      {
+        "actor": "admin",
+        "method": "GET",
+        "path": "/users/16423",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-4beeae50-822c-4a5e-a1f3-30e9b41c8ae9",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.187484+00:00"
+      }
+    ],
+    "NS-01": [
+      {
+        "actor": "buyer1",
+        "method": "POST",
+        "path": "/users/16411/nosql-addresses",
+        "expected_http": 201,
+        "actual_http": 201,
+        "request_id": "req-52dd194e-6a5d-4456-a58e-725149b6791b",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.226329+00:00"
+      }
+    ],
+    "NS-02": [
+      {
+        "actor": "buyer1",
+        "method": "GET",
+        "path": "/users/16411/nosql-addresses/f5df8ade-f3de-4296-aedc-835d7922f1cb",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-299b2bbe-f535-48e7-941f-b77a744ea43c",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.243890+00:00"
+      },
+      {
+        "actor": "buyer2",
+        "method": "GET",
+        "path": "/users/16411/nosql-addresses/f5df8ade-f3de-4296-aedc-835d7922f1cb",
+        "expected_http": 403,
+        "actual_http": 403,
+        "request_id": "req-f205d189-d07a-4ea0-b62d-2e0e7b825a6a",
+        "assertion_passed": true,
+        "error_code": "FORBIDDEN",
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.261933+00:00"
+      }
+    ],
+    "NS-03": [
+      {
+        "actor": "buyer1",
+        "method": "PATCH",
+        "path": "/users/16411/nosql-addresses/f5df8ade-f3de-4296-aedc-835d7922f1cb",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-7dc9797e-4ce5-40fb-98b0-8c473a1f0f81",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.295060+00:00"
+      },
+      {
+        "actor": "buyer1",
+        "method": "GET",
+        "path": "/users/16411/nosql-addresses/f5df8ade-f3de-4296-aedc-835d7922f1cb",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-cdf8cac0-5357-4536-9f52-5de42faa6363",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.312394+00:00"
+      }
+    ],
+    "INT-01": [
+      {
+        "actor": "buyer1",
+        "method": "GET",
+        "path": "/users/16411/profile",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-502ab46e-8db0-4a8a-b9fb-677da8206306",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.355042+00:00"
+      }
+    ],
+    "NS-04": [
+      {
+        "actor": "buyer1",
+        "method": "DELETE",
+        "path": "/users/16411/nosql-addresses/f5df8ade-f3de-4296-aedc-835d7922f1cb",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-528f690f-1792-4941-99e1-9fe29bd5512f",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.390089+00:00"
+      },
+      {
+        "actor": "buyer1",
+        "method": "GET",
+        "path": "/users/16411/nosql-addresses/f5df8ade-f3de-4296-aedc-835d7922f1cb",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-f8dcd1af-3597-43db-bacc-9455f17a6276",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.408488+00:00"
+      }
+    ],
+    "INT-04": [
+      {
+        "actor": "admin",
+        "method": "POST",
+        "path": "/users/2147483647/nosql-addresses",
+        "expected_http": 404,
+        "actual_http": 404,
+        "request_id": "req-e66fc604-dd27-482d-af17-d04aa01a1a65",
+        "assertion_passed": true,
+        "error_code": "NOT_FOUND",
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.423753+00:00"
+      }
+    ],
+    "GQL-01": [
+      {
+        "actor": "anonimo",
+        "method": "POST",
+        "path": "/graphql",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "22bd7216-cbde-48b8-97d1-7f61394f9036",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.455837+00:00"
+      }
+    ],
+    "GQL-02": [
+      {
+        "actor": "buyer1",
+        "method": "POST",
+        "path": "/graphql",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "543fe19e-0bf6-41eb-9fc0-7f7c2b5e5e84",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.499396+00:00"
+      },
+      {
+        "actor": "anonimo",
+        "method": "POST",
+        "path": "/graphql",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "9cca2f0b-822d-4d3f-8e34-ddd0cd03d2c6",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [
+          "UNAUTHENTICATED"
+        ],
+        "at": "2026-12-08T05:58:52.516430+00:00"
+      },
+      {
+        "actor": "buyer1",
+        "method": "GET",
+        "path": "/users/16411/nosql-addresses",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-1142893f-349a-462e-80b0-f8a98be56ed7",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.544796+00:00"
+      }
+    ],
+    "SQL-06": [
+      {
+        "actor": "seller1",
+        "method": "POST",
+        "path": "/products",
+        "expected_http": 201,
+        "actual_http": 201,
+        "request_id": "req-8ec6fe13-d37a-43ef-b72c-b0388eaf0ae3",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.605650+00:00"
+      },
+      {
+        "actor": "anonimo",
+        "method": "GET",
+        "path": "/products/25075",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-fb315a62-30e7-4170-b4e5-70c1443c62b3",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.647815+00:00"
+      }
+    ],
+    "SQL-09": [
+      {
+        "actor": "seller1",
+        "method": "POST",
+        "path": "/products",
+        "expected_http": 422,
+        "actual_http": 422,
+        "request_id": "req-bf18176c-0686-4def-ab92-c3b8a144a763",
+        "assertion_passed": true,
+        "error_code": "VALIDATION_ERROR",
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.621558+00:00"
+      }
+    ],
+    "AU-06": [
+      {
+        "actor": "seller2",
+        "method": "PATCH",
+        "path": "/products/25075",
+        "expected_http": 404,
+        "actual_http": 404,
+        "request_id": "req-91e59a74-f492-4c7a-837a-26ecd62718f3",
+        "assertion_passed": true,
+        "error_code": "NOT_FOUND",
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.669699+00:00"
+      }
+    ],
+    "SQL-08": [
+      {
+        "actor": "seller1",
+        "method": "PATCH",
+        "path": "/products/25075",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-066b7979-f337-499b-a6e6-b8e598e7cdd0",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.706639+00:00"
+      },
+      {
+        "actor": "anonimo",
+        "method": "GET",
+        "path": "/products/25075",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-39ee3efb-9f30-420b-9ff2-6a221d75d2ac",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.728667+00:00"
+      }
+    ],
+    "NS-05": [
+      {
+        "actor": "buyer1",
+        "method": "POST",
+        "path": "/products/25075/reviews",
+        "expected_http": 201,
+        "actual_http": 201,
+        "request_id": "req-a84e02fb-7478-4fed-9165-f4ea350f6ee3",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.770201+00:00"
+      }
+    ],
+    "NS-06": [
+      {
+        "actor": "anonimo",
+        "method": "GET",
+        "path": "/products/25075/reviews",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-1803ad19-8de1-481c-b77e-bcd4c3634b41",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.793408+00:00"
+      }
+    ],
+    "INT-02": [
+      {
+        "actor": "anonimo",
+        "method": "GET",
+        "path": "/products/25075/detail",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-5062b080-99cc-4c5a-be01-8ba2c62d7d54",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.817845+00:00"
+      }
+    ],
+    "NS-07": [
+      {
+        "actor": "buyer1",
+        "method": "PATCH",
+        "path": "/products/25075/reviews/112ebbbb-9f1c-4b1d-8b66-2b6cb98272f9",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-72aa526c-ce59-4178-93ac-8ff560fbd1af",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.840342+00:00"
+      },
+      {
+        "actor": "anonimo",
+        "method": "GET",
+        "path": "/products/25075/reviews/112ebbbb-9f1c-4b1d-8b66-2b6cb98272f9",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-a8000260-119e-48b2-ac28-113f7a0f2951",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.854031+00:00"
+      }
+    ],
+    "NS-08": [
+      {
+        "actor": "buyer1",
+        "method": "DELETE",
+        "path": "/products/25075/reviews/112ebbbb-9f1c-4b1d-8b66-2b6cb98272f9",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-de1628b5-352d-4559-b887-76f963599dc3",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.873227+00:00"
+      },
+      {
+        "actor": "anonimo",
+        "method": "GET",
+        "path": "/products/25075/reviews/112ebbbb-9f1c-4b1d-8b66-2b6cb98272f9",
+        "expected_http": 404,
+        "actual_http": 404,
+        "request_id": "req-1196649f-5ef2-4773-862d-ae4190e9633b",
+        "assertion_passed": true,
+        "error_code": "NOT_FOUND",
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.887181+00:00"
+      }
+    ],
+    "INT-03": [
+      {
+        "actor": "buyer1",
+        "method": "POST",
+        "path": "/orders",
+        "expected_http": 201,
+        "actual_http": 201,
+        "request_id": "req-d752e316-f1b6-4861-a50d-c7a91b925149",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:52.999714+00:00"
+      },
+      {
+        "actor": "buyer1",
+        "method": "GET",
+        "path": "/orders/9/detail",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-2ba8fd35-fc36-48fd-8b6c-5d0694c2321e",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:53.044605+00:00"
+      },
+      {
+        "actor": "buyer1",
+        "method": "POST",
+        "path": "/orders",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-67a000f4-2f78-41fc-8aaf-88107faf0380",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:53.064652+00:00"
+      }
+    ],
+    "NS-10": [
+      {
+        "actor": "buyer1",
+        "method": "GET",
+        "path": "/orders/9/tracking",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-86e4db45-8ebd-4d1e-93b2-3106325f9902",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:53.086978+00:00"
+      },
+      {
+        "actor": "buyer2",
+        "method": "GET",
+        "path": "/orders/9/tracking",
+        "expected_http": 403,
+        "actual_http": 403,
+        "request_id": "req-e3813e43-ccaa-46a9-83ca-9715d6b8fef0",
+        "assertion_passed": true,
+        "error_code": "FORBIDDEN",
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:53.106078+00:00"
+      }
+    ],
+    "NS-09": [
+      {
+        "actor": "seller1",
+        "method": "POST",
+        "path": "/orders/9/tracking",
+        "expected_http": 409,
+        "actual_http": 409,
+        "request_id": "req-fcc7a477-c456-42b2-a364-9ab850b6faa1",
+        "assertion_passed": true,
+        "error_code": "CONFLICT",
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:53.131837+00:00"
+      }
+    ],
+    "NS-11": [
+      {
+        "actor": "buyer1",
+        "method": "GET",
+        "path": "/orders/9/tracking",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-075eb97a-a83c-48d2-8a7b-582d23cc6f01",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:53.154446+00:00"
+      },
+      {
+        "actor": "seller1",
+        "method": "PATCH",
+        "path": "/orders/9/tracking/076da063-97e3-40bb-bd35-54454d292680",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-52d35759-2adc-49cc-be29-94f44b84c1f0",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:53.191041+00:00"
+      },
+      {
+        "actor": "buyer1",
+        "method": "GET",
+        "path": "/orders/9/tracking/076da063-97e3-40bb-bd35-54454d292680",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-d53d955d-b34d-4837-ab45-b7af6d809fdc",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:53.210394+00:00"
+      }
+    ],
+    "NS-12": [
+      {
+        "actor": "buyer2",
+        "method": "DELETE",
+        "path": "/orders/9/tracking/076da063-97e3-40bb-bd35-54454d292680",
+        "expected_http": 403,
+        "actual_http": 403,
+        "request_id": "req-73d561a9-c65c-4455-96e7-d927977f7c0a",
+        "assertion_passed": true,
+        "error_code": "FORBIDDEN",
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:53.227575+00:00"
+      }
+    ],
+    "LOG-05": [
+      {
+        "actor": "superadmin",
+        "method": "GET",
+        "path": "/logs/requests/req-d752e316-f1b6-4861-a50d-c7a91b925149",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-b580a78f-4456-4057-a04f-5a695fc07914",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:54.256061+00:00"
+      }
+    ],
+    "SQL-10": [
+      {
+        "actor": "seller1",
+        "method": "DELETE",
+        "path": "/products/25075",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-cabaff37-014a-4817-b70d-6178018073ff",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:54.289822+00:00"
+      }
+    ],
+    "SIM-01": [
+      {
+        "actor": "superadmin",
+        "method": "POST",
+        "path": "/simulation/users",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-3ba9b3d5-05be-49f5-a19d-7320fb0c06cb",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:54.648226+00:00"
+      },
+      {
+        "actor": "superadmin",
+        "method": "POST",
+        "path": "/simulation/products",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-6492d8e4-b978-4a07-81df-622bf9f20cc0",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:54.692988+00:00"
+      }
+    ],
+    "SIM-02": [
+      {
+        "actor": "superadmin",
+        "method": "POST",
+        "path": "/simulation/orders",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-4c33213f-9807-496f-a476-41225ca29ba8",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:54.764124+00:00"
+      }
+    ],
+    "SIM-03": [
+      {
+        "actor": "superadmin",
+        "method": "POST",
+        "path": "/simulation/addresses",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-8c907314-746d-420d-937b-acc74b178593",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:54.817674+00:00"
+      },
+      {
+        "actor": "superadmin",
+        "method": "POST",
+        "path": "/simulation/reviews",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-619f2f37-1919-4f5d-b4e7-30a69ed3f629",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:54.862261+00:00"
+      },
+      {
+        "actor": "superadmin",
+        "method": "POST",
+        "path": "/simulation/tracking",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-e1be0415-144b-4536-a9b5-a9d977c7ba74",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:54.894841+00:00"
+      }
+    ],
+    "SIM-04": [
+      {
+        "actor": "superadmin",
+        "method": "POST",
+        "path": "/simulation/full",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-507841d6-6214-4618-9fb4-748ca78a18f9",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:54.911552+00:00"
+      },
+      {
+        "actor": "superadmin",
+        "method": "POST",
+        "path": "/simulation/full",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-48c1f623-e888-40ed-af7d-6e2b7af09b7c",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:55.350345+00:00"
+      }
+    ],
+    "SIM-05": [
+      {
+        "actor": "buyer1",
+        "method": "POST",
+        "path": "/simulation/users",
+        "expected_http": 403,
+        "actual_http": 403,
+        "request_id": "req-5c99cc07-4e13-459c-8913-9226f2c1e1b4",
+        "assertion_passed": true,
+        "error_code": "FORBIDDEN",
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:55.364126+00:00"
+      },
+      {
+        "actor": "superadmin",
+        "method": "POST",
+        "path": "/simulation/users",
+        "expected_http": 422,
+        "actual_http": 422,
+        "request_id": "req-9fc50c41-9cbb-4454-b8ff-96f021eb4367",
+        "assertion_passed": true,
+        "error_code": "VALIDATION_ERROR",
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:55.378154+00:00"
+      }
+    ],
+    "LOG-01": [
+      {
+        "actor": "superadmin",
+        "method": "GET",
+        "path": "/logs/sql?limit=1",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-3c3a1572-4d18-4383-8377-e091b028beb1",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:55.444224+00:00"
+      }
+    ],
+    "LOG-02": [
+      {
+        "actor": "superadmin",
+        "method": "GET",
+        "path": "/logs/nosql?limit=1&operation=Create",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-9ec80428-948e-4513-bf0e-f9e77bfd0afe",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:55.467149+00:00"
+      }
+    ],
+    "LOG-03": [
+      {
+        "actor": "superadmin",
+        "method": "GET",
+        "path": "/logs/requests/req-52dd194e-6a5d-4456-a58e-725149b6791b",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-6cea5700-4474-46a6-9f5d-fc4887720eda",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:55.484943+00:00"
+      }
+    ],
+    "LOG-04": [
+      {
+        "actor": "support",
+        "method": "GET",
+        "path": "/logs/sql?limit=1&outcome=DENIED",
+        "expected_http": 200,
+        "actual_http": 200,
+        "request_id": "req-a9e271f3-b263-47bb-be9b-60689a2f2818",
+        "assertion_passed": true,
+        "error_code": null,
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:55.503512+00:00"
+      }
+    ],
+    "LOG-06": [
+      {
+        "actor": "buyer1",
+        "method": "GET",
+        "path": "/logs",
+        "expected_http": 403,
+        "actual_http": 403,
+        "request_id": "req-df9f22dc-6690-45c4-ad56-fbaada9bda41",
+        "assertion_passed": true,
+        "error_code": "FORBIDDEN",
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:55.518446+00:00"
+      }
+    ],
+    "VAL-01": [
+      {
+        "actor": "anonimo",
+        "method": "POST",
+        "path": "/auth/login",
+        "expected_http": 400,
+        "actual_http": 400,
+        "request_id": "req-cae07419-bea8-4734-a4cf-ddca7a26a524",
+        "assertion_passed": true,
+        "error_code": "INVALID_JSON",
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:55.532159+00:00"
+      },
+      {
+        "actor": "anonimo",
+        "method": "POST",
+        "path": "/auth/register",
+        "expected_http": 422,
+        "actual_http": 422,
+        "request_id": "req-0824023e-9704-43fb-b212-6c20429f4d2d",
+        "assertion_passed": true,
+        "error_code": "VALIDATION_ERROR",
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:55.545264+00:00"
+      }
+    ],
+    "VAL-02": [
+      {
+        "actor": "anonimo",
+        "method": "GET",
+        "path": "/products/0",
+        "expected_http": 422,
+        "actual_http": 422,
+        "request_id": "req-afda6132-fae5-4fc6-970e-5d0347d37b8c",
+        "assertion_passed": true,
+        "error_code": "VALIDATION_ERROR",
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:55.558332+00:00"
+      },
+      {
+        "actor": "anonimo",
+        "method": "GET",
+        "path": "/products/2147483647",
+        "expected_http": 404,
+        "actual_http": 404,
+        "request_id": "req-54d44fbc-7251-49e6-b4dd-a1fe0f365a42",
+        "assertion_passed": true,
+        "error_code": "NOT_FOUND",
+        "assertion_error": null,
+        "graphql_codes": [],
+        "at": "2026-12-08T05:58:55.571321+00:00"
+      }
+    ]
+  }
+}

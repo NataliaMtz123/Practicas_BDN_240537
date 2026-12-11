@@ -1,0 +1,1041 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "erd",
+  "quality": "standard",
+  "startedAt": "2026-12-08T05:29:14.409Z",
+  "specification": {
+    "path": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.json",
+    "sha256": "30256e6782af0198eead98916befa28fe5b4e663ce63591818495cfc38ea7c53",
+    "bytes": 31302
+  },
+  "artifact": {
+    "path": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.html",
+    "sha256": "ef50a70c8d0865fe62df2b51ebd0968c68fc32657baa2b2f8ce6ffdb98834439",
+    "bytes": 1090977
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\natas\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "erd",
+        "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.json",
+        "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.html",
+        "--quality",
+        "standard",
+        "--repo-root",
+        "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "30256e6782af0198eead98916befa28fe5b4e663ce63591818495cfc38ea7c53",
+          "bytes": 31302
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "standard",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 7,
+          "compositionIssues": [
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "r2",
+                "from": "tb_users",
+                "to": "tb_orders",
+                "label": "realiza",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "otherRelationship": {
+                "id": "r7",
+                "from": "tb_products",
+                "to": "tbd_order_items",
+                "label": "incluye",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "point": [
+                1667,
+                278
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "r7",
+                "from": "tb_products",
+                "to": "tbd_order_items",
+                "label": "incluye",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "otherRelationship": {
+                "id": "r12",
+                "from": "tb_orders",
+                "to": "tb_order_cancellations",
+                "label": "puede cancelar",
+                "collectionIndex": 11,
+                "artifactIndex": 12
+              },
+              "point": [
+                1667,
+                408
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "r7",
+                "from": "tb_products",
+                "to": "tbd_order_items",
+                "label": "incluye",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "otherRelationship": {
+                "id": "r16",
+                "from": "tb_users",
+                "to": "tbd_users_wishlist_products",
+                "label": "desea",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "point": [
+                1667,
+                547
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "r8",
+                "from": "tb_orders",
+                "to": "tbd_order_items",
+                "label": "contiene",
+                "collectionIndex": 7,
+                "artifactIndex": 8
+              },
+              "otherRelationship": {
+                "id": "r16",
+                "from": "tb_users",
+                "to": "tbd_users_wishlist_products",
+                "label": "desea",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "point": [
+                1536,
+                547
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "r10",
+                "from": "tb_orders",
+                "to": "tb_payments",
+                "label": "tiene",
+                "collectionIndex": 9,
+                "artifactIndex": 10
+              },
+              "otherRelationship": {
+                "id": "r15",
+                "from": "tb_users",
+                "to": "tbd_user_payment_methods",
+                "label": "guarda",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "point": [
+                1675,
+                1276
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "r12",
+                "from": "tb_orders",
+                "to": "tb_order_cancellations",
+                "label": "puede cancelar",
+                "collectionIndex": 11,
+                "artifactIndex": 12
+              },
+              "otherRelationship": {
+                "id": "r16",
+                "from": "tb_users",
+                "to": "tbd_users_wishlist_products",
+                "label": "desea",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "point": [
+                1526,
+                547
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/desktop-readability",
+              "nodeId": "tb_users",
+              "owner": {
+                "kind": "node",
+                "id": "tb_users"
+              },
+              "viewportWidth": 1440,
+              "viewportHeight": 900,
+              "availableDiagramWidth": 930,
+              "budgetBasis": "legacy-930",
+              "readerContract": "declared-wide-v1",
+              "requestedTargetPx": 7.5,
+              "requestedTargetMet": false,
+              "budgetLimit": "legacy",
+              "viewBoxWidth": 2129,
+              "scale": 0.43682480037576327,
+              "text": "PK",
+              "detail": "context",
+              "sourceFontPx": 9,
+              "projectedFontPx": 3.9314232033818692,
+              "minimumProjectedFontPx": 6
+            }
+          ]
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 1003,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\natas\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "erd",
+        "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.json",
+        "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.html",
+        "--quality",
+        "standard",
+        "--repo-root",
+        "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "a56c1e78-73ed-4fc8-b5d9-9fe097054af0",
+        "ok": true,
+        "command": "deliver",
+        "type": "erd",
+        "input": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.json",
+        "output": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.html",
+        "specification": {
+          "sha256": "30256e6782af0198eead98916befa28fe5b4e663ce63591818495cfc38ea7c53",
+          "bytes": 31302
+        },
+        "artifact": {
+          "sha256": "ef50a70c8d0865fe62df2b51ebd0968c68fc32657baa2b2f8ce6ffdb98834439",
+          "bytes": 1090977
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "standard",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 7,
+          "compositionIssues": [
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "r2",
+                "from": "tb_users",
+                "to": "tb_orders",
+                "label": "realiza",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "otherRelationship": {
+                "id": "r7",
+                "from": "tb_products",
+                "to": "tbd_order_items",
+                "label": "incluye",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "point": [
+                1667,
+                278
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "r7",
+                "from": "tb_products",
+                "to": "tbd_order_items",
+                "label": "incluye",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "otherRelationship": {
+                "id": "r12",
+                "from": "tb_orders",
+                "to": "tb_order_cancellations",
+                "label": "puede cancelar",
+                "collectionIndex": 11,
+                "artifactIndex": 12
+              },
+              "point": [
+                1667,
+                408
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "r7",
+                "from": "tb_products",
+                "to": "tbd_order_items",
+                "label": "incluye",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "otherRelationship": {
+                "id": "r16",
+                "from": "tb_users",
+                "to": "tbd_users_wishlist_products",
+                "label": "desea",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "point": [
+                1667,
+                547
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "r8",
+                "from": "tb_orders",
+                "to": "tbd_order_items",
+                "label": "contiene",
+                "collectionIndex": 7,
+                "artifactIndex": 8
+              },
+              "otherRelationship": {
+                "id": "r16",
+                "from": "tb_users",
+                "to": "tbd_users_wishlist_products",
+                "label": "desea",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "point": [
+                1536,
+                547
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "r10",
+                "from": "tb_orders",
+                "to": "tb_payments",
+                "label": "tiene",
+                "collectionIndex": 9,
+                "artifactIndex": 10
+              },
+              "otherRelationship": {
+                "id": "r15",
+                "from": "tb_users",
+                "to": "tbd_user_payment_methods",
+                "label": "guarda",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "point": [
+                1675,
+                1276
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "r12",
+                "from": "tb_orders",
+                "to": "tb_order_cancellations",
+                "label": "puede cancelar",
+                "collectionIndex": 11,
+                "artifactIndex": 12
+              },
+              "otherRelationship": {
+                "id": "r16",
+                "from": "tb_users",
+                "to": "tbd_users_wishlist_products",
+                "label": "desea",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "point": [
+                1526,
+                547
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/desktop-readability",
+              "nodeId": "tb_users",
+              "owner": {
+                "kind": "node",
+                "id": "tb_users"
+              },
+              "viewportWidth": 1440,
+              "viewportHeight": 900,
+              "availableDiagramWidth": 930,
+              "budgetBasis": "legacy-930",
+              "readerContract": "declared-wide-v1",
+              "requestedTargetPx": 7.5,
+              "requestedTargetMet": false,
+              "budgetLimit": "legacy",
+              "viewBoxWidth": 2129,
+              "scale": 0.43682480037576327,
+              "text": "PK",
+              "detail": "context",
+              "sourceFontPx": 9,
+              "projectedFontPx": 3.9314232033818692,
+              "minimumProjectedFontPx": 6
+            }
+          ]
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 368,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\natas\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.html",
+        "artifact": {
+          "sha256": "ef50a70c8d0865fe62df2b51ebd0968c68fc32657baa2b2f8ce6ffdb98834439",
+          "bytes": 1090977
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": [
+              "[composition/proper-crossing] standard relationship id \"r2\" (\"tb_users\" -> \"tb_orders\") crosses relationship id \"r7\" (\"tb_products\" -> \"tbd_order_items\") at [1667, 278]",
+              "[composition/proper-crossing] standard relationship id \"r7\" (\"tb_products\" -> \"tbd_order_items\") crosses relationship id \"r12\" (\"tb_orders\" -> \"tb_order_cancellations\") at [1667, 408]",
+              "[composition/proper-crossing] standard relationship id \"r7\" (\"tb_products\" -> \"tbd_order_items\") crosses relationship id \"r16\" (\"tb_users\" -> \"tbd_users_wishlist_products\") at [1667, 547]",
+              "[composition/proper-crossing] standard relationship id \"r8\" (\"tb_orders\" -> \"tbd_order_items\") crosses relationship id \"r16\" (\"tb_users\" -> \"tbd_users_wishlist_products\") at [1536, 547]",
+              "[composition/proper-crossing] standard relationship id \"r10\" (\"tb_orders\" -> \"tb_payments\") crosses relationship id \"r15\" (\"tb_users\" -> \"tbd_user_payment_methods\") at [1675, 1276]",
+              "[composition/proper-crossing] standard relationship id \"r12\" (\"tb_orders\" -> \"tb_order_cancellations\") crosses relationship id \"r16\" (\"tb_users\" -> \"tbd_users_wishlist_products\") at [1526, 547]"
+            ]
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "standard",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 7
+          },
+          "metrics": {
+            "properCrossings": 6,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 4,
+            "desktopReadabilityIssues": 1,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 3.9314232033818692,
+            "maxBends": 7,
+            "routesOverSuggestedBends": 11,
+            "maxStretch": 2.462,
+            "routesOverSuggestedStretch": 2,
+            "minSegmentPx": 16,
+            "minInteriorSegmentPx": 81,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": [
+              {
+                "relationship": {
+                  "id": "r4",
+                  "from": "tb_users",
+                  "to": "tb_user_addresses",
+                  "label": "registra",
+                  "collectionIndex": 3,
+                  "artifactIndex": 4
+                },
+                "bends": 4,
+                "stretch": 1
+              },
+              {
+                "relationship": {
+                  "id": "r7",
+                  "from": "tb_products",
+                  "to": "tbd_order_items",
+                  "label": "incluye",
+                  "collectionIndex": 6,
+                  "artifactIndex": 7
+                },
+                "bends": 4,
+                "stretch": 1.218
+              },
+              {
+                "relationship": {
+                  "id": "r8",
+                  "from": "tb_orders",
+                  "to": "tbd_order_items",
+                  "label": "contiene",
+                  "collectionIndex": 7,
+                  "artifactIndex": 8
+                },
+                "bends": 4,
+                "stretch": 1
+              },
+              {
+                "relationship": {
+                  "id": "r9",
+                  "from": "tb_orders",
+                  "to": "tb_shipments",
+                  "label": "genera",
+                  "collectionIndex": 8,
+                  "artifactIndex": 9
+                },
+                "bends": 4,
+                "stretch": 2.462,
+                "directCorridorBlockers": [
+                  {
+                    "id": "tbd_users_wishlist_products",
+                    "label": "tbd_users_wishlist_products",
+                    "box": [
+                      1716.5,
+                      560,
+                      360,
+                      136
+                    ]
+                  }
+                ]
+              },
+              {
+                "relationship": {
+                  "id": "r10",
+                  "from": "tb_orders",
+                  "to": "tb_payments",
+                  "label": "tiene",
+                  "collectionIndex": 9,
+                  "artifactIndex": 10
+                },
+                "bends": 7,
+                "stretch": 1.183
+              },
+              {
+                "relationship": {
+                  "id": "r11",
+                  "from": "tb_payments",
+                  "to": "tb_payment_transaction",
+                  "label": "procesa",
+                  "collectionIndex": 10,
+                  "artifactIndex": 11
+                },
+                "bends": 4,
+                "stretch": 1.374,
+                "directCorridorBlockers": [
+                  {
+                    "id": "tb_refunds",
+                    "label": "tb_refunds",
+                    "box": [
+                      611,
+                      1300,
+                      411,
+                      216
+                    ]
+                  }
+                ]
+              },
+              {
+                "relationship": {
+                  "id": "r12",
+                  "from": "tb_orders",
+                  "to": "tb_order_cancellations",
+                  "label": "puede cancelar",
+                  "collectionIndex": 11,
+                  "artifactIndex": 12
+                },
+                "bends": 4,
+                "stretch": 1
+              },
+              {
+                "relationship": {
+                  "id": "r15",
+                  "from": "tb_users",
+                  "to": "tbd_user_payment_methods",
+                  "label": "guarda",
+                  "collectionIndex": 14,
+                  "artifactIndex": 15
+                },
+                "bends": 3,
+                "stretch": 1.016
+              },
+              {
+                "relationship": {
+                  "id": "r16",
+                  "from": "tb_users",
+                  "to": "tbd_users_wishlist_products",
+                  "label": "desea",
+                  "collectionIndex": 15,
+                  "artifactIndex": 16
+                },
+                "bends": 4,
+                "stretch": 1
+              },
+              {
+                "relationship": {
+                  "id": "r18",
+                  "from": "tb_users",
+                  "to": "tb_u3_hybrid_operations",
+                  "label": "dispara",
+                  "collectionIndex": 17,
+                  "artifactIndex": 18
+                },
+                "bends": 3,
+                "stretch": 1.018
+              },
+              {
+                "relationship": {
+                  "id": "r19",
+                  "from": "tb_users",
+                  "to": "tb_u3_simulation_jobs",
+                  "label": "ejecuta",
+                  "collectionIndex": 18,
+                  "artifactIndex": 19
+                },
+                "bends": 3,
+                "stretch": 1.015
+              }
+            ]
+          },
+          "leadingSpace": {
+            "measured": false,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "legacy-930",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "limit": "legacy",
+            "requestedTargetPx": 7.5,
+            "requestedTargetMet": false,
+            "hardFloorPx": 6,
+            "hardFloorMet": false,
+            "minimumOwner": {
+              "kind": "node",
+              "id": "tb_users"
+            },
+            "minimumSourceTextPx": 9,
+            "minimumProjectedTextPx": 3.9314232033818692,
+            "semanticTextCount": 505
+          },
+          "issues": [
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "r2",
+                "from": "tb_users",
+                "to": "tb_orders",
+                "label": "realiza",
+                "collectionIndex": 1,
+                "artifactIndex": 2
+              },
+              "otherRelationship": {
+                "id": "r7",
+                "from": "tb_products",
+                "to": "tbd_order_items",
+                "label": "incluye",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "point": [
+                1667,
+                278
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "r7",
+                "from": "tb_products",
+                "to": "tbd_order_items",
+                "label": "incluye",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "otherRelationship": {
+                "id": "r12",
+                "from": "tb_orders",
+                "to": "tb_order_cancellations",
+                "label": "puede cancelar",
+                "collectionIndex": 11,
+                "artifactIndex": 12
+              },
+              "point": [
+                1667,
+                408
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "r7",
+                "from": "tb_products",
+                "to": "tbd_order_items",
+                "label": "incluye",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "otherRelationship": {
+                "id": "r16",
+                "from": "tb_users",
+                "to": "tbd_users_wishlist_products",
+                "label": "desea",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "point": [
+                1667,
+                547
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "r8",
+                "from": "tb_orders",
+                "to": "tbd_order_items",
+                "label": "contiene",
+                "collectionIndex": 7,
+                "artifactIndex": 8
+              },
+              "otherRelationship": {
+                "id": "r16",
+                "from": "tb_users",
+                "to": "tbd_users_wishlist_products",
+                "label": "desea",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "point": [
+                1536,
+                547
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "r10",
+                "from": "tb_orders",
+                "to": "tb_payments",
+                "label": "tiene",
+                "collectionIndex": 9,
+                "artifactIndex": 10
+              },
+              "otherRelationship": {
+                "id": "r15",
+                "from": "tb_users",
+                "to": "tbd_user_payment_methods",
+                "label": "guarda",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "point": [
+                1675,
+                1276
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "r12",
+                "from": "tb_orders",
+                "to": "tb_order_cancellations",
+                "label": "puede cancelar",
+                "collectionIndex": 11,
+                "artifactIndex": 12
+              },
+              "otherRelationship": {
+                "id": "r16",
+                "from": "tb_users",
+                "to": "tbd_users_wishlist_products",
+                "label": "desea",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "point": [
+                1526,
+                547
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/desktop-readability",
+              "nodeId": "tb_users",
+              "owner": {
+                "kind": "node",
+                "id": "tb_users"
+              },
+              "viewportWidth": 1440,
+              "viewportHeight": 900,
+              "availableDiagramWidth": 930,
+              "budgetBasis": "legacy-930",
+              "readerContract": "declared-wide-v1",
+              "requestedTargetPx": 7.5,
+              "requestedTargetMet": false,
+              "budgetLimit": "legacy",
+              "viewBoxWidth": 2129,
+              "scale": 0.43682480037576327,
+              "text": "PK",
+              "detail": "context",
+              "sourceFontPx": 9,
+              "projectedFontPx": 3.9314232033818692,
+              "minimumProjectedFontPx": 6
+            }
+          ]
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "a56c1e78-73ed-4fc8-b5d9-9fe097054af0"
+      }
+    },
+    "browser-check": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": 2588,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\natas\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "browser-check",
+        "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "fail",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "a56c1e78-73ed-4fc8-b5d9-9fe097054af0",
+        "artifact": {
+          "path": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.html",
+          "sha256": "ef50a70c8d0865fe62df2b51ebd0968c68fc32657baa2b2f8ce6ffdb98834439",
+          "bytes": 1090977
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "available",
+          "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/browser-check-runtime",
+            "severity": "error",
+            "message": "browser-check could not complete its Chrome inspection.",
+            "subject": {
+              "artifact": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.html"
+            },
+            "evidence": {
+              "reason": "Chrome DevTools read pipe failed: stream ended\nChrome process: still running.\nChrome stderr:\n[19524:43744:1207/232917.829:ERROR:components\\os_crypt\\async\\browser\\os_crypt_win.cc:63] Failed to encrypt: El sistema no puede encontrar el archivo especificado. (0x2)\r\n[19524:49624:1207/232917.893:ERROR:chrome\\installer\\util\\google_update_settings_win.cc:270] Failed opening key Software\\Google\\Update\\ClientStateMedium\\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5\r\n[19524:48212:1207/232918.210:ERROR:components\\password_manager\\core\\browser\\password_store\\login_database_async_helper.cc:100] Encryption is not available.\r\n[19524:2648:1207/232918.214:ERROR:components\\password_manager\\core\\browser\\password_store\\login_database_async_helper.cc:100] Encryption is not available.\r\n[19524:43744:1207/232918.403:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:39972:1207/232918.405:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\natas\\AppData\\Local\\Temp\\archify-visual-check-profile-TcFQe8\\GPUPersistentCache\\DawnGraphiteCache\\OMXJKWSVDDS6L3YMYJJRNHVYDBSO7SEM\", error: 0: El proceso no tiene acceso al archivo porque está siendo utilizado por otro proceso. (0x20)\r\n[19524:43744:1207/232918.464:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:43744:1207/232918.485:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:39972:1207/232918.485:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\natas\\AppData\\Local\\Temp\\archify-visual-check-profile-TcFQe8\\GPUPersistentCache\\DawnGraphiteCache\\OMXJKWSVDDS6L3YMYJJRNHVYDBSO7SEM\", error: 0: El proceso no tiene acceso al archivo porque está siendo utilizado por otro proceso. (0x20)\r\n[19524:43744:1207/232918.509:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:46216:1207/232918.510:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\natas\\AppData\\Local\\Temp\\archify-visual-check-profile-TcFQe8\\GPUPersistentCache\\DawnGraphiteCache\\OMXJKWSVDDS6L3YMYJJRNHVYDBSO7SEM\", error: 0: El proceso no tiene acceso al archivo porque está siendo utilizado por otro proceso. (0x20)\r\n[19524:43744:1207/232918.526:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:43744:1207/232918.544:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:43744:1207/232918.544:FATAL:content\\browser\\gpu\\gpu_data_manager_impl_private.cc:385] GPU process isn't usable. Goodbye.\nChrome transport: Node v24.15.0, libuv 1.51.0, win32; pid=19524, exitCode=null, signalCode=null.\nChrome read pipe: readable=false, ended=true, destroyed=false, receivedBytes=840, messages=4, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=4, writtenBytes=332, bufferedBytes=0."
+            },
+            "supportedFixes": [
+              "resolve the reported Chrome inspection error, then rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "fail",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "fail",
+          "viewports": []
+        },
+        "readability": {
+          "status": "fail",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "fail",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "modelo-relacional-u3.browser-check.json",
+          "files": []
+        },
+        "error": "Chrome DevTools read pipe failed: stream ended\nChrome process: still running.\nChrome stderr:\n[19524:43744:1207/232917.829:ERROR:components\\os_crypt\\async\\browser\\os_crypt_win.cc:63] Failed to encrypt: El sistema no puede encontrar el archivo especificado. (0x2)\r\n[19524:49624:1207/232917.893:ERROR:chrome\\installer\\util\\google_update_settings_win.cc:270] Failed opening key Software\\Google\\Update\\ClientStateMedium\\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5\r\n[19524:48212:1207/232918.210:ERROR:components\\password_manager\\core\\browser\\password_store\\login_database_async_helper.cc:100] Encryption is not available.\r\n[19524:2648:1207/232918.214:ERROR:components\\password_manager\\core\\browser\\password_store\\login_database_async_helper.cc:100] Encryption is not available.\r\n[19524:43744:1207/232918.403:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:39972:1207/232918.405:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\natas\\AppData\\Local\\Temp\\archify-visual-check-profile-TcFQe8\\GPUPersistentCache\\DawnGraphiteCache\\OMXJKWSVDDS6L3YMYJJRNHVYDBSO7SEM\", error: 0: El proceso no tiene acceso al archivo porque está siendo utilizado por otro proceso. (0x20)\r\n[19524:43744:1207/232918.464:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:43744:1207/232918.485:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:39972:1207/232918.485:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\natas\\AppData\\Local\\Temp\\archify-visual-check-profile-TcFQe8\\GPUPersistentCache\\DawnGraphiteCache\\OMXJKWSVDDS6L3YMYJJRNHVYDBSO7SEM\", error: 0: El proceso no tiene acceso al archivo porque está siendo utilizado por otro proceso. (0x20)\r\n[19524:43744:1207/232918.509:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:46216:1207/232918.510:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\natas\\AppData\\Local\\Temp\\archify-visual-check-profile-TcFQe8\\GPUPersistentCache\\DawnGraphiteCache\\OMXJKWSVDDS6L3YMYJJRNHVYDBSO7SEM\", error: 0: El proceso no tiene acceso al archivo porque está siendo utilizado por otro proceso. (0x20)\r\n[19524:43744:1207/232918.526:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:43744:1207/232918.544:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:43744:1207/232918.544:FATAL:content\\browser\\gpu\\gpu_data_manager_impl_private.cc:385] GPU process isn't usable. Goodbye.\nChrome transport: Node v24.15.0, libuv 1.51.0, win32; pid=19524, exitCode=null, signalCode=null.\nChrome read pipe: readable=false, ended=true, destroyed=false, receivedBytes=840, messages=4, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=4, writtenBytes=332, bufferedBytes=0."
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/browser-check-runtime",
+      "severity": "error",
+      "message": "browser-check could not complete its Chrome inspection.",
+      "subject": {
+        "artifact": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.html"
+      },
+      "evidence": {
+        "reason": "Chrome DevTools read pipe failed: stream ended\nChrome process: still running.\nChrome stderr:\n[19524:43744:1207/232917.829:ERROR:components\\os_crypt\\async\\browser\\os_crypt_win.cc:63] Failed to encrypt: El sistema no puede encontrar el archivo especificado. (0x2)\r\n[19524:49624:1207/232917.893:ERROR:chrome\\installer\\util\\google_update_settings_win.cc:270] Failed opening key Software\\Google\\Update\\ClientStateMedium\\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5\r\n[19524:48212:1207/232918.210:ERROR:components\\password_manager\\core\\browser\\password_store\\login_database_async_helper.cc:100] Encryption is not available.\r\n[19524:2648:1207/232918.214:ERROR:components\\password_manager\\core\\browser\\password_store\\login_database_async_helper.cc:100] Encryption is not available.\r\n[19524:43744:1207/232918.403:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:39972:1207/232918.405:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\natas\\AppData\\Local\\Temp\\archify-visual-check-profile-TcFQe8\\GPUPersistentCache\\DawnGraphiteCache\\OMXJKWSVDDS6L3YMYJJRNHVYDBSO7SEM\", error: 0: El proceso no tiene acceso al archivo porque está siendo utilizado por otro proceso. (0x20)\r\n[19524:43744:1207/232918.464:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:43744:1207/232918.485:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:39972:1207/232918.485:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\natas\\AppData\\Local\\Temp\\archify-visual-check-profile-TcFQe8\\GPUPersistentCache\\DawnGraphiteCache\\OMXJKWSVDDS6L3YMYJJRNHVYDBSO7SEM\", error: 0: El proceso no tiene acceso al archivo porque está siendo utilizado por otro proceso. (0x20)\r\n[19524:43744:1207/232918.509:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:46216:1207/232918.510:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\natas\\AppData\\Local\\Temp\\archify-visual-check-profile-TcFQe8\\GPUPersistentCache\\DawnGraphiteCache\\OMXJKWSVDDS6L3YMYJJRNHVYDBSO7SEM\", error: 0: El proceso no tiene acceso al archivo porque está siendo utilizado por otro proceso. (0x20)\r\n[19524:43744:1207/232918.526:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:43744:1207/232918.544:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1073741790\r\n[19524:43744:1207/232918.544:FATAL:content\\browser\\gpu\\gpu_data_manager_impl_private.cc:385] GPU process isn't usable. Goodbye.\nChrome transport: Node v24.15.0, libuv 1.51.0, win32; pid=19524, exitCode=null, signalCode=null.\nChrome read pipe: readable=false, ended=true, destroyed=false, receivedBytes=840, messages=4, bufferedBytes=0.\nChrome write pipe: writable=true, ended=false, destroyed=false, completedWrites=4, writtenBytes=332, bufferedBytes=0."
+      },
+      "supportedFixes": [
+        "resolve the reported Chrome inspection error, then rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.finalize.json",
+    "summaryReceipt": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-12-08T05:29:19.281Z",
+  "durationMs": 4871,
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "cache-unavailable"
+  }
+}

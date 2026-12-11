@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "erd",
+  "quality": "standard",
+  "specification": {
+    "path": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.json",
+    "sha256": "a8c3bb561ca811350b4da13505a65989950e1cecaaf1fa92abc42f176473166d",
+    "bytes": 23258
+  },
+  "artifact": {
+    "path": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.html",
+    "sha256": "ef50a70c8d0865fe62df2b51ebd0968c68fc32657baa2b2f8ce6ffdb98834439",
+    "bytes": 1090977
+  },
+  "gates": {
+    "validate": "fail",
+    "deliver": "not-run",
+    "check": "not-run",
+    "browser-check": "not-run"
+  },
+  "failedStage": "validate",
+  "diagnostics": [
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/1/attributes/1 (id/label: \"tb_people\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/1/attributes/1",
+        "identity": "tb_people"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/1/attributes/1 (id/label: \"tb_people\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/1/attributes/1",
+        "identity": "tb_people"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      }
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/2/attributes/3 (id/label: \"tbc_categories\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/2/attributes/3",
+        "identity": "tbc_categories"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/6/attributes/1 (id/label: \"tb_user_addresses\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/6/attributes/1",
+        "identity": "tb_user_addresses"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/7/attributes/2 (id/label: \"tb_orders\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/7/attributes/2",
+        "identity": "tb_orders"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/8/attributes/1 (id/label: \"tb_carts\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/8/attributes/1",
+        "identity": "tb_carts"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/9/attributes/0 (id/label: \"tbd_products_categories\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/9/attributes/0",
+        "identity": "tbd_products_categories"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/9/attributes/1 (id/label: \"tbd_products_categories\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/9/attributes/1",
+        "identity": "tbd_products_categories"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 78,
+    "shown": 8,
+    "truncated": true,
+    "omittedByCode": {
+      "schema/required": 32,
+      "schema/if": 38
+    }
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\review-3\\modelo-relacional-u3.finalize.json",
+    "summaryReceipt": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\review-3\\modelo-relacional-u3.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 1023,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "nextAction": {
+    "action": "edit-in-place",
+    "candidate": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.json",
+    "constraint": "Preserve unaffected semantics and geometry; apply each diagnostic's supportedFixes, or the fix its message names, and do not replace the whole candidate.",
+    "then": "finalize-once"
+  }
+}

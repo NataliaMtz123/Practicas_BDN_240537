@@ -1,0 +1,2590 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "erd",
+  "quality": "standard",
+  "startedAt": "2026-12-08T05:56:01.154Z",
+  "specification": {
+    "path": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.json",
+    "sha256": "a8c3bb561ca811350b4da13505a65989950e1cecaaf1fa92abc42f176473166d",
+    "bytes": 23258
+  },
+  "artifact": {
+    "path": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.html",
+    "sha256": "ef50a70c8d0865fe62df2b51ebd0968c68fc32657baa2b2f8ce6ffdb98834439",
+    "bytes": 1090977
+  },
+  "stages": {
+    "validate": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": null,
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Users\\natas\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "erd",
+        "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.json",
+        "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.html",
+        "--quality",
+        "standard",
+        "--repo-root",
+        "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "deliver",
+        "receiptId": "c5c7ef52-b803-46ca-9d9d-0036b0b83a40",
+        "stage": "render",
+        "type": "erd",
+        "input": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.json",
+        "output": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\modelo-relacional-u3.html",
+        "error": "erd schema validation failed:\n  /entities/1/attributes/1 (id/label: \"tb_people\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/1/attributes/1 (id/label: \"tb_people\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/2/attributes/3 (id/label: \"tbc_categories\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/2/attributes/3 (id/label: \"tbc_categories\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/6/attributes/1 (id/label: \"tb_user_addresses\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/6/attributes/1 (id/label: \"tb_user_addresses\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/7/attributes/2 (id/label: \"tb_orders\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/7/attributes/2 (id/label: \"tb_orders\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/8/attributes/1 (id/label: \"tb_carts\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/8/attributes/1 (id/label: \"tb_carts\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/9/attributes/0 (id/label: \"tbd_products_categories\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/9/attributes/0 (id/label: \"tbd_products_categories\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/9/attributes/1 (id/label: \"tbd_products_categories\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/9/attributes/1 (id/label: \"tbd_products_categories\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/10/attributes/0 (id/label: \"tbd_products_users_providers\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/10/attributes/0 (id/label: \"tbd_products_users_providers\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/10/attributes/1 (id/label: \"tbd_products_users_providers\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/10/attributes/1 (id/label: \"tbd_products_users_providers\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/11/attributes/0 (id/label: \"tbd_users_wishlist_products\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/11/attributes/0 (id/label: \"tbd_users_wishlist_products\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/11/attributes/1 (id/label: \"tbd_users_wishlist_products\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/11/attributes/1 (id/label: \"tbd_users_wishlist_products\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/12/attributes/0 (id/label: \"tbd_cart_items\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/12/attributes/0 (id/label: \"tbd_cart_items\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/12/attributes/1 (id/label: \"tbd_cart_items\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/12/attributes/1 (id/label: \"tbd_cart_items\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/12/attributes/2 (id/label: \"tbd_cart_items\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/12/attributes/2 (id/label: \"tbd_cart_items\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/13/attributes/1 (id/label: \"tbd_order_items\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/13/attributes/1 (id/label: \"tbd_order_items\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/13/attributes/2 (id/label: \"tbd_order_items\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/13/attributes/2 (id/label: \"tbd_order_items\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/13/attributes/3 (id/label: \"tbd_order_items\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/13/attributes/3 (id/label: \"tbd_order_items\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/14/attributes/1 (id/label: \"tbd_address_components\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/14/attributes/1 (id/label: \"tbd_address_components\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/14/attributes/3 (id/label: \"tbd_address_components\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/14/attributes/3 (id/label: \"tbd_address_components\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/15/attributes/1 (id/label: \"tb_shipments\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/15/attributes/1 (id/label: \"tb_shipments\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/15/attributes/2 (id/label: \"tb_shipments\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/15/attributes/2 (id/label: \"tb_shipments\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/16/attributes/1 (id/label: \"tb_order_cancellations\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/16/attributes/1 (id/label: \"tb_order_cancellations\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/16/attributes/3 (id/label: \"tb_order_cancellations\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/16/attributes/3 (id/label: \"tb_order_cancellations\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/17/attributes/1 (id/label: \"tbd_cancellation_items\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/17/attributes/1 (id/label: \"tbd_cancellation_items\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/17/attributes/2 (id/label: \"tbd_cancellation_items\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/17/attributes/2 (id/label: \"tbd_cancellation_items\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/18/attributes/1 (id/label: \"tb_returns\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/18/attributes/1 (id/label: \"tb_returns\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/18/attributes/2 (id/label: \"tb_returns\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/18/attributes/2 (id/label: \"tb_returns\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/19/attributes/1 (id/label: \"tbd_return_items\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/19/attributes/1 (id/label: \"tbd_return_items\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/19/attributes/2 (id/label: \"tbd_return_items\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/19/attributes/2 (id/label: \"tbd_return_items\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/20/attributes/1 (id/label: \"tb_payments\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/20/attributes/1 (id/label: \"tb_payments\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/20/attributes/2 (id/label: \"tb_payments\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/20/attributes/2 (id/label: \"tb_payments\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/21/attributes/1 (id/label: \"tb_refunds\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/21/attributes/1 (id/label: \"tb_refunds\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/21/attributes/2 (id/label: \"tb_refunds\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/21/attributes/2 (id/label: \"tb_refunds\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/21/attributes/3 (id/label: \"tb_refunds\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/21/attributes/3 (id/label: \"tb_refunds\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/21/attributes/4 (id/label: \"tb_refunds\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/21/attributes/4 (id/label: \"tb_refunds\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/22/attributes/1 (id/label: \"tb_payment_transaction\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/22/attributes/1 (id/label: \"tb_payment_transaction\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/22/attributes/2 (id/label: \"tb_payment_transaction\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/22/attributes/2 (id/label: \"tb_payment_transaction\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/23/attributes/1 (id/label: \"tbd_user_payment_methods\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/23/attributes/1 (id/label: \"tbd_user_payment_methods\") must match \"then\" schema {\"failingKeyword\":\"then\"}\n  /entities/23/attributes/2 (id/label: \"tbd_user_payment_methods\") must have required property 'references' {\"missingProperty\":\"references\"}\n  /entities/23/attributes/2 (id/label: \"tbd_user_payment_methods\") must match \"then\" schema {\"failingKeyword\":\"then\"}",
+        "diagnostics": [
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/1/attributes/1 (id/label: \"tb_people\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/1/attributes/1",
+              "identity": "tb_people"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/1/attributes/1 (id/label: \"tb_people\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/1/attributes/1",
+              "identity": "tb_people"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/2/attributes/3 (id/label: \"tbc_categories\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/2/attributes/3",
+              "identity": "tbc_categories"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/2/attributes/3 (id/label: \"tbc_categories\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/2/attributes/3",
+              "identity": "tbc_categories"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/6/attributes/1 (id/label: \"tb_user_addresses\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/6/attributes/1",
+              "identity": "tb_user_addresses"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/6/attributes/1 (id/label: \"tb_user_addresses\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/6/attributes/1",
+              "identity": "tb_user_addresses"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/7/attributes/2 (id/label: \"tb_orders\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/7/attributes/2",
+              "identity": "tb_orders"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/7/attributes/2 (id/label: \"tb_orders\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/7/attributes/2",
+              "identity": "tb_orders"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/8/attributes/1 (id/label: \"tb_carts\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/8/attributes/1",
+              "identity": "tb_carts"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/8/attributes/1 (id/label: \"tb_carts\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/8/attributes/1",
+              "identity": "tb_carts"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/9/attributes/0 (id/label: \"tbd_products_categories\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/9/attributes/0",
+              "identity": "tbd_products_categories"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/9/attributes/0 (id/label: \"tbd_products_categories\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/9/attributes/0",
+              "identity": "tbd_products_categories"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/9/attributes/1 (id/label: \"tbd_products_categories\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/9/attributes/1",
+              "identity": "tbd_products_categories"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/9/attributes/1 (id/label: \"tbd_products_categories\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/9/attributes/1",
+              "identity": "tbd_products_categories"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/10/attributes/0 (id/label: \"tbd_products_users_providers\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/10/attributes/0",
+              "identity": "tbd_products_users_providers"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/10/attributes/0 (id/label: \"tbd_products_users_providers\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/10/attributes/0",
+              "identity": "tbd_products_users_providers"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/10/attributes/1 (id/label: \"tbd_products_users_providers\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/10/attributes/1",
+              "identity": "tbd_products_users_providers"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/10/attributes/1 (id/label: \"tbd_products_users_providers\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/10/attributes/1",
+              "identity": "tbd_products_users_providers"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/11/attributes/0 (id/label: \"tbd_users_wishlist_products\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/11/attributes/0",
+              "identity": "tbd_users_wishlist_products"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/11/attributes/0 (id/label: \"tbd_users_wishlist_products\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/11/attributes/0",
+              "identity": "tbd_users_wishlist_products"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/11/attributes/1 (id/label: \"tbd_users_wishlist_products\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/11/attributes/1",
+              "identity": "tbd_users_wishlist_products"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/11/attributes/1 (id/label: \"tbd_users_wishlist_products\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/11/attributes/1",
+              "identity": "tbd_users_wishlist_products"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/12/attributes/0 (id/label: \"tbd_cart_items\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/12/attributes/0",
+              "identity": "tbd_cart_items"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/12/attributes/0 (id/label: \"tbd_cart_items\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/12/attributes/0",
+              "identity": "tbd_cart_items"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/12/attributes/1 (id/label: \"tbd_cart_items\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/12/attributes/1",
+              "identity": "tbd_cart_items"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/12/attributes/1 (id/label: \"tbd_cart_items\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/12/attributes/1",
+              "identity": "tbd_cart_items"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/12/attributes/2 (id/label: \"tbd_cart_items\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/12/attributes/2",
+              "identity": "tbd_cart_items"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/12/attributes/2 (id/label: \"tbd_cart_items\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/12/attributes/2",
+              "identity": "tbd_cart_items"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/13/attributes/1 (id/label: \"tbd_order_items\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/13/attributes/1",
+              "identity": "tbd_order_items"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/13/attributes/1 (id/label: \"tbd_order_items\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/13/attributes/1",
+              "identity": "tbd_order_items"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/13/attributes/2 (id/label: \"tbd_order_items\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/13/attributes/2",
+              "identity": "tbd_order_items"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/13/attributes/2 (id/label: \"tbd_order_items\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/13/attributes/2",
+              "identity": "tbd_order_items"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/13/attributes/3 (id/label: \"tbd_order_items\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/13/attributes/3",
+              "identity": "tbd_order_items"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/13/attributes/3 (id/label: \"tbd_order_items\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/13/attributes/3",
+              "identity": "tbd_order_items"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/14/attributes/1 (id/label: \"tbd_address_components\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/14/attributes/1",
+              "identity": "tbd_address_components"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/14/attributes/1 (id/label: \"tbd_address_components\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/14/attributes/1",
+              "identity": "tbd_address_components"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/14/attributes/3 (id/label: \"tbd_address_components\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/14/attributes/3",
+              "identity": "tbd_address_components"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/14/attributes/3 (id/label: \"tbd_address_components\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/14/attributes/3",
+              "identity": "tbd_address_components"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/15/attributes/1 (id/label: \"tb_shipments\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/15/attributes/1",
+              "identity": "tb_shipments"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/15/attributes/1 (id/label: \"tb_shipments\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/15/attributes/1",
+              "identity": "tb_shipments"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/15/attributes/2 (id/label: \"tb_shipments\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/15/attributes/2",
+              "identity": "tb_shipments"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/15/attributes/2 (id/label: \"tb_shipments\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/15/attributes/2",
+              "identity": "tb_shipments"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/16/attributes/1 (id/label: \"tb_order_cancellations\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/16/attributes/1",
+              "identity": "tb_order_cancellations"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/16/attributes/1 (id/label: \"tb_order_cancellations\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/16/attributes/1",
+              "identity": "tb_order_cancellations"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/16/attributes/3 (id/label: \"tb_order_cancellations\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/16/attributes/3",
+              "identity": "tb_order_cancellations"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/16/attributes/3 (id/label: \"tb_order_cancellations\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/16/attributes/3",
+              "identity": "tb_order_cancellations"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/17/attributes/1 (id/label: \"tbd_cancellation_items\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/17/attributes/1",
+              "identity": "tbd_cancellation_items"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/17/attributes/1 (id/label: \"tbd_cancellation_items\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/17/attributes/1",
+              "identity": "tbd_cancellation_items"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/17/attributes/2 (id/label: \"tbd_cancellation_items\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/17/attributes/2",
+              "identity": "tbd_cancellation_items"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/17/attributes/2 (id/label: \"tbd_cancellation_items\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/17/attributes/2",
+              "identity": "tbd_cancellation_items"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/18/attributes/1 (id/label: \"tb_returns\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/18/attributes/1",
+              "identity": "tb_returns"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/18/attributes/1 (id/label: \"tb_returns\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/18/attributes/1",
+              "identity": "tb_returns"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/18/attributes/2 (id/label: \"tb_returns\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/18/attributes/2",
+              "identity": "tb_returns"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/18/attributes/2 (id/label: \"tb_returns\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/18/attributes/2",
+              "identity": "tb_returns"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/19/attributes/1 (id/label: \"tbd_return_items\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/19/attributes/1",
+              "identity": "tbd_return_items"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/19/attributes/1 (id/label: \"tbd_return_items\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/19/attributes/1",
+              "identity": "tbd_return_items"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/19/attributes/2 (id/label: \"tbd_return_items\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/19/attributes/2",
+              "identity": "tbd_return_items"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/19/attributes/2 (id/label: \"tbd_return_items\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/19/attributes/2",
+              "identity": "tbd_return_items"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/20/attributes/1 (id/label: \"tb_payments\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/20/attributes/1",
+              "identity": "tb_payments"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/20/attributes/1 (id/label: \"tb_payments\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/20/attributes/1",
+              "identity": "tb_payments"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/20/attributes/2 (id/label: \"tb_payments\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/20/attributes/2",
+              "identity": "tb_payments"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/20/attributes/2 (id/label: \"tb_payments\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/20/attributes/2",
+              "identity": "tb_payments"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/21/attributes/1 (id/label: \"tb_refunds\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/21/attributes/1",
+              "identity": "tb_refunds"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/21/attributes/1 (id/label: \"tb_refunds\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/21/attributes/1",
+              "identity": "tb_refunds"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/21/attributes/2 (id/label: \"tb_refunds\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/21/attributes/2",
+              "identity": "tb_refunds"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/21/attributes/2 (id/label: \"tb_refunds\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/21/attributes/2",
+              "identity": "tb_refunds"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/21/attributes/3 (id/label: \"tb_refunds\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/21/attributes/3",
+              "identity": "tb_refunds"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/21/attributes/3 (id/label: \"tb_refunds\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/21/attributes/3",
+              "identity": "tb_refunds"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/21/attributes/4 (id/label: \"tb_refunds\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/21/attributes/4",
+              "identity": "tb_refunds"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/21/attributes/4 (id/label: \"tb_refunds\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/21/attributes/4",
+              "identity": "tb_refunds"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/22/attributes/1 (id/label: \"tb_payment_transaction\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/22/attributes/1",
+              "identity": "tb_payment_transaction"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/22/attributes/1 (id/label: \"tb_payment_transaction\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/22/attributes/1",
+              "identity": "tb_payment_transaction"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/22/attributes/2 (id/label: \"tb_payment_transaction\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/22/attributes/2",
+              "identity": "tb_payment_transaction"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/22/attributes/2 (id/label: \"tb_payment_transaction\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/22/attributes/2",
+              "identity": "tb_payment_transaction"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/23/attributes/1 (id/label: \"tbd_user_payment_methods\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/23/attributes/1",
+              "identity": "tbd_user_payment_methods"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/23/attributes/1 (id/label: \"tbd_user_payment_methods\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/23/attributes/1",
+              "identity": "tbd_user_payment_methods"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          },
+          {
+            "code": "schema/required",
+            "severity": "error",
+            "message": "/entities/23/attributes/2 (id/label: \"tbd_user_payment_methods\") must have required property 'references'",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/23/attributes/2",
+              "identity": "tbd_user_payment_methods"
+            },
+            "evidence": {
+              "keyword": "required",
+              "missingProperty": "references"
+            },
+            "supportedFixes": [
+              "add required property \"references\""
+            ]
+          },
+          {
+            "code": "schema/if",
+            "severity": "error",
+            "message": "/entities/23/attributes/2 (id/label: \"tbd_user_payment_methods\") must match \"then\" schema",
+            "subject": {
+              "diagramType": "erd",
+              "path": "/entities/23/attributes/2",
+              "identity": "tbd_user_payment_methods"
+            },
+            "evidence": {
+              "keyword": "if",
+              "failingKeyword": "then"
+            },
+            "supportedFixes": []
+          }
+        ],
+        "provenance": "failed",
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "execution": "embedded-in-deliver"
+    },
+    "deliver": {
+      "status": "not-run",
+      "execution": "blocked-by-validate"
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/1/attributes/1 (id/label: \"tb_people\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/1/attributes/1",
+        "identity": "tb_people"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/1/attributes/1 (id/label: \"tb_people\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/1/attributes/1",
+        "identity": "tb_people"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/2/attributes/3 (id/label: \"tbc_categories\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/2/attributes/3",
+        "identity": "tbc_categories"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/2/attributes/3 (id/label: \"tbc_categories\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/2/attributes/3",
+        "identity": "tbc_categories"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/6/attributes/1 (id/label: \"tb_user_addresses\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/6/attributes/1",
+        "identity": "tb_user_addresses"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/6/attributes/1 (id/label: \"tb_user_addresses\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/6/attributes/1",
+        "identity": "tb_user_addresses"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/7/attributes/2 (id/label: \"tb_orders\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/7/attributes/2",
+        "identity": "tb_orders"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/7/attributes/2 (id/label: \"tb_orders\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/7/attributes/2",
+        "identity": "tb_orders"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/8/attributes/1 (id/label: \"tb_carts\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/8/attributes/1",
+        "identity": "tb_carts"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/8/attributes/1 (id/label: \"tb_carts\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/8/attributes/1",
+        "identity": "tb_carts"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/9/attributes/0 (id/label: \"tbd_products_categories\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/9/attributes/0",
+        "identity": "tbd_products_categories"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/9/attributes/0 (id/label: \"tbd_products_categories\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/9/attributes/0",
+        "identity": "tbd_products_categories"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/9/attributes/1 (id/label: \"tbd_products_categories\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/9/attributes/1",
+        "identity": "tbd_products_categories"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/9/attributes/1 (id/label: \"tbd_products_categories\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/9/attributes/1",
+        "identity": "tbd_products_categories"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/10/attributes/0 (id/label: \"tbd_products_users_providers\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/10/attributes/0",
+        "identity": "tbd_products_users_providers"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/10/attributes/0 (id/label: \"tbd_products_users_providers\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/10/attributes/0",
+        "identity": "tbd_products_users_providers"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/10/attributes/1 (id/label: \"tbd_products_users_providers\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/10/attributes/1",
+        "identity": "tbd_products_users_providers"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/10/attributes/1 (id/label: \"tbd_products_users_providers\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/10/attributes/1",
+        "identity": "tbd_products_users_providers"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/11/attributes/0 (id/label: \"tbd_users_wishlist_products\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/11/attributes/0",
+        "identity": "tbd_users_wishlist_products"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/11/attributes/0 (id/label: \"tbd_users_wishlist_products\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/11/attributes/0",
+        "identity": "tbd_users_wishlist_products"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/11/attributes/1 (id/label: \"tbd_users_wishlist_products\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/11/attributes/1",
+        "identity": "tbd_users_wishlist_products"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/11/attributes/1 (id/label: \"tbd_users_wishlist_products\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/11/attributes/1",
+        "identity": "tbd_users_wishlist_products"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/12/attributes/0 (id/label: \"tbd_cart_items\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/12/attributes/0",
+        "identity": "tbd_cart_items"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/12/attributes/0 (id/label: \"tbd_cart_items\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/12/attributes/0",
+        "identity": "tbd_cart_items"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/12/attributes/1 (id/label: \"tbd_cart_items\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/12/attributes/1",
+        "identity": "tbd_cart_items"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/12/attributes/1 (id/label: \"tbd_cart_items\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/12/attributes/1",
+        "identity": "tbd_cart_items"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/12/attributes/2 (id/label: \"tbd_cart_items\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/12/attributes/2",
+        "identity": "tbd_cart_items"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/12/attributes/2 (id/label: \"tbd_cart_items\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/12/attributes/2",
+        "identity": "tbd_cart_items"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/13/attributes/1 (id/label: \"tbd_order_items\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/13/attributes/1",
+        "identity": "tbd_order_items"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/13/attributes/1 (id/label: \"tbd_order_items\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/13/attributes/1",
+        "identity": "tbd_order_items"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/13/attributes/2 (id/label: \"tbd_order_items\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/13/attributes/2",
+        "identity": "tbd_order_items"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/13/attributes/2 (id/label: \"tbd_order_items\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/13/attributes/2",
+        "identity": "tbd_order_items"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/13/attributes/3 (id/label: \"tbd_order_items\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/13/attributes/3",
+        "identity": "tbd_order_items"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/13/attributes/3 (id/label: \"tbd_order_items\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/13/attributes/3",
+        "identity": "tbd_order_items"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/14/attributes/1 (id/label: \"tbd_address_components\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/14/attributes/1",
+        "identity": "tbd_address_components"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/14/attributes/1 (id/label: \"tbd_address_components\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/14/attributes/1",
+        "identity": "tbd_address_components"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/14/attributes/3 (id/label: \"tbd_address_components\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/14/attributes/3",
+        "identity": "tbd_address_components"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/14/attributes/3 (id/label: \"tbd_address_components\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/14/attributes/3",
+        "identity": "tbd_address_components"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/15/attributes/1 (id/label: \"tb_shipments\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/15/attributes/1",
+        "identity": "tb_shipments"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/15/attributes/1 (id/label: \"tb_shipments\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/15/attributes/1",
+        "identity": "tb_shipments"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/15/attributes/2 (id/label: \"tb_shipments\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/15/attributes/2",
+        "identity": "tb_shipments"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/15/attributes/2 (id/label: \"tb_shipments\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/15/attributes/2",
+        "identity": "tb_shipments"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/16/attributes/1 (id/label: \"tb_order_cancellations\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/16/attributes/1",
+        "identity": "tb_order_cancellations"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/16/attributes/1 (id/label: \"tb_order_cancellations\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/16/attributes/1",
+        "identity": "tb_order_cancellations"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/16/attributes/3 (id/label: \"tb_order_cancellations\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/16/attributes/3",
+        "identity": "tb_order_cancellations"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/16/attributes/3 (id/label: \"tb_order_cancellations\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/16/attributes/3",
+        "identity": "tb_order_cancellations"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/17/attributes/1 (id/label: \"tbd_cancellation_items\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/17/attributes/1",
+        "identity": "tbd_cancellation_items"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/17/attributes/1 (id/label: \"tbd_cancellation_items\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/17/attributes/1",
+        "identity": "tbd_cancellation_items"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/17/attributes/2 (id/label: \"tbd_cancellation_items\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/17/attributes/2",
+        "identity": "tbd_cancellation_items"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/17/attributes/2 (id/label: \"tbd_cancellation_items\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/17/attributes/2",
+        "identity": "tbd_cancellation_items"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/18/attributes/1 (id/label: \"tb_returns\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/18/attributes/1",
+        "identity": "tb_returns"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/18/attributes/1 (id/label: \"tb_returns\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/18/attributes/1",
+        "identity": "tb_returns"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/18/attributes/2 (id/label: \"tb_returns\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/18/attributes/2",
+        "identity": "tb_returns"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/18/attributes/2 (id/label: \"tb_returns\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/18/attributes/2",
+        "identity": "tb_returns"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/19/attributes/1 (id/label: \"tbd_return_items\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/19/attributes/1",
+        "identity": "tbd_return_items"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/19/attributes/1 (id/label: \"tbd_return_items\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/19/attributes/1",
+        "identity": "tbd_return_items"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/19/attributes/2 (id/label: \"tbd_return_items\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/19/attributes/2",
+        "identity": "tbd_return_items"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/19/attributes/2 (id/label: \"tbd_return_items\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/19/attributes/2",
+        "identity": "tbd_return_items"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/20/attributes/1 (id/label: \"tb_payments\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/20/attributes/1",
+        "identity": "tb_payments"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/20/attributes/1 (id/label: \"tb_payments\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/20/attributes/1",
+        "identity": "tb_payments"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/20/attributes/2 (id/label: \"tb_payments\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/20/attributes/2",
+        "identity": "tb_payments"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/20/attributes/2 (id/label: \"tb_payments\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/20/attributes/2",
+        "identity": "tb_payments"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/21/attributes/1 (id/label: \"tb_refunds\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/21/attributes/1",
+        "identity": "tb_refunds"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/21/attributes/1 (id/label: \"tb_refunds\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/21/attributes/1",
+        "identity": "tb_refunds"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/21/attributes/2 (id/label: \"tb_refunds\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/21/attributes/2",
+        "identity": "tb_refunds"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/21/attributes/2 (id/label: \"tb_refunds\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/21/attributes/2",
+        "identity": "tb_refunds"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/21/attributes/3 (id/label: \"tb_refunds\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/21/attributes/3",
+        "identity": "tb_refunds"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/21/attributes/3 (id/label: \"tb_refunds\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/21/attributes/3",
+        "identity": "tb_refunds"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/21/attributes/4 (id/label: \"tb_refunds\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/21/attributes/4",
+        "identity": "tb_refunds"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/21/attributes/4 (id/label: \"tb_refunds\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/21/attributes/4",
+        "identity": "tb_refunds"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/22/attributes/1 (id/label: \"tb_payment_transaction\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/22/attributes/1",
+        "identity": "tb_payment_transaction"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/22/attributes/1 (id/label: \"tb_payment_transaction\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/22/attributes/1",
+        "identity": "tb_payment_transaction"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/22/attributes/2 (id/label: \"tb_payment_transaction\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/22/attributes/2",
+        "identity": "tb_payment_transaction"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/22/attributes/2 (id/label: \"tb_payment_transaction\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/22/attributes/2",
+        "identity": "tb_payment_transaction"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/23/attributes/1 (id/label: \"tbd_user_payment_methods\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/23/attributes/1",
+        "identity": "tbd_user_payment_methods"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/23/attributes/1 (id/label: \"tbd_user_payment_methods\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/23/attributes/1",
+        "identity": "tbd_user_payment_methods"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    },
+    {
+      "code": "schema/required",
+      "severity": "error",
+      "message": "/entities/23/attributes/2 (id/label: \"tbd_user_payment_methods\") must have required property 'references'",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/23/attributes/2",
+        "identity": "tbd_user_payment_methods"
+      },
+      "evidence": {
+        "keyword": "required",
+        "missingProperty": "references"
+      },
+      "supportedFixes": [
+        "add required property \"references\""
+      ]
+    },
+    {
+      "code": "schema/if",
+      "severity": "error",
+      "message": "/entities/23/attributes/2 (id/label: \"tbd_user_payment_methods\") must match \"then\" schema",
+      "subject": {
+        "diagramType": "erd",
+        "path": "/entities/23/attributes/2",
+        "identity": "tbd_user_payment_methods"
+      },
+      "evidence": {
+        "keyword": "if",
+        "failingKeyword": "then"
+      },
+      "supportedFixes": []
+    }
+  ],
+  "evidence": {
+    "receipt": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\review-3\\modelo-relacional-u3.finalize.json",
+    "summaryReceipt": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\review-3\\modelo-relacional-u3.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "validate",
+  "finishedAt": "2026-12-08T05:56:02.178Z",
+  "durationMs": 1023,
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "cache-valid"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "78a95da7-369c-45b3-bc14-5cd77b9d9254",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\arquitectura-u3.json",
+  "output": "C:\\Users\\natas\\Documents\\API Hibrida\\Practicas_BDN_240537\\API\\docs\\archify\\arquitectura-u3.html",
+  "specification": {
+    "sha256": "4313fe693795da9d005769ca90c1339640d77fc631849a25f42b8793c1e4d8aa",
+    "bytes": 6787
+  },
+  "artifact": {
+    "sha256": "1f8c5bd618262a715d03bcba6f2f212f42311e0f85b55347f098edc1d28ece1f",
+    "bytes": 955414
+  }
+}
